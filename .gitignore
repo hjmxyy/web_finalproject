@@ -6,3 +6,6 @@ footer-preview.php
 # Editor and system files
 .vscode/
 *.log
+
+# Temporary preview page for includes/appearance.php - delete it before submission
+appearance-preview.php

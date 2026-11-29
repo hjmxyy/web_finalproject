@@ -35,17 +35,19 @@
  *
  * Input  : no user input. The link list below is fixed data in this file and the
  *          "last edited" line is a fixed string, so the footer output is static.
- * Output : prints the <footer> markup directly; returns nothing.
+ * Output : closes the page's <main> (so the band sits outside it), prints the
+ *          <footer> markup, then closes </body></html>. A page therefore opens
+ *          its <main> element once and never writes any closing tag itself -
+ *          the same reason no page repeats the markup of the band.
  * =============================================================================
  */
 
 /* -----------------------------------------------------------------------------
  * Legal links - the nine entries of the reference site's footer-places, in the
  * same order and with the same wording. Each entry now points at the real
- * Wikimedia page it stands for.
- * The 'href' is read per item, so a link can be switched back to plain,
- * non-clickable text by leaving its href empty: the loop then prints the label
- * without a link, and no URL preview appears on hover.
+ * Wikimedia page it stands for, so every item carries a real href; an item
+ * without one would simply not be printable, which is why the loop below no
+ * longer keeps a separate "plain text" branch.
  * -------------------------------------------------------------------------- */
 $footerLegalLinks = [
     ['label' => 'Privacy policy',
@@ -55,7 +57,8 @@ $footerLegalLinks = [
     ['label' => 'Disclaimers',
      'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:General_disclaimer'],
     ['label' => 'Legal & safety contacts',
-     'href'  => 'https://foundation.wikimedia.org/wiki/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information'],
+     'href'  => 'https://foundation.wikimedia.org/wiki/'
+              . 'Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information'],
     ['label' => 'Code of Conduct',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Universal_Code_of_Conduct'],
     ['label' => 'Developers',
@@ -68,6 +71,11 @@ $footerLegalLinks = [
      'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:Main_Page'],
 ];
 ?>
+
+<!-- Close the content wrapper the page opened before printing the band: a
+     <footer> is not part of the page content, it sits after </main>. This is
+     also why no page repeats these tags itself. -->
+</main>
 
 <!-- ============================== SITE FOOTER ============================== -->
 <footer class="wk-footer">
@@ -104,46 +112,52 @@ $footerLegalLinks = [
     <!-- ---- 2. footer-places: legal links on the left; 3. footer-icons:
          the two badges on the right ----
          Flex row, so the buttons slide under the links on narrow screens
-         instead of forcing a horizontal scrollbar. -->
+         instead of forcing a horizontal scrollbar.
+         Each group sits in a <nav> with an aria-label: both groups are
+         navigation (one to our own pages' policies, one to partner sites), and
+         a screen reader then announces them as such instead of as two bare
+         lists. -->
     <div class="wk-footer__bottom">
 
-      <ul class="wk-footer__links wk-footer__places list-unstyled">
-        <?php foreach ($footerLegalLinks as $link) { ?>
-          <li>
-            <?php if (!empty($link['href'])) { ?>
-              <!-- Live link: real page in a new tab; both values escaped. -->
+      <nav class="wk-footer__places" aria-label="Legal and site links">
+        <ul class="wk-footer__links list-unstyled">
+          <?php foreach ($footerLegalLinks as $link) { ?>
+            <li>
+              <!-- Every item of the array has a real href, so this always prints
+                   a live link: real page in a new tab, both values escaped. -->
               <a href="<?php echo htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8'); ?>"
                  target="_blank" rel="noopener noreferrer">
                 <?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?>
               </a>
-            <?php } else { ?>
-              <!-- Safety path: no href, so this label cannot be clicked at all. -->
-              <a><?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?></a>
-            <?php } ?>
-          </li>
-        <?php } ?>
-      </ul>
+            </li>
+          <?php } ?>
+        </ul>
+      </nav>
 
       <!-- The two grey buttons of the reference footer.
            Images live in img/ and load with a relative path; width and height
            are fixed so the layout does not jump while the SVGs load.
            Each badge links to its own site: the Wikimedia badge to
-           wikimedia.org, the MediaWiki badge to mediawiki.org. -->
-      <ul class="wk-footer__icons list-unstyled">
-        <li>
-          <a href="https://www.wikimedia.org/" target="_blank" rel="noopener noreferrer">
-            <img src="img/wikimedia-button.svg" alt="Wikimedia Foundation"
-                 width="88" height="28" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.mediawiki.org/wiki/MediaWiki"
-             target="_blank" rel="noopener noreferrer">
-            <img src="img/poweredby_mediawiki.svg" alt="Powered by MediaWiki"
-                 width="89" height="31" loading="lazy">
-          </a>
-        </li>
-      </ul>
+           wikimedia.org, the MediaWiki badge to mediawiki.org.
+           The list is inside its own <nav> for the same reason as the legal
+           links: these two badges are navigation too. -->
+      <nav class="wk-footer__icons" aria-label="Wikimedia projects">
+        <ul class="wk-footer__icons-list list-unstyled">
+          <li>
+            <a href="https://www.wikimedia.org/" target="_blank" rel="noopener noreferrer">
+              <img src="img/wikimedia-button.svg" alt="Wikimedia Foundation"
+                   width="88" height="28" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mediawiki.org/wiki/MediaWiki"
+               target="_blank" rel="noopener noreferrer">
+              <img src="img/poweredby_mediawiki.svg" alt="Powered by MediaWiki"
+                   width="89" height="31" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </nav>
 
     </div>
 
@@ -151,3 +165,9 @@ $footerLegalLinks = [
 
 </footer>
 <!-- ============================ /SITE FOOTER ============================= -->
+
+<!-- Close the document. The page opened <main> and never closes it; the two
+     tags here are printed once, instead of being repeated at the end of all
+     eight pages. -->
+</body>
+</html>

@@ -155,10 +155,14 @@ body {
     min-width: 0;
 }
 
-/* Button group: Wikimedia Foundation, then Powered by MediaWiki. */
+/* Button group: the <nav> is the flex item of the bottom row, and the list
+   inside it holds the two buttons side by side. */
 .wk-footer__icons {
-    display: flex;
     flex: 0 0 auto;
+}
+
+.wk-footer__icons-list {
+    display: flex;
     align-items: center;
     gap: 0.4rem;
     margin: 0;
@@ -167,7 +171,7 @@ body {
 /* Grey bordered "button" boxes (MediaWiki "Codex" buttons) around the two logos:
    44px tall with 6px side padding, which is what the reference footer renders.
    The box itself is a plain list item; the clickable part is the link inside. */
-.wk-footer__icons > li {
+.wk-footer__icons-list > li {
     display: flex;
     align-items: center;
     justify-content: center;
