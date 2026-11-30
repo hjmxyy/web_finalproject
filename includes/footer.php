@@ -126,8 +126,6 @@ $footerLegalLinks = [
 </footer>
 <!-- ============================ /SITE FOOTER ============================= -->
 
-<!-- Close the document. The page opened <main> and never closes it; the two
-     tags here are printed once, instead of being repeated at the end of all
-     eight pages. -->
+<!-- Close the document. -->
 </body>
 </html>
