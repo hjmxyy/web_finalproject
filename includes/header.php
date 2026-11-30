@@ -58,10 +58,28 @@ $siteNav = [
 <header class="wk-header">
   <div class="wk-shell wk-header__inner">
 
+    <!-- Site menu. The reference keeps its links behind a hamburger button at
+         the far left, so ours does the same; <details> opens it without any
+         JavaScript. -->
+    <details class="wk-header__menu">
+      <summary class="wk-header__menu-button" aria-label="Site menu">&#9776;</summary>
+      <ul class="wk-header__menu-list">
+        <?php foreach ($siteNav as $item) { ?>
+          <?php /* A page that is not written yet is left out, so the menu never
+                   links to a 404 while the site is being built. */ ?>
+          <?php if (!file_exists(__DIR__ . '/../' . $item['href'])) { continue; } ?>
+          <li>
+            <a class="wk-header__menu-link<?php echo $item['key'] === $activePage ? ' is-active' : ''; ?>"
+               href="<?php echo $item['href']; ?>"><?php echo $item['label']; ?></a>
+          </li>
+        <?php } ?>
+      </ul>
+    </details>
+
     <!-- Wiktionary logo, the same round mark as the reference site.
          It always links back to the home page. -->
     <a class="wk-header__brand" href="index.php">
-      <img src="img/wiktionary-icon.png" alt="" width="44" height="43">
+      <img src="img/wiktionary-icon.png" alt="" width="50" height="49">
       <span class="wk-header__wordmark">
         <span class="wk-header__wordmark-name">Wiktionary</span>
         <span class="wk-header__wordmark-tag">The free dictionary</span>
@@ -84,31 +102,14 @@ $siteNav = [
         <span class="wk-header__user"><?php echo wk_escape($_SESSION['username']); ?></span>
         <a href="login.php?action=logout">Log out</a>
       <?php } else { ?>
-        <?php /* Same guard as the nav: a page that is not written yet stays out. */ ?>
-        <?php if (file_exists(__DIR__ . '/../login.php')) { ?>
-          <a href="login.php">Log in</a>
-        <?php } ?>
-        <?php if (file_exists(__DIR__ . '/../register.php')) { ?>
-          <a href="register.php">Create account</a>
-        <?php } ?>
+        <a href="login.php">Log in</a>
+        <a href="register.php">Create account</a>
       <?php } ?>
     </div>
 
   </div>
 </header>
 
-<!-- Site navigation. The link whose key equals $activePage gets 'is-active'. -->
-<nav class="wk-nav" aria-label="Site navigation">
-  <div class="wk-shell wk-nav__inner">
-    <?php foreach ($siteNav as $item) { ?>
-      <?php /* A page that is not written yet is left out, so the nav never links
-               to a 404 while the site is being built. */ ?>
-      <?php if (!file_exists(__DIR__ . '/../' . $item['href'])) { continue; } ?>
-      <a class="wk-nav__link<?php echo $item['key'] === $activePage ? ' is-active' : ''; ?>"
-         href="<?php echo $item['href']; ?>"><?php echo $item['label']; ?></a>
-    <?php } ?>
-  </div>
-</nav>
 <!-- ============================ /SITE HEADER ============================= -->
 
 <!-- ============================= PAGE BODY ============================== -->

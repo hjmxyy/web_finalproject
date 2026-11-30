@@ -403,7 +403,15 @@ require __DIR__ . '/includes/header.php';
 
   <div class="wk-faq__body">
 
-    <h1 class="wk-page-title">Help:FAQ</h1>
+    <!-- Title row. The reference puts a language count at the right end of it;
+         the link opens the same page on the live site, where the language list
+         of the FAQ lives. -->
+    <div class="wk-page-title-row">
+      <h1 class="wk-page-title">Help:FAQ</h1>
+      <a class="wk-page-languages"
+         href="https://en.wiktionary.org/wiki/Help:FAQ"
+         target="_blank" rel="noopener">31 languages</a>
+    </div>
 
     <!-- Tab strip under the title, as on the reference page: the page tabs on
          the left, the view tabs on the right, the current one underlined.
