@@ -7,38 +7,6 @@
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
  * Date          : 25 November 2026
  * Assignment    : Final Project Part II - Technology for Web Development
- *
- * What it does / why:
- *   All eight pages need the same footer, so it is written once here and pulled
- *   in at the bottom of every page with:
- *       <?php require __DIR__ . '/includes/footer.php'; ?>
- *   The file sits in includes/ because Part Two requires shared code (common
- *   page parts, XML helpers, validation) to live there instead of being
- *   copy-pasted into every page.
- *   Writing it once instead of pasting it eight times keeps the project
- *   maintainable (Part II: shared code must not be copy-pasted) and guarantees
- *   every page keeps exactly the same footer.
- *
- *   The band copies the footer of our reference site
- *   https://en.wiktionary.org/wiki/Wiktionary:Main_Page, block by block and
- *   in the same order:
- *     1. footer-info  : "This page was last edited on ..." + CC BY-SA sentence
- *     2. footer-places: the nine legal links, same wording as the reference
- *     3. footer-icons : Wikimedia Foundation + "Powered by MediaWiki" buttons
- *                       (grey bordered buttons, as on the reference footer)
- *   The two button images are stored locally in img/ and referenced with a
- *   relative path, because external image links are not allowed by the brief.
- *
- *   Note: this is coursework, not the real Wiktionary; that fact is recorded
- *   here in the source (not printed on the page) so the visible footer stays
- *   faithful to the reference design.
- *
- * Input  : no user input. The link list below is fixed data in this file and the
- *          "last edited" line is a fixed string, so the footer output is static.
- * Output : closes the page's <main> (so the band sits outside it), prints the
- *          <footer> markup, then closes </body></html>. A page therefore opens
- *          its <main> element once and never writes any closing tag itself -
- *          the same reason no page repeats the markup of the band.
  * =============================================================================
  */
 
