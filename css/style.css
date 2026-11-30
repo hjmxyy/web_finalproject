@@ -20,8 +20,6 @@ body {
 
 /* -----------------------------------------------------------------------------
  * Tokens taken from the reference footer.
- * If Part I fixed a Colorhunt palette, replace the two link values and the
- * footer text colour here - everything below inherits them.
  * -------------------------------------------------------------------------- */
 :root {
     --wk-link: #3366cc;         /* reference link blue */
@@ -42,24 +40,20 @@ body {
  * -------------------------------------------------------------------------- */
 .wk-shell {
     width: 100%;
-    /* border-box keeps the 16-44px gutter inside the 100% width, so the band
-       never creates a horizontal scrollbar even if Bootstrap is missing. */
+    /* border-box keeps the 16-44px gutter inside the 100% width. */
     box-sizing: border-box;
     padding-inline: clamp(1rem, 3vw, 2.75rem);
 }
 
 /* -----------------------------------------------------------------------------
- * The band: white, one hairline rule on top, 12px text (the size the reference
- * footer uses), generous vertical padding so it reads as metadata below the
- * article rather than as page content.
+ * The band: the white strip below the page content.
  * -------------------------------------------------------------------------- */
 .wk-footer {
     background-color: var(--wk-footer-bg);
     border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
-    /* Arial, exactly as the reference footer: measured at 12px its licence line
-       is the same width as the original (1044px vs 1043px). The local default
-       sans-serif (PingFang SC here) renders Latin text about 6% wider. */
+    /* Arial, as on the reference footer: the local default sans-serif
+       (PingFang SC here) renders Latin text about 6% wider. */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     font-size: 0.75rem;     /* 12px */
     line-height: 1.66;      /* 20px, same rhythm as the reference */
@@ -97,9 +91,8 @@ body {
 }
 
 /* -----------------------------------------------------------------------------
- * Shared link rows (legal places): one flexible line that wraps,
- * so tablet and mobile never get a horizontal scrollbar from a long list.
- * 0.85rem column gap matches the spacing measured on the reference footer.
+ * Shared link rows (legal places): one flexible line that wraps, so tablet and
+ * mobile never get a horizontal scrollbar from a long list.
  * -------------------------------------------------------------------------- */
 .wk-footer__links {
     display: flex;
@@ -130,7 +123,6 @@ body {
 /* -----------------------------------------------------------------------------
  * 2. footer-places: the legal links, left side of the bottom row.
  * 3. footer-icons : the two badges, right side of the same row.
- * Together they reproduce the arrangement of the reference footer.
  * -------------------------------------------------------------------------- */
 .wk-footer__bottom {
     display: flex;
