@@ -356,6 +356,12 @@ body {
     min-height: 16rem;
 }
 
+/* The FAQ puts a contents column beside the article, so its frame is as wide as
+   the sidebar plus the article column. 11rem + 2.5rem + 57.375rem = 71rem. */
+.wk-page--faq .wk-content {
+    max-width: calc(71rem + 2 * var(--wk-gutter));
+}
+
 /* Page title: dark, regular weight, with the thin rule the reference puts under
    a page heading. */
 .wk-page-title {
@@ -381,18 +387,104 @@ body {
     color: var(--wk-link-hover);
 }
 
-.wk-lead {
-    color: #54595d;
-    font-size: 0.875rem;
-    line-height: 1.6;
+/* Tab strip under the page title: page tabs on the left, view tabs pushed to
+   the right by margin-left:auto on the second group. The current tab loses its
+   blue and gets a dark underline, as on the reference page. */
+.wk-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem 1.25rem;
     margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--wk-footer-rule);
+    font-size: 0.8125rem;
+}
+
+.wk-page-tabs__group {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* margin-left:auto is what separates the two groups: the view tabs sit at the
+   right end of the rule, exactly as on the reference. */
+.wk-page-tabs__group + .wk-page-tabs__group {
+    margin-left: auto;
+}
+
+.wk-page-tabs a {
+    display: block;
+    /* -1px pulls the tab underline onto the rule of the strip itself. */
+    margin-bottom: -1px;
+    padding: 0.45rem 0 0.4rem;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+}
+
+.wk-page-tabs a:hover {
+    color: var(--wk-link-hover);
+    border-bottom-color: var(--wk-footer-rule);
+}
+
+.wk-page-tabs a.is-active {
+    color: var(--wk-footer-text);
+    border-bottom-color: var(--wk-footer-text);
 }
 
 /* -----------------------------------------------------------------------------
  * FAQ page (faq.php). The reference help page is a list of sections, each made
- * of a bold question followed by its answer, so the same shape is rebuilt here:
- * a "Shortcut" note, a contents list, then one block per topic.
+ * of a bold question followed by its answer; on a wide screen the contents sit
+ * in a column of their own on the left, as they do on the reference.
  * -------------------------------------------------------------------------- */
+/* Narrow screens first: one column, contents as a box above the article.
+   The list goes into two columns there, so twenty topics take half the height
+   instead of pushing the article a screen and a half down. */
+.wk-faq__toc-panel {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid var(--wk-footer-rule);
+}
+
+.wk-faq__toc {
+    columns: 2;
+    column-gap: 1.25rem;
+}
+
+/* The contents heading is a label, not a section title: no serif, no rule. */
+.wk-faq__toc-title {
+    margin: 0 0 0.5rem;
+    color: var(--wk-footer-text);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+/* Two columns from 992px up, the width at which the sidebar still leaves the
+   article a readable measure. The sidebar stays in view while the article
+   scrolls, which is what the reference does. */
+@media (min-width: 992px) {
+    .wk-faq {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+
+    .wk-faq__toc-panel {
+        position: sticky;
+        top: 1rem;
+        margin-bottom: 0;
+        padding: 0;
+        background-color: transparent;
+        border: 0;
+    }
+
+    /* One column again in the sidebar: it is narrow, and the two-column trick
+       above is only there to shorten the box on a phone. */
+    .wk-faq__toc {
+        columns: 1;
+    }
+}
 /* The reference puts the shortcut in a small bordered box at the top right,
    so it can be read before the first answer scrolls into view. */
 .wk-faq__shortcut {
@@ -408,8 +500,15 @@ body {
 }
 
 .wk-faq__toc {
-    padding-left: 1.4rem;
-    font-size: 0.9375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.wk-faq__toc li {
+    margin-bottom: 0.4rem;
 }
 
 /* The question is bold and set slightly apart from the answer, exactly how the

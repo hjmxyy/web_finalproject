@@ -17,6 +17,9 @@ require_once __DIR__ . '/includes/helpers.php';
 
 $pageTitle  = 'Help:FAQ';
 $activePage = 'faq';
+/* The FAQ is the one page with a contents sidebar, so it needs a wider column
+   than the other pages; style.css keys the wider frame off this class. */
+$bodyClass  = 'wk-page--faq';
 
 /*
  * Every topic is one entry:
@@ -384,33 +387,51 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ================================ HELP:FAQ =========================== -->
-<h1 class="wk-page-title">Help:FAQ</h1>
+<!-- Two columns on a wide screen: contents on the left, the article on the
+     right, the same arrangement the reference help page uses. Below 992px the
+     columns stack and the contents turn into a box above the text. -->
+<div class="wk-faq">
 
-<!-- The reference page carries a small bordered "Shortcut" box at the top right
-     of the title area, so the same box (and the same shortcut) is repeated here.
-     It floats, so the lead text below wraps to its left as it does on the
-     reference; the media query in style.css turns it into a normal block on
-     narrow screens. -->
-<aside class="wk-faq__shortcut">
-  Shortcut:<br><strong>WT:FAQ</strong>
-</aside>
+  <aside class="wk-faq__toc-panel" aria-label="Contents">
+    <h2 class="wk-faq__toc-title">Contents</h2>
+    <ul class="wk-faq__toc">
+      <?php foreach ($faq as $section) { ?>
+        <li><a href="#<?php echo $section['id']; ?>"><?php echo wk_escape($section['title']); ?></a></li>
+      <?php } ?>
+    </ul>
+  </aside>
 
-<p class="wk-lead">
-  Short answers to the questions people ask most about the dictionary: what an
-  entry contains, how definitions are written, what may be copied, and how
-  accounts work. The page follows the reference
-  <a href="https://en.wiktionary.org/wiki/Help:FAQ" target="_blank" rel="noopener noreferrer">Help:FAQ</a>,
-  and each answer links to the help page that explains the rule in full.
-</p>
+  <div class="wk-faq__body">
 
-<!-- Contents: generated from the same array as the sections below, so an
-     anchor can never point at a heading that does not exist. -->
-<h2 class="wk-faq__topic" id="contents">Contents</h2>
-<ul class="wk-faq__toc">
-  <?php foreach ($faq as $section) { ?>
-    <li><a href="#<?php echo $section['id']; ?>"><?php echo wk_escape($section['title']); ?></a></li>
-  <?php } ?>
-</ul>
+    <h1 class="wk-page-title">Help:FAQ</h1>
+
+    <!-- Tab strip under the title, as on the reference page: the page tabs on
+         the left, the view tabs on the right, the current one underlined.
+         Discussion, View source and View history open the real page they
+         describe; this clone has no wiki editing behind them. -->
+    <nav class="wk-page-tabs" aria-label="Page tabs">
+      <span class="wk-page-tabs__group">
+        <a class="is-active" href="faq.php" aria-current="page">Help page</a>
+        <a href="https://en.wiktionary.org/wiki/Help_talk:FAQ"
+           target="_blank" rel="noopener noreferrer">Discussion</a>
+      </span>
+      <span class="wk-page-tabs__group">
+        <a class="is-active" href="faq.php" aria-current="page">Read</a>
+        <a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=edit"
+           target="_blank" rel="noopener noreferrer">View source</a>
+        <a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=history"
+           target="_blank" rel="noopener noreferrer">View history</a>
+      </span>
+    </nav>
+
+    <!-- The reference page carries a small bordered "Shortcut" box at the top
+         right of the article, so the same box (and the same shortcut) is
+         repeated here. It floats, so the first answers wrap to its left; the
+         media query in style.css turns it into a normal block on narrow
+         screens. -->
+    <aside class="wk-faq__shortcut">
+      Shortcut:<br><strong>WT:FAQ</strong>
+    </aside>
 
 <?php foreach ($faq as $section) { ?>
   <!-- ==================== topic: <?php echo $section['title']; ?> ==================== -->
@@ -444,6 +465,9 @@ require __DIR__ . '/includes/header.php';
   </section>
   <!-- ==================== /topic: <?php echo $section['title']; ?> =================== -->
 <?php } ?>
+
+  </div>
+</div>
 <!-- ================================ /HELP:FAQ ========================== -->
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

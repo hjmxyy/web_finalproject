@@ -20,6 +20,9 @@ require_once __DIR__ . '/helpers.php';
 /* Defaults, so a page that forgets to set them still renders sensibly. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
+/* Optional class on <body class="<?php echo wk_escape($bodyClass); ?>">, used by a page that needs its own frame (the FAQ
+   widens the column to fit its contents sidebar). */
+$bodyClass  = $bodyClass  ?? '';
 
 /* One session for the whole site: the account pages log in and out, and
    starting a session twice would raise a notice. */
@@ -49,7 +52,7 @@ $siteNav = [
   <!-- Our own stylesheet, loaded after Bootstrap so it can override it. -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="<?php echo wk_escape($bodyClass); ?>">
 
 <!-- ============================ SITE HEADER ============================= -->
 <header class="wk-header">
