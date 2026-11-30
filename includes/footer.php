@@ -99,8 +99,6 @@ $footerLegalLinks = [
       <!-- The two grey buttons of the reference footer.
            Images live in img/ and load with a relative path; width and height
            are fixed so the layout does not jump while the SVGs load.
-           Each badge links to its own site: the Wikimedia badge to
-           wikimedia.org, the MediaWiki badge to mediawiki.org.
            The list is inside its own <nav> for the same reason as the legal
            links: these two badges are navigation too. -->
       <nav class="wk-footer__icons" aria-label="Wikimedia projects">
