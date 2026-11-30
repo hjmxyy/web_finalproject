@@ -6,13 +6,6 @@
  *                 Huang Kin Ming (25531056)
  * Date          : 25 November 2026
  * Assignment    : Final Project Part II - Technology for Web Development
- *
- * What it does / why:
- *   Holds the CSS for the shared footer in footer.php. Every rule is scoped
- *   under .wk-footer (or the :root tokens), so page styles can be added to this
- *   file later without touching the footer by accident.
- *   Sizes, colours and spacing are measured from the reference footer
- *   (en.wiktionary.org), so the band matches the original at a glance.
  * =============================================================================
  */
 
