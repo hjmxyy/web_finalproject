@@ -48,7 +48,6 @@ $footerLegalLinks = [
   <div class="wk-shell">
 
     <!-- ---- 1. footer-info: last-edit line + licence sentence ----
-         Same two lines, same wording and same order as the reference footer.
          The date shown is the fixed value required for the demo, so the band
          looks identical on every page and on every day it is marked. -->
     <ul class="wk-footer__info list-unstyled">
