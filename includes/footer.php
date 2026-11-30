@@ -39,8 +39,7 @@ $footerLegalLinks = [
 ?>
 
 <!-- Close the content wrapper the page opened before printing the band: a
-     <footer> is not part of the page content, it sits after </main>. This is
-     also why no page repeats these tags itself. -->
+     <footer> is not part of the page content, it sits after </main>. -->
 </main>
 
 <!-- ============================== SITE FOOTER ============================== -->
