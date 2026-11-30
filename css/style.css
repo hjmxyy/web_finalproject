@@ -1,5 +1,5 @@
 /* =============================================================================
- * style.css - site-wide styles (currently only the shared footer band)
+ * style.css - site-wide styles (footer, site header, page frame and FAQ)
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258),
@@ -29,6 +29,7 @@ body {
     --wk-footer-text: #202122;  /* near-black body text */
     --wk-btn-bg: #f8f9fa;       /* grey fill of the two footer buttons */
     --wk-btn-border: #72777d;   /* their 1px border */
+    --wk-gutter: clamp(1rem, 3vw, 2.75rem);  /* 16px on phones, 44px on wide screens */
 }
 
 /* -----------------------------------------------------------------------------
@@ -42,7 +43,7 @@ body {
     width: 100%;
     /* border-box keeps the 16-44px gutter inside the 100% width. */
     box-sizing: border-box;
-    padding-inline: clamp(1rem, 3vw, 2.75rem);
+    padding-inline: var(--wk-gutter);
 }
 
 /* -----------------------------------------------------------------------------
@@ -183,11 +184,312 @@ body {
     height: auto;               /* keeps both logos at their real proportions */
 }
 
+/* =============================================================================
+ * SITE HEADER AND NAVIGATION (header.php)
+ * ========================================================================== */
+
 /* -----------------------------------------------------------------------------
- * Mobile (~375px-576px): tighten the gaps, stack the buttons under the legal
- * links and keep every row inside the viewport.
+ * The header bar: white, one hairline rule underneath, same order as the
+ * reference header - round logo on the left, search field in the middle,
+ * account links on the right.
  * -------------------------------------------------------------------------- */
+.wk-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #c8ccd1;
+}
+
+.wk-header__inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;            /* on phones the parts stack instead of shrinking */
+    gap: 0.75rem 1rem;
+    min-height: 3.25rem;
+}
+
+/* Logo mark plus wordmark, side by side as on the reference header. line-height:0
+   on the link keeps the image from adding a line box of its own. */
+.wk-header__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+/* The wordmark is text, not an image: the reference sets it in its serif face,
+   so Georgia stands in here for Linux Libertine. */
+.wk-header__wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.wk-header__wordmark-name {
+    color: var(--wk-footer-text);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.wk-header__wordmark-tag {
+    color: #54595d;
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 0.75rem;
+    font-style: italic;
+    line-height: 1;
+}
+
+/* flex-basis lets the field grow into the free space but never past 32rem, so
+   the search box keeps the proportions of the reference header. */
+.wk-header__search {
+    display: flex;
+    flex: 1 1 18rem;
+    max-width: 32rem;
+    gap: 0.35rem;
+}
+
+.wk-header__search-input {
+    /* flex:1 1 0 instead of width:100%: with width:100% the field plus the
+       button were wider than their row, which pushed the whole header (and
+       every page below it) past the right edge of a phone screen. */
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.35rem 0.55rem;
+    font-family: inherit;
+    font-size: 0.875rem;        /* 14px, the size the reference search field uses */
+    color: var(--wk-footer-text);
+    background-color: #ffffff;
+    border: 1px solid var(--wk-footer-rule);
+    border-radius: 2px;
+}
+
+.wk-header__search-button {
+    padding: 0.35rem 0.85rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    color: var(--wk-footer-text);
+    background-color: var(--wk-btn-bg);
+    border: 1px solid var(--wk-btn-border);
+    border-radius: 2px;
+}
+
+.wk-header__search-button:hover {
+    background-color: #eaecf0;
+}
+
+/* margin-left:auto pushes the account links to the right edge, where they sit
+   on the reference header. */
+.wk-header__account {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+    font-size: 0.875rem;
+}
+
+.wk-header__user {
+    color: var(--wk-footer-text);
+}
+
+/* -----------------------------------------------------------------------------
+ * Navigation row. The reference hides these destinations in a hamburger menu;
+ * ours prints them, because the eight pages have to be reachable from every
+ * page. The active page is dark and underlined in link blue.
+ * -------------------------------------------------------------------------- */
+.wk-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--wk-footer-rule);
+}
+
+.wk-nav__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    padding-block: 0.45rem;
+}
+
+.wk-nav__link {
+    color: var(--wk-link);
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding-bottom: 0.15rem;
+}
+
+.wk-nav__link:hover {
+    color: var(--wk-link-hover);
+    text-decoration: underline;
+}
+
+.wk-nav__link.is-active {
+    color: var(--wk-footer-text);
+    font-weight: bold;
+    border-bottom: 2px solid var(--wk-link);
+}
+
+/* A visible focus ring for keyboard use, matching the one in the footer. */
+.wk-header a:focus-visible,
+.wk-nav a:focus-visible {
+    outline: 2px solid var(--wk-link);
+    outline-offset: 2px;
+}
+
+/* =============================================================================
+ * PAGE CONTENT (shared by the eight pages)
+ * ========================================================================== */
+
+/* Page body. The <main> element carries .wk-content, so the column width and
+   the gutter live here instead of in a second wrapper element: the shared
+   footer closes </main> itself, and a page must not open extra containers. */
+.wk-main {
+    background-color: #ffffff;
+    padding-block: 1.5rem 2.5rem;
+}
+
+/* The reference article column is about 60rem wide on a large screen; keeping
+   the same measure stops long lines from stretching across the whole window.
+   The gutter is added outside that measure, so the text itself keeps 60rem. */
+.wk-content {
+    box-sizing: border-box;
+    max-width: calc(60rem + 2 * var(--wk-gutter));
+    margin-inline: auto;
+    padding-inline: var(--wk-gutter);
+    min-height: 16rem;
+}
+
+/* Page title: dark, regular weight, with the thin rule the reference puts under
+   a page heading. */
+.wk-page-title {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--wk-footer-rule);
+    color: var(--wk-footer-text);
+    /* Reference page titles are set in Linux Libertine, a serif face; Georgia
+       is the closest face every Mac and Windows machine already has. */
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 2.25rem;         /* 36px, the size the reference uses */
+    font-weight: normal;
+}
+
+/* Content links take the reference blue used by the footer links, not the
+   brighter blue Bootstrap sets on every anchor by default. */
+.wk-main a {
+    color: var(--wk-link);
+}
+
+.wk-main a:hover,
+.wk-main a:focus {
+    color: var(--wk-link-hover);
+}
+
+.wk-lead {
+    color: #54595d;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+}
+
+/* -----------------------------------------------------------------------------
+ * FAQ page (faq.php). The reference help page is a list of sections, each made
+ * of a bold question followed by its answer, so the same shape is rebuilt here:
+ * a "Shortcut" note, a contents list, then one block per topic.
+ * -------------------------------------------------------------------------- */
+/* The reference puts the shortcut in a small bordered box at the top right,
+   so it can be read before the first answer scrolls into view. */
+.wk-faq__shortcut {
+    float: right;
+    max-width: 12rem;
+    margin: 0 0 0.75rem 1rem;
+    padding: 0.35rem 0.6rem;
+    background-color: #ffffff;
+    border: 1px solid var(--wk-footer-rule);
+    color: #54595d;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+.wk-faq__toc {
+    padding-left: 1.4rem;
+    font-size: 0.9375rem;
+}
+
+/* The question is bold and set slightly apart from the answer, exactly how the
+   reference page sets "Q:" lines. */
+.wk-faq__question {
+    margin: 1.25rem 0 0.35rem;
+    color: var(--wk-footer-text);
+    font-size: 0.875rem;
+    font-weight: bold;
+}
+
+.wk-faq__answer {
+    margin-bottom: 0;
+    margin-left: 1.5rem;        /* the A: line sits under the Q: line, as on the reference */
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+/* Topic heading: same thin rule under it as a page heading, one step smaller. */
+.wk-faq__topic {
+    margin: 2rem 0 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--wk-footer-rule);
+    color: var(--wk-footer-text);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    font-weight: normal;
+}
+
+/* =============================================================================
+ * RESPONSIVE: the brief asks for at least two breakpoints. 768px is the tablet
+ * one, 575.98px the phone one; both are the breakpoints Bootstrap itself uses,
+ * so our layout and the CDN build change at the same widths.
+ * ========================================================================== */
+@media (max-width: 767.98px) {
+    /* On tablets the search field drops to its own line and takes the full
+       width, because side by side it would squeeze the account links.
+       flex-basis:auto plus min-width:0 lets it shrink with the row instead of
+       forcing the header wider than the viewport (that caused a horizontal
+       scrollbar on a phone). */
+    .wk-header__search {
+        /* flex-basis 100% forces the search onto its own row: with a shrinkable
+           basis it stayed next to the account links and pushed them off-screen. */
+        flex: 1 1 100%;
+        min-width: 0;
+        max-width: none;
+        order: 3;
+    }
+
+    .wk-header__search-input {
+        min-width: 0;
+    }
+
+    .wk-header__search-button {
+        flex: 0 0 auto;
+    }
+
+    /* Tighter gaps so logo, account links and search all fit on one phone row. */
+    .wk-header__account {
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+    }
+
+    /* A floated box would squeeze the answers on a narrow screen, so the
+       shortcut becomes an ordinary block above the text. */
+    .wk-faq__shortcut {
+        /* inline-block keeps the box as wide as its text on a phone, instead of
+           stretching a full-width panel down the page. */
+        float: none;
+        display: inline-block;
+        max-width: 100%;
+        margin: 0 0 0.75rem;
+    }
+}
+
+/* =============================================================================
+ * RESPONSIVE: the phone breakpoint (< 576px, the same one Bootstrap uses).
+ * ========================================================================== */
 @media (max-width: 575.98px) {
+    /* Footer: tighter gaps, buttons stacked under the legal links. */
     .wk-footer {
         padding: 0.9rem 0 1rem;
     }
@@ -202,5 +504,10 @@ body {
 
     .wk-footer__icons {
         margin-top: 0.6rem;
+    }
+
+    /* Page title one step smaller, so "Help:FAQ" stays on one line. */
+    .wk-page-title {
+        font-size: 1.5rem;
     }
 }
