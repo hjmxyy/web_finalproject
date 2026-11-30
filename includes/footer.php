@@ -12,10 +12,8 @@
 
 /* -----------------------------------------------------------------------------
  * Legal links - the nine entries of the reference site's footer-places, in the
- * same order and with the same wording. Each entry now points at the real
- * Wikimedia page it stands for, so every item carries a real href; an item
- * without one would simply not be printable, which is why the loop below no
- * longer keeps a separate "plain text" branch.
+ * same order and with the same wording, each pointing at the real Wikimedia
+ * page it stands for.
  * -------------------------------------------------------------------------- */
 $footerLegalLinks = [
     ['label' => 'Privacy policy',
