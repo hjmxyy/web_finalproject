@@ -75,8 +75,6 @@ $footerLegalLinks = [
 
     <!-- ---- 2. footer-places: legal links on the left; 3. footer-icons:
          the two badges on the right ----
-         Flex row, so the buttons slide under the links on narrow screens
-         instead of forcing a horizontal scrollbar.
          Each group sits in a <nav> with an aria-label: both groups are
          navigation (one to our own pages' policies, one to partner sites), and
          a screen reader then announces them as such instead of as two bare
