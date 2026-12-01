@@ -173,9 +173,12 @@ require __DIR__ . '/includes/header.php';
          of the FAQ lives. -->
     <div class="wk-page-title-row">
       <h1 class="wk-page-title">Help:FAQ</h1>
+      <?php /* The reference puts a translation icon and a caret on this link;
+               the icon is drawn as an inline glyph so no extra file is needed. */
+      ?>
       <a class="wk-page-languages"
          href="https://en.wiktionary.org/wiki/Help:FAQ"
-         target="_blank" rel="noopener">31 languages</a>
+         target="_blank" rel="noopener"><span class="wk-page-languages__icon" aria-hidden="true">&#x6587;A</span>31 languages <span aria-hidden="true">&#x2304;</span></a>
     </div>
 
     <!-- Tab strip under the title, as on the reference page: the page tabs on
@@ -276,11 +279,11 @@ require __DIR__ . '/includes/header.php';
       <fieldset class="wk-appearance__group">
         <legend>Color (beta)</legend>
         <label>
-          <input type="radio" name="wk-color" id="wk-color-auto" checked>
+          <input type="radio" name="wk-color" id="wk-color-auto">
           Automatic
         </label>
         <label>
-          <input type="radio" name="wk-color" id="wk-color-light">
+          <input type="radio" name="wk-color" id="wk-color-light" checked>
           Light
         </label>
         <label>

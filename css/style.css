@@ -424,12 +424,21 @@ a:focus {
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
+    /* The reference rules off the title from the tab strip below it with the
+       same grey hairline it uses under the footer; the heading text itself
+       carries no border. */
+    border-bottom: 1px solid var(--wk-footer-rule);
+}
+
+.wk-page-languages__icon {
+    margin-right: 0.25rem;
 }
 
 .wk-page-languages {
     flex: none;
     font-size: 0.75rem;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .wk-page-languages:hover {
@@ -621,7 +630,10 @@ a:focus {
    reference uses: 176px contents + 40px + 916px article + 36px + 176px panel. */
 @media (min-width: 1200px) {
     .wk-faq {
-        grid-template-columns: 11rem minmax(0, 57.25rem) 11rem;
+        /* The article takes whatever the two side columns leave, so it ends on
+           the same right edge as the reference (x=1165) instead of stopping
+           early inside a fixed track. */
+        grid-template-columns: 11rem minmax(0, 1fr) 11rem;
         column-gap: 2.5rem 2.25rem;
     }
 
