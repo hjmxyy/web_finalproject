@@ -459,12 +459,35 @@ a:focus {
         columns: 1;
     }
 
-        /* An entry's contents never needs its own scrollbar, and without one the
-       caret may hang in the left margin beside the label. */
+        /* An entry's contents keeps its own scrollbar, as the reference does, so a
+       long list never runs past the window. */
     .wk-page--entry .wk-toc-panel {
-        max-height: none;
-        overflow: visible;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
     }
+}
+
+/* The panel's own scrollbar: a thin grey thumb on the pale track the reference
+   shows, rather than the platform's overlay bar that only appears while
+   scrolling. */
+.wk-page--entry .wk-toc-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--wk-footer-rule) var(--wk-paper);
+}
+
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar {
+    width: 10px;
+}
+
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar-track {
+    background-color: var(--wk-paper);
+    border-radius: 5px;
+}
+
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar-thumb {
+    background-color: var(--wk-footer-rule);
+    border: 2px solid var(--wk-paper);
+    border-radius: 5px;
 }
 
 /* A third, empty track from 1200px, where the reference puts its panel. */
@@ -1405,7 +1428,7 @@ a:focus {
 .wk-toc-caret {
     width: 8px;
     height: 8px;
-    margin: 0 8px 0 -16px;
+    margin: 0 4px 0 -12px;
     color: var(--wk-ink);
     vertical-align: -0.5px;
 }

@@ -99,10 +99,10 @@ function wk_entry_article(array $entry, string $selfUrl): void
           <span class="wk-page-tabs__group">
             <a class="is-active" href="<?php echo $selfUrl; ?>"
                aria-current="page">Entry</a>
-            <!-- class="new": the reference has no talk page for this entry either. -->
-            <a class="new" target="_blank" rel="noopener noreferrer"
+            <!-- Blue, not red: the reference prints these two tabs as ordinary links. -->
+            <a target="_blank" rel="noopener noreferrer"
                href="https://en.wiktionary.org/w/index.php?title=Talk:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Discussion</a>
-            <a class="new" target="_blank" rel="noopener noreferrer"
+            <a target="_blank" rel="noopener noreferrer"
                href="https://en.wiktionary.org/w/index.php?title=Citations:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Citations</a>
           </span>
           <span class="wk-page-tabs__group">
