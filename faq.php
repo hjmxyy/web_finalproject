@@ -193,7 +193,7 @@ require __DIR__ . '/includes/header.php';
       ?>
       <a class="wk-page-languages"
          href="https://en.wiktionary.org/wiki/Help:FAQ"
-         target="_blank" rel="noopener"><span class="wk-page-languages__icon" aria-hidden="true">&#x6587;A</span>31 languages <span aria-hidden="true">&#x2304;</span></a>
+         target="_blank" rel="noopener"><span class="wk-page-languages__icon" aria-hidden="true"><svg viewBox="0 0 20 20" width="20" height="20" focusable="false"><path fill="currentColor" d="m17.835 19-1.248-3h-4.174l-1.248 3.001H9l4.577-11.005h1.846L20 19zm-4.59-5h2.51L14.5 10.982zM7.618 3H12v2H9.991a8.5 8.5 0 0 1-1.423 4.02q-.24.358-.528.707.634.367 1.379.711l.908.42-.839 1.816-.907-.42a18 18 0 0 1-2.026-1.09c-1.255.979-2.912 1.8-5.076 2.31l-.973.228-.458-1.946.973-.23c1.631-.383 2.885-.954 3.85-1.608C3.29 8.527 2.317 6.884 2.065 5H0V3h5.382l-.724-1.447 1.79-.895L7.617 3ZM4.094 5c.243 1.282.974 2.489 2.29 3.586A6.54 6.54 0 0 0 7.98 5z"/></svg></span>31 languages <span class="wk-page-languages__chevron" aria-hidden="true"></span></a>
     </div>
 
     <!-- Tab strip under the title, as on the reference page: the page tabs on
@@ -234,8 +234,13 @@ require __DIR__ . '/includes/header.php';
          repeated here. It floats, so the first answers wrap to its left; the
          media query in style.css turns it into a normal block on narrow
          screens. -->
+    <!-- Shortcut box: the label links to the shortcut help page, the code sits
+         in its own small frame, exactly as the reference prints it. -->
     <aside class="wk-faq__shortcut">
-      Shortcut:<br><strong>WT:FAQ</strong>
+      <a href="https://en.wiktionary.org/wiki/Wiktionary:Shortcut"
+         target="_blank" rel="noopener">Shortcut</a>:<br>
+      <code><a href="https://en.wiktionary.org/wiki/Wiktionary:FAQ"
+         target="_blank" rel="noopener">WT:FAQ</a></code>
     </aside>
 
 <?php foreach ($faq as $section) { ?>

@@ -460,18 +460,46 @@ a:focus {
 }
 
 .wk-page-languages__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
     margin-right: 0.25rem;
 }
 
+/* The dropdown arrow after the label, drawn with borders so it keeps the link
+   colour and the reference's thin stroke. */
+.wk-page-languages__chevron {
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+/* The language pill at the top right: bold 14px link text in a 32px tall
+   button, as the reference renders its language selector. */
 .wk-page-languages {
+    display: inline-flex;
     flex: none;
-    font-size: 0.75rem;
+    align-items: center;
+    gap: 6px;
+    height: 2rem;
+    padding: 0 11px;
+    /* The reference lets this pill's padding hang past the text column so its
+       label ends flush with the right edge of the page. */
+    margin-right: -11px;
+    border-radius: 2px;
+    color: var(--wk-link);
+    font-size: 0.875rem;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .wk-page-languages:hover {
-    text-decoration: underline;
+    background-color: #eaecf0;
+    text-decoration: none;
 }
 
 /* Page title: the reference sets it at 1.8rem (28.8px) in its serif face and
@@ -672,16 +700,31 @@ a:focus {
 }
 /* The reference puts the shortcut in a small bordered box at the top right,
    so it can be read before the first answer scrolls into view. */
+/* The shortcut plate the reference floats at the top right: bold 13.33px text
+   on a pale fill, centred, with the shortcut itself in a small code frame. */
 .wk-faq__shortcut {
     float: right;
-    max-width: 12rem;
-    margin: 0 0 0.75rem 1rem;
-    padding: 0.35rem 0.6rem;
+    clear: both;
+    margin: 0 0 0.4167rem 0.8333rem;
+    padding: 5px;
     background-color: #f8f9fa;
-    border: 1px solid var(--wk-footer-rule);
+    border: 1px solid #a2a9b1;
     color: #202122;
     font-size: 0.8333em;
-    line-height: 1.4;
+    font-weight: 700;
+    line-height: 1.625;
+    text-align: center;
+}
+
+/* Scoped through the body wrapper so it outranks the general inline-code rule,
+   which would otherwise shrink the shortcut to 0.8333em with 0.1em padding. */
+.wk-faq__body .wk-faq__shortcut code {
+    padding: 1px 4px;
+    background-color: #f8f9fa;
+    border: 1px solid #dadde3;
+    font-family: monospace;
+    font-size: 1em;
+    font-weight: 700;
 }
 
 .wk-faq__toc-group {
@@ -1202,12 +1245,15 @@ html:has(#wk-color-dark:checked) .wk-appearance__group input:checked {
     position: relative;
 }
 
+/* The three dots that close the tab strip: the reference sets them a touch
+   larger than the tab labels. */
 .wk-page-tabs__more summary {
     list-style: none;
     cursor: pointer;
     padding: 0 0.25rem;
     color: var(--wk-footer-text);
-    line-height: 1.4;
+    font-size: 1.15rem;
+    line-height: 1.2;
 }
 
 .wk-page-tabs__more summary::-webkit-details-marker {
