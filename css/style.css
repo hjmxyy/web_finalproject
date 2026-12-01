@@ -60,6 +60,7 @@ a:focus {
     --wk-sister-link: #2f445c;  /* sister-project links, one shade darker */
     --wk-more-link: #3333ff;    /* the "More" word next to the submit button */
     --wk-terms-bar: #e9e8f9;    /* the "[show more]" strip under a long term list */
+    --wk-check-bg: #e2f6e2;     /* the "to be checked" banner under the translation rows */
 }
 
 /* .wk-shell: full-width wrapper with the 16-44px gutter, shared with the footer. */
@@ -1019,7 +1020,8 @@ a:focus {
 .wk-entry__sister {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    /* 40px mark + 20px gap: the sentence starts 60px in, as it does there. */
+    gap: 1.25rem;
     /* 7px, the gap the reference leaves between the two plates. */
     margin-bottom: 0.4375rem;
     padding: 5px;
@@ -1032,6 +1034,28 @@ a:focus {
 /* The sentence keeps the space the mark does not take. */
 .wk-entry__sister .wk-entry__sister-text {
     margin: 0;
+}
+
+/* The word the plate points at: its own line, one step in, bold. */
+.wk-entry__sister .wk-entry__sister-label {
+    margin: 0 0 0 10px;
+}
+
+/* Wikiquote sets that word in italic, as the reference does. */
+.wk-entry__sister.is-italic .wk-entry__sister-label {
+    font-style: italic;
+}
+
+/* The pale green banner under the translation rows. */
+.wk-entry__checknote {
+    margin: 0.4rem 0 0.6rem;
+    background-color: var(--wk-check-bg);
+}
+
+/* The list the last row folds away: one language a line. */
+.wk-entry__tbc {
+    margin: 0.25rem 0 0;
+    padding: 0 0 0.5rem 1.6rem;
 }
 
 /* The mark sits in a 40px square, whatever it is drawn from. */

@@ -39,10 +39,14 @@
 
     <!-- Sister projects: the two boxes the reference floats at the top. -->
     <sisters>
-      <sister project="wikipedia" lead="English Wikipedia has an article on:"
-              href="https://en.wikipedia.org/wiki/music" label="music" />
-      <sister project="wikiquote" lead="Wikiquote has a collection of quotations related to:"
-              href="https://en.wikiquote.org/wiki/Music" label="Music" />
+      <sister project="wikipedia" href="https://en.wikipedia.org/wiki/music" label="music"
+              style="bold">
+        <lead><![CDATA[English <a href="https://en.wiktionary.org/wiki/Wikipedia">Wikipedia</a> has an article on:]]></lead>
+      </sister>
+      <sister project="wikiquote" href="https://en.wikiquote.org/wiki/Music" label="Music"
+              style="italic">
+        <lead><![CDATA[<a href="https://en.wiktionary.org/wiki/Wikiquote">Wikiquote</a> has a collection of quotations related to:]]></lead>
+      </sister>
     </sisters>
 
   <language anchor="English" name="English" edit="1">
@@ -473,6 +477,59 @@
                         <span class="wk-entry__tt-more">More</span></p>
                     </form>
                   </li>
+                </ul>
+              </details>
+
+              <!-- The banner the reference prints under the three sense rows. -->
+              <div class="wk-entry__checknote">
+                <dl class="wk-entry__example"><dd><i>The translations below need to be checked and inserted above into the appropriate translation tables. See instructions at
+                  <a href="https://en.wiktionary.org/wiki/Wiktionary:Entry_layout#Translations">Wiktionary:Entry layout &sect;&nbsp;Translations</a>.</i></dd></dl>
+              </div>
+
+              <!-- The fourth row: forms still waiting for a check. -->
+              <details class="wk-entry__translations">
+                <summary class="wk-entry__gloss">
+                  <span class="wk-entry__gloss-text">Translations to be checked</span>
+                  <span class="wk-entry__gloss-toggle"><span class="wk-gloss-caret"></span></span>
+                </summary>
+                <ul class="wk-entry__tbc">
+              <li>Alabama: <i>(please verify)</i> olaachi</li>
+              <li>Azerbaijani: <i>(please verify)</i> not (az), musiqi (az)</li>
+              <li>Bengali: <i>(please verify)</i> বাজনা (bn) (bajn)</li>
+              <li>Breton: <i>(please verify)</i> sonerezh m, muzik m</li>
+              <li>Chamorro: <i>(please verify)</i> música, dandan</li>
+              <li>Gilbertese: <i>(please verify)</i> te katangitang</li>
+              <li>Haitian Creole: <i>(please verify)</i> mizik</li>
+              <li>Hiligaynon: <i>(please verify)</i> lanton</li>
+              <li>Hindi: <i>(please verify)</i> संगीत विद्या m (saṅgīt vidyā), संगीत (hi) m (saṅgīt), राग (hi) m (rāg), लय (hi) f (lay), ताल (hi) m (tāl), सुर (hi) m (sur), सुस्वर (hi) ? (susvar), तालैक्य ? (tālaikya)</li>
+              <li>Icelandic: <i>(please verify)</i> tónlist (is)</li>
+              <li>Interlingua: <i>(please verify)</i> musica</li>
+              <li>Latin: <i>(please verify)</i> mūsica f</li>
+              <li>Latvian: <i>(please verify)</i> mūzika f</li>
+              <li>Low German:
+                <ul>
+                  <li>Dutch Low Saxon: <i>(please verify)</i> meziek ?</li>
+                </ul>
+              </li>
+              <li>Luganda: <i>(please verify)</i> ennyimba class 9/10</li>
+              <li>Macedonian: <i>(please verify)</i> музика (mk) f (muzika)</li>
+              <li>Malagasy: <i>(please verify)</i> mozika (mg)</li>
+              <li>Malay: <i>(please verify)</i> dendang (ms)</li>
+              <li>Malayalam: <i>(please verify)</i> സംഗീതം (ml) (saṅgītaṁ)</li>
+              <li>Maltese: <i>(please verify)</i> mużika f</li>
+              <li>Marathi: <i>(please verify)</i> संगीत ? (saṅgīt)</li>
+              <li>Old English: <i>(please verify)</i> drēam m</li>
+              <li>Persian: <i>(please verify)</i> آهنگ (âhang), خنیا (fa) (xoniyâ)</li>
+              <li>Serbo-Croatian:
+                <ul>
+                  <li>Cyrillic: <i>(please verify)</i> гла̀зба f, му̀зика f</li>
+                  <li>Latin: <i>(please verify)</i> glàzba (sh) f, mùzika (sh) f</li>
+                </ul>
+              </li>
+              <li>Telugu: <i>(please verify)</i> సంగీతం (te) (saṅgītaṁ)</li>
+              <li>Thai: <i>(please verify)</i> ดนตรี (th) (dondtree)</li>
+              <li>Turkish: <i>(please verify)</i> müzik (tr)</li>
+              <li>Yiddish: <i>(please verify)</i> מוזיק f (muzik)</li>
                 </ul>
               </details>
             ]]></html>

@@ -140,11 +140,14 @@ function wk_entry_article(array $entry, string $selfUrl): void
             <!-- Sister plates: the entry's word on the other projects. -->
             <div class="wk-entry__sisters">
               <?php foreach ($entry['sisters'] as $sister) { ?>
-                <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?>">
+                <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?><?php echo $sister['style'] === 'italic' ? ' is-italic' : ''; ?>">
                   <span class="wk-entry__sister-icon" aria-hidden="true"></span>
-                  <p class="wk-entry__sister-text"><?php echo wk_escape($sister['lead']); ?>
-                    <a href="<?php echo wk_escape($sister['href']); ?>" target="_blank"
-                       rel="noopener noreferrer"><i><?php echo wk_escape($sister['label']); ?></i></a></p>
+                  <div class="wk-entry__sister-body">
+                    <p class="wk-entry__sister-text"><?php echo $sister['lead']; ?></p>
+                    <p class="wk-entry__sister-label"><a
+                       href="<?php echo wk_escape($sister['href']); ?>" target="_blank"
+                       rel="noopener noreferrer"><b><?php echo wk_escape($sister['label']); ?></b></a></p>
+                  </div>
                 </div>
               <?php } ?>
             </div>

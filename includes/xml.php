@@ -149,8 +149,8 @@ function wk_item_detail(string $id): ?array
  * level, because the level decides whether it prints as an h3 or as an h4.
  *
  * Nodes used: /items/item or /item_details/item (@id), item/headword,
- *             item/hatnote, item/language_count, item/sisters/sister (@project, @lead,
- *             @href, @label), item/language (@anchor, @name, @edit),
+ *             item/hatnote, item/language_count, item/sisters/sister (@project, @href,
+ *             @label, @style), sister/lead, item/language (@anchor, @name, @edit),
  *             language/sections/section (@id, @level, @edit), section/title,
  *             section/html, item/categories/category.
  */
@@ -199,11 +199,14 @@ function wk_item_find(string $fileName, string $id): ?array
 
         if (isset($node->sisters)) {
             foreach ($node->sisters->sister as $sister) {
+                /* The lead may hold links, so it is stored as markup in CDATA
+                   and printed as it stands; it is our own file, not user input. */
                 $sisters[] = [
                     'project' => (string) $sister['project'],
-                    'lead'    => (string) $sister['lead'],
+                    'lead'    => (string) $sister->lead,
                     'href'    => (string) $sister['href'],
                     'label'   => (string) $sister['label'],
+                    'style'   => (string) $sister['style'],
                 ];
             }
         }
