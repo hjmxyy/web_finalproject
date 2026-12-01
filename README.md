@@ -11,6 +11,30 @@ A Bootstrap front end that reproduces the main pages of the chosen reference sit
 (Part I), extended into a PHP + XML driven site (Part II). Data is stored in XML
 files under `data/`; MySQL is not used.
 
+## What we use from Bootstrap
+
+Bootstrap 5.3 is loaded from the official CDN in `includes/header.php`. The FAQ
+page builds on it rather than fighting it:
+
+- `row` + `g-0` + `col-12 col-lg-auto` carry the two-column FAQ layout, so the
+  columns stack below 992px without a media query of our own.
+- `d-flex flex-wrap align-items-center justify-content-between` drive the tab
+  strip.
+- `css/style.css` only pins the measurements the reference site uses (a 176px
+  contents column, a 916px article column); everything else is the framework.
+
+## Colour scheme
+
+One palette from Color Hunt is used on every page, declared once as custom
+properties at the top of `css/style.css`:
+
+| Token | Colour | Used for |
+| --- | --- | --- |
+| `--wk-paper` | `#f8f9fa` | panels, code blocks, the shortcut plate |
+| `--wk-wash` | `#eaecf0` | hover fills, quiet dividers |
+| `--wk-accent` | `#3366cc` | links, focus rings, the active tab |
+| `--wk-ink` | `#202122` | body text and headings |
+
 ## Folder structure
 
 ```
@@ -46,6 +70,10 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 ## Current status
 
 - [x] Shared footer (`includes/footer.php`, `css/style.css`)
-- [ ] Navbar + the eight pages
-- [ ] XML data files and the shared helpers in `includes/`
+- [x] FAQ page (`faq.php`) reproduced from the reference, content read from XML
+- [x] XML layer: `data/faq.xml` + `includes/xml.php` (loaded with `LIBXML_NONET`)
+- [ ] Site header and Appearance panel (placeholders in `includes/header.php`,
+      waiting for the team's version)
+- [ ] The other seven pages
+- [ ] `data/users.xml`, `data/items.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic
