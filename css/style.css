@@ -994,29 +994,43 @@ a:focus {
     margin: 0.4rem 0 0.4rem;
 }
 
-/* Sister boxes: the reference floats two 260px plates at the head of the
-   language section, so the first few sections read beside them. */
+/* The line above the first language heading: "See also: ...". */
+.wk-entry__hatnote {
+    margin: 0 0 1.3rem;
+    font-size: 1em;
+    line-height: 1.625;
+}
+
+/* A quoted use of the word, indented one step under its sense. */
+.wk-entry__example dd {
+    margin: 0 0 0.1rem 1.6rem;
+    font-style: italic;
+}
+
+/* Sister boxes: the reference floats two plates at the head of the language
+   section, so the first few sections read beside them. */
 .wk-entry__sisters {
     float: right;
-    width: 260px;
+    width: 262px;
     margin: 0 0 0.75rem 1.6rem;
 }
 
-/* One plate: grey card, hairline frame, mark on the left of the sentence. */
+/* One plate: pale card, hairline frame, mark on the left of the sentence. */
 .wk-entry__sister {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 0.5rem;
-    padding: 0.5rem 0.75rem;
-    background-color: var(--wk-wash);
+    gap: 0.5rem;
+    /* 7px, the gap the reference leaves between the two plates. */
+    margin-bottom: 0.4375rem;
+    padding: 5px;
+    background-color: var(--wk-paper);
     border: 1px solid var(--wk-footer-rule);
-    font-size: 0.875em;
-    line-height: 1.4;
+    font-size: 0.9em;
+    line-height: 1.625;
 }
 
 /* The sentence keeps the space the mark does not take. */
-.wk-entry__sister-text {
+.wk-entry__sister .wk-entry__sister-text {
     margin: 0;
 }
 

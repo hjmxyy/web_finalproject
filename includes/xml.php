@@ -135,23 +135,24 @@ function wk_item_detail(string $id): ?array
  *
  * Input : $fileName - which file inside data/ to read,
  *         $id       - the @id to look for.
- * Output: array with 'id', 'headword', 'language', 'language_count',
- *         'sisters', 'sections' and 'categories', or null when no entry
- *         carries that id.
+ * Output: array with 'id', 'headword', 'hatnote', 'language_count', 'sisters',
+ *         'languages' and 'categories', or null when no entry carries that id.
  *
  * The two files hold the same kind of entry - an item is the word, a detail is
  * a term built on it - so the shape of an entry is described once, here, and
  * only the file name differs.
  *
- * Sections keep the order of the file, which is also reading order and the
- * order of the contents box. Each one carries its heading level, because the
- * level decides whether the section prints as an h3 or as an h4.
+ * An entry is a list of language blocks, because one headword can exist in
+ * more than one language - "music" is English, then Interlingua, then Middle
+ * English. Each block keeps its sections in file order, which is also reading
+ * order and the order of the contents box; each section carries its heading
+ * level, because the level decides whether it prints as an h3 or as an h4.
  *
  * Nodes used: /items/item or /item_details/item (@id), item/headword,
- *             item/language, item/language_count, item/sisters/sister
- *             (@project, @lead, @href, @label), item/sections/section
- *             (@id, @level, @edit), section/title, section/html,
- *             item/categories/category.
+ *             item/hatnote, item/language_count, item/sisters/sister (@project, @lead,
+ *             @href, @label), item/language (@anchor, @name, @edit),
+ *             language/sections/section (@id, @level, @edit), section/title,
+ *             section/html, item/categories/category.
  */
 function wk_item_find(string $fileName, string $id): ?array
 {
@@ -160,15 +161,26 @@ function wk_item_find(string $fileName, string $id): ?array
             continue;
         }
 
-        $sections = [];
+        $languages = [];
 
-        foreach ($node->sections->section as $section) {
-            $sections[] = [
-                'id'     => (string) $section['id'],
-                'title'  => (string) $section->title,
-                'level'  => (int) $section['level'],
-                'edit'   => (string) $section['edit'],
-                'html'   => (string) $section->html,
+        foreach ($node->language as $language) {
+            $sections = [];
+
+            foreach ($language->sections->section as $section) {
+                $sections[] = [
+                    'id'    => (string) $section['id'],
+                    'title' => (string) $section->title,
+                    'level' => (int) $section['level'],
+                    'edit'  => (string) $section['edit'],
+                    'html'  => (string) $section->html,
+                ];
+            }
+
+            $languages[] = [
+                'anchor'   => (string) $language['anchor'],
+                'name'     => (string) $language['name'],
+                'edit'     => (string) $language['edit'],
+                'sections' => $sections,
             ];
         }
 
@@ -199,10 +211,10 @@ function wk_item_find(string $fileName, string $id): ?array
         return [
             'id'             => (string) $node['id'],
             'headword'       => (string) $node->headword,
-            'language'       => (string) $node->language,
+            'hatnote'        => isset($node->hatnote) ? (string) $node->hatnote : '',
             'language_count' => (int) $node->language_count,
             'sisters'        => $sisters,
-            'sections'       => $sections,
+            'languages'      => $languages,
             'categories'     => $categories,
         ];
     }

@@ -25,18 +25,6 @@ function wk_entry_article(array $entry, string $selfUrl): void
 {
     /* Live-site edit links: the entry's own name, with spaces as underscores. */
     $entryPath = rawurlencode(str_replace(' ', '_', $entry['headword']));
-
-    /* Contents: the language heads every row, and a level-4 section hangs under
-       the level-3 section before it. */
-    $tocChildren = [];
-
-    foreach ($entry['sections'] as $section) {
-        if ($section['level'] === 4 && $tocChildren !== []) {
-            $tocChildren[count($tocChildren) - 1]['children'][] = $section;
-        } else {
-            $tocChildren[] = ['section' => $section, 'children' => []];
-        }
-    }
     ?>
 
     <!-- Two columns, the same frame as the help page: contents left, article right. -->
@@ -50,32 +38,44 @@ function wk_entry_article(array $entry, string $selfUrl): void
           </summary>
           <p class="wk-toc-group"><a href="#top">Beginning</a></p>
           <ul class="wk-toc-list">
-            <li>
-              <a href="#<?php echo wk_escape($entry['language']); ?>"><svg
-                class="wk-toc-caret" viewBox="0 0 8 8" width="8" height="8"
-                aria-hidden="true" focusable="false"><path d="M1 2.5 4 5.5 7 2.5"
-                fill="none" stroke="currentColor" stroke-width="1.5" /></svg><?php
-                echo wk_escape($entry['language']);
-              ?></a>
-              <ul class="wk-toc-list">
-                <?php foreach ($tocChildren as $branch) { ?>
-                  <li>
-                    <a href="#<?php echo wk_escape($branch['section']['id']); ?>"><?php
-                      echo wk_escape($branch['section']['title']);
-                    ?></a>
-                    <?php if ($branch['children'] !== []) { ?>
-                      <ul class="wk-toc-list">
-                        <?php foreach ($branch['children'] as $child) { ?>
-                          <li><a href="#<?php echo wk_escape($child['id']); ?>"><?php
-                            echo wk_escape($child['title']);
-                          ?></a></li>
-                        <?php } ?>
-                      </ul>
-                    <?php } ?>
-                  </li>
-                <?php } ?>
-              </ul>
-            </li>
+            <?php foreach ($entry['languages'] as $language) {
+                  /* A level-4 section hangs under the level-3 section before it. */
+                  $branches = [];
+
+                  foreach ($language['sections'] as $section) {
+                      if ($section['level'] === 4 && $branches !== []) {
+                          $branches[count($branches) - 1]['children'][] = $section;
+                      } else {
+                          $branches[] = ['section' => $section, 'children' => []];
+                      }
+                  } ?>
+              <li>
+                <a href="#<?php echo wk_escape($language['anchor']); ?>"><svg
+                  class="wk-toc-caret" viewBox="0 0 8 8" width="8" height="8"
+                  aria-hidden="true" focusable="false"><path d="M1 2.5 4 5.5 7 2.5"
+                  fill="none" stroke="currentColor" stroke-width="1.5" /></svg><?php
+                  echo wk_escape($language['name']);
+                ?></a>
+                <ul class="wk-toc-list">
+                  <?php foreach ($branches as $branch) { ?>
+                    <li>
+                      <a href="#<?php echo wk_escape($branch['section']['id']); ?>"><?php
+                        echo wk_escape($branch['section']['title']);
+                      ?></a>
+                      <?php if ($branch['children'] !== []) { ?>
+                        <ul class="wk-toc-list">
+                          <?php foreach ($branch['children'] as $child) { ?>
+                            <li><a href="#<?php echo wk_escape($child['id']); ?>"><?php
+                              echo wk_escape($child['title']);
+                            ?></a></li>
+                          <?php } ?>
+                        </ul>
+                      <?php } ?>
+                    </li>
+                  <?php } ?>
+                </ul>
+              </li>
+            <?php } ?>
           </ul>
         </details>
       </aside>
@@ -117,17 +117,26 @@ function wk_entry_article(array $entry, string $selfUrl): void
           <button class="wk-page-tabs__more" type="button" aria-label="More">&#8942;</button>
         </nav>
 
-        <!-- ======================= language: English ======================= -->
-        <section id="<?php echo wk_escape($entry['language']); ?>">
+        <?php if ($entry['hatnote'] !== '') { ?>
+          <!-- The line above the first heading: a pointer to the appendix entry. -->
+          <div class="wk-entry__hatnote"><?php echo $entry['hatnote']; ?></div>
+          <!-- /Hatnote -->
+        <?php } ?>
+
+        <?php /* One block per language, in the order the data file lists them. */
+              foreach ($entry['languages'] as $languageIndex => $language) { ?>
+
+        <!-- ====================== language: <?php echo wk_escape($language['name']); ?> ====================== -->
+        <section id="<?php echo wk_escape($language['anchor']); ?>">
 
           <div class="wk-entry__heading wk-entry__heading--language">
-            <h2><?php echo wk_escape($entry['language']); ?></h2>
+            <h2><?php echo wk_escape($language['name']); ?></h2>
             <span class="wk-entry__editsection">[<a
-              href="https://en.wiktionary.org/w/index.php?title=<?php echo $entryPath; ?>&amp;action=edit&amp;section=1"
+              href="https://en.wiktionary.org/w/index.php?title=<?php echo $entryPath; ?>&amp;action=edit&amp;section=<?php echo wk_escape($language['edit']); ?>"
               target="_blank" rel="noopener noreferrer">edit</a>]</span>
           </div>
 
-          <?php if ($entry['sisters'] !== []) { ?>
+          <?php if ($languageIndex === 0 && $entry['sisters'] !== []) { ?>
             <!-- Sister plates: the entry's word on the other projects. -->
             <div class="wk-entry__sisters">
               <?php foreach ($entry['sisters'] as $sister) { ?>
@@ -142,7 +151,7 @@ function wk_entry_article(array $entry, string $selfUrl): void
             <!-- /Sister plates -->
           <?php } ?>
 
-          <?php foreach ($entry['sections'] as $section) {
+          <?php foreach ($language['sections'] as $section) {
                 /* The data file may only ask for the two levels the entry uses. */
                 $tag = $section['level'] === 4 ? 'h4' : 'h3'; ?>
             <!-- ==================== <?php echo wk_escape($section['title']); ?> ==================== -->
@@ -161,7 +170,8 @@ function wk_entry_article(array $entry, string $selfUrl): void
           <?php } ?>
 
         </section>
-        <!-- ====================== /language: English ======================= -->
+        <!-- ===================== /language: <?php echo wk_escape($language['name']); ?> ===================== -->
+        <?php } ?>
 
         <!-- Category line that closes the entry, as on the reference. -->
         <div class="wk-catlinks">
