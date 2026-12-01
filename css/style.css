@@ -347,6 +347,11 @@ a:focus {
     border-bottom-color: var(--wk-footer-rule);
 }
 
+/* A tab that points at a page which does not exist keeps the red link ink. */
+.wk-page-tabs a.new {
+    color: var(--wk-red-link);
+}
+
 /* The active tab keeps a solid ink underline. */
 .wk-page-tabs a.is-active {
     color: var(--wk-footer-text);
