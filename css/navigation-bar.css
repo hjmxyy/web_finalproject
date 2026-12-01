@@ -1,0 +1,271 @@
+/*
+Group 4
+Members: 
+SHI Hau Yan
+HUI Ka Tung
+HUANG Kin Ming
+Date: 1 December 2026
+Assignment: Final Project Part I - Wiktionary Navigation Bar
+*/
+
+
+/* Navigation Bar Start */
+/* Use "Wiki-navbar" to distinguish from Login-Page's navigation variables */
+.wiki-navbar {
+  padding: 6px 24px;
+  background-color: #fff;
+  color: #202122;
+}
+
+/* Navigation Section Grid Setting 
+20% for Mini Bar and Icon
+55% for Search Bar
+25% for Right-Navigation Item including Preference
+*/
+.wiki-navbar .container-fluid {
+  display: grid;
+  grid-template-columns: 20% 55% 25%;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* Left-Navigation Bar Section */
+.wiki-navbar .nav-bar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Mini Bar Section */
+.wiki-navbar .nav-minisidebar {
+  display: flex;
+  align-items: center;
+}
+
+/* Mini Bar Item Links */
+.wiki-navbar .nav-minisidebar .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  padding: 4px;
+  border: 0;
+  background-color: transparent;
+}
+
+/* Menu Burger Icon Image Size */
+.wiki-navbar .nav-minisidebar .nav-link img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Sidebar Menu Style */
+.wiki-navbar .nav-minisidebar .menu {
+  min-width: 190px;
+  background-color: #fff;
+  color: #202122;
+}
+
+/* Menu Item Font Colour */
+.wiki-navbar .nav-minisidebar .menu-item {
+  color: #36c;
+}
+
+/* Wiki Logo Section | Combine 3 image : icon + Wiktionary + The free dictionary */
+.wiki-navbar .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0;
+}
+
+/* Icon Image size */
+.wiki-navbar .nav-logo-icon {
+  display: block;
+  width: 50px;
+  height: auto;
+}
+
+/* Wiktionary and The free dictionary Section */
+.wiki-navbar .nav-logo-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Wiktionary Size */
+.wiki-navbar .nav-logo-wordmark {
+  display: block;
+  width: 155px;
+  height: auto;
+}
+
+/* The free dictionary Size */
+.wiki-navbar .nav-logo-tagline {
+  display: block;
+  width: 145px;
+  height: auto;
+}
+
+/* Left Navigation End */
+
+/* Middle Search Bar Start */
+
+/* Search Bar Padding */
+.wiki-navbar .nav-search {
+  min-width: 0;
+  padding: 0 16px;
+}
+
+/* Search Bar Size */
+.wiki-navbar .nav-search form {
+  display: flex;
+  width: 100%;
+  max-width: 620px;
+}
+
+/* Search Bar Placement */
+.wiki-navbar .nav-search-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Search Bar Field Wording Style */
+.wiki-navbar .nav-search-field .form-control {
+  width: 100%;
+  height: 36px;
+  padding: 6px 12px 6px 36px;
+  border: 1px solid #a2a9b1;
+  border-radius: 0;
+  background-color: #fff;
+  color: #202122;
+}
+
+/* Search Bar Icon */
+.wiki-navbar .nav-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #72777d;
+  border-radius: 50%;
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+
+/* Search Bar Field  */
+.wiki-navbar .nav-search-icon::after {
+  position: absolute;
+  right: -5px;
+  bottom: -2px;
+  width: 6px;
+  height: 2px;
+  background-color: #72777d;
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* Search Bar "Search Button" Style */
+.wiki-navbar .nav-search-button {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #a2a9b1;
+  border-left: 0;
+  border-radius: 0;
+  background-color: #f8f9fa;
+  color: #202122;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Middle Search Bar Section End */
+
+/* Right-Navigation Section Start */
+
+/* Right-Navigation Bar Section Style */
+.wiki-navbar .nav-bar-right {
+  display: flex;
+  align-items: center;
+/* Place align to the end */
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+/* Right Navigation Bar Font colour */
+.wiki-navbar .nav-bar-right a {
+  color: #36c;
+  text-decoration: none;
+}
+
+/* Right Navigation Bar End */
+
+
+/* Mobile Size of the Navigation Section */
+@media (max-width: 1399px) {
+  .wiki-navbar .container-fluid {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+
+  .wiki-navbar .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+  }
+
+  .wiki-navbar .nav-search form {
+    max-width: none;
+  }
+
+  .wiki-navbar .nav-bar-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 575px) {
+  .wiki-navbar {
+    padding: 8px 12px;
+  }
+
+  .wiki-navbar .container-fluid {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-navbar .nav-logo-icon {
+    width: 42px;
+  }
+
+  .wiki-navbar .nav-logo-wordmark {
+    width: 120px;
+  }
+
+  .wiki-navbar .nav-logo-tagline {
+    width: 115px;
+  }
+
+  .wiki-navbar .nav-search {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .wiki-navbar .nav-bar-right {
+    grid-column: 1;
+    grid-row: 3;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    white-space: normal;
+  }
+}
