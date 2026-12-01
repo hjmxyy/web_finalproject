@@ -18,7 +18,7 @@ body {
     /* The reference names no face, so sans-serif here gives the same wrap. */
     font-family: sans-serif;
     /* Reference ink #202122, a shade darker than Bootstrap's #212529. */
-    color: #202122;
+    color: var(--wk-ink);
     background-color: #ffffff;
 }
 
@@ -47,13 +47,16 @@ a:focus {
  *
  * The two greys below them (#a2a9b1, #72777d) are the neutral mid-tones the
  * reference uses for hairlines and disabled labels; they are shades of the ink,
- * not extra palette entries.
+ * not extra palette entries. The same goes for the article's code blocks: their
+ * frame greys and the five syntax inks come from the reference's own code
+ * colouring, so they are copied as measured and are not part of the palette.
  * -------------------------------------------------------------------------- */
 :root {
     --wk-paper: #f8f9fa;        /* palette paper */
     --wk-wash: #eaecf0;         /* palette wash */
     --wk-accent: #3366cc;       /* palette accent */
     --wk-ink: #202122;          /* palette ink */
+    --wk-ink-strong: #101418;   /* headings and code: one step darker */
 
     --wk-link: var(--wk-accent);
     --wk-link-hover: #2a4b8d;   /* the accent pressed one step darker */
@@ -291,14 +294,14 @@ a:focus {
 }
 
 .wk-page-languages:hover {
-    background-color: #eaecf0;
+    background-color: var(--wk-wash);
     text-decoration: none;
 }
 
 /* Title at 1.8rem serif; the rule belongs to the tab strip, not the heading. */
 .wk-page-title {
     margin: 0;
-    color: #101418;
+    color: var(--wk-ink-strong);
     font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
     font-size: 1.8em;
     font-weight: normal;
@@ -365,7 +368,7 @@ a:focus {
 .wk-faq__toc-panel {
     margin-bottom: 1.5rem;
     padding: 0.75rem 1rem;
-    background-color: #f8f9fa;
+    background-color: var(--wk-paper);
     border: 1px solid var(--wk-footer-rule);
 }
 
@@ -465,15 +468,16 @@ a:focus {
         column-gap: 2.5rem 2.25rem;
     }
 }
+
 /* Shortcut plate: a bordered box at the top right, 13.33px bold on a pale fill. */
 .wk-faq__shortcut {
     float: right;
     clear: both;
     margin: 0 0 0.4167rem 0.8333rem;
     padding: 5px;
-    background-color: #f8f9fa;
-    border: 1px solid #a2a9b1;
-    color: #202122;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+    color: var(--wk-ink);
     font-size: 0.8333em;
     font-weight: 700;
     line-height: 1.625;
@@ -483,7 +487,7 @@ a:focus {
 /* Scoped to outrank the general inline-code rule. */
 .wk-faq__body .wk-faq__shortcut code {
     padding: 1px 4px;
-    background-color: #f8f9fa;
+    background-color: var(--wk-paper);
     border: 1px solid #dadde3;
     font-family: monospace;
     font-size: 1em;
@@ -530,7 +534,6 @@ a:focus {
 
 /* Body copy at 16px on a 26px line, not 14px. */
 .wk-faq__question,
-.wk-faq__answer,
 .wk-faq__body p,
 .wk-faq__body dd,
 .wk-faq__body li {
@@ -565,11 +568,11 @@ a:focus {
 /* Wiki markup keeps its code box, as on the reference. */
 .wk-faq__body code {
     padding: 0.1rem 0.25rem;
-    background-color: #f8f9fa;
+    background-color: var(--wk-paper);
     border: 1px solid #dbdde2;
     border-radius: 2px;
     /* Reference prints inline code in the heading ink on a pale panel. */
-    color: #101418;
+    color: var(--wk-ink-strong);
     font-family: monospace;
     /* Body size and a 26px line box; only the face changes. */
     font-size: 1em;
@@ -589,13 +592,13 @@ a:focus {
 .wk-faq__body pre {
     margin: 0.75rem 0;
     padding: 0.8rem 1rem;
-    background-color: #f8f9fa;
+    background-color: var(--wk-paper);
     border: 1px solid #dbdde2;
     /* Code blocks at body size, not smaller. */
     font-family: monospace;
     font-size: 1em;
     line-height: 1.3;       /* 20.8px, the line box the reference blocks use */
-    color: #101418;
+    color: var(--wk-ink-strong);
     overflow-x: auto;
     tab-size: 4;
 }
@@ -618,7 +621,7 @@ a:focus {
 }
 
 .wk-faq__body pre .p {
-    color: #101418;
+    color: var(--wk-ink-strong);
 }
 
 .wk-faq__body pre .nt {
@@ -661,8 +664,8 @@ a:focus {
     width: 262px;
     margin: 0 0 0.45rem 0.45rem;
     padding: 5px;
-    background-color: #f8f9fa;
-    border: 1px solid #a2a9b1;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
     font-size: 90%;
     line-height: 1.625;     /* 23.4px at 14.4px, as on the reference */
 }
@@ -702,8 +705,8 @@ a:focus {
 .wk-catlinks {
     margin-top: 1rem;
     padding: 5px;
-    background-color: #f8f9fa;
-    border: 1px solid #a2a9b1;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
     font-size: 1em;
     clear: both;
 }
@@ -725,14 +728,8 @@ a:focus {
     font-weight: normal;
 }
 
-.wk-faq__question strong,
-.wk-faq__answer strong {
+.wk-faq__question strong {
     font-weight: bold;
-}
-
-.wk-faq__answer {
-    /* dd in the reference is indented by 1.6em. */
-    margin: 0 0 0.5rem 1.6em;
 }
 
 /* Topic heading: 24px serif, 1px rule and 4px gap under it. */
@@ -741,7 +738,7 @@ a:focus {
     margin: 1.625rem 0 0.375rem;
     padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--wk-footer-rule);
-    color: #101418;
+    color: var(--wk-ink-strong);
     font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
     font-size: 1.5em;
     font-weight: normal;
@@ -754,11 +751,7 @@ a:focus {
  * so our layout and the CDN build change at the same widths.
  * ========================================================================== */
 @media (max-width: 767.98px) {
-    /* On tablets the search takes its own row; min-width:0 keeps it from overflowing. */
-                /* Smaller wordmark and menu glyph, so the row keeps its room. */
-                    /* 12px gap: the row measures 339px, what a 375px phone leaves. */
-        /* Tighter gaps so logo, links and search fit one phone row. */
-        /* A floated box would squeeze the answers, so it becomes a block. */
+    /* A floated box would squeeze the answers, so it becomes a block. */
     .wk-faq__shortcut {
         /* inline-block keeps the box as wide as its text on a phone. */
         float: none;
@@ -826,7 +819,7 @@ a:focus {
 }
 
 .wk-page-tabs__more:hover {
-    background-color: #eaecf0;
+    background-color: var(--wk-wash);
 }
 
 .wk-page-tabs__more:focus-visible {
