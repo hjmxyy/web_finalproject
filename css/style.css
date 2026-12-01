@@ -403,13 +403,60 @@ a:focus {
     column-gap: 1.25rem;
 }
 
+/* Heading row of the contents box: the label, the grey fold pill beside it, and
+   the 1px hairline the reference rules the row off with. The row is the click
+   target for folding the list, so it carries the pointer cursor. */
+.wk-faq__toc-summary {
+    display: block;
+    /* The rule under the row starts where the panel starts, not where the
+       label does: the row borrows the panel's 12px indent, so the label sits
+       a few pixels inside the rule the way it does on the reference. */
+    margin-left: -0.75rem;
+    padding: 0 0 6px 0.3rem;
+    border-bottom: 1px solid var(--wk-wash);
+    list-style: none;
+    cursor: pointer;
+}
+
+/* Chrome and Safari draw their own triangle on a <summary>; the reference has
+   no marker at all, so it is removed instead of being hidden by colour. */
+.wk-faq__toc-summary::-webkit-details-marker {
+    display: none;
+}
+
 /* The contents heading is a label, not a section title: no serif, weight 700,
-   and the faint rule the reference draws under it. */
+   and the 8px right margin that keeps the fold pill off the text. */
 .wk-faq__toc-title {
-    color: var(--wk-footer-text);
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--wk-ink);
     font-family: inherit;
     font-size: 0.875rem;
     font-weight: 700;
+    line-height: 1.6;
+}
+
+/* The fold control: the 12px grey pill the reference puts after the label. It
+   reads "hide" while the list is open and "show" once it is folded; both the
+   wording and the fill come from CSS, so clicking the pill only toggles the
+   <details> and never follows a link. */
+.wk-faq__toc-toggle {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
+    background-color: var(--wk-wash);
+    color: var(--wk-ink);
+    font-size: 12px;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.wk-faq__toc-toggle::after {
+    content: "hide";
+}
+
+.wk-faq__toc-box:not([open]) .wk-faq__toc-toggle::after {
+    content: "show";
 }
 
 /* The summary row is the heading plus the small grey hide/show button that the

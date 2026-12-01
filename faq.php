@@ -47,6 +47,11 @@ require __DIR__ . '/includes/header.php';
     <details class="wk-faq__toc-box" open>
       <summary class="wk-faq__toc-summary">
         <span class="wk-faq__toc-title">Contents</span>
+        <!-- The pill beside the heading is the fold control, as on the
+             reference: it reads "hide" while the list is open and "show"
+             while it is folded, and style.css does both the wording and the
+             greying so the markup needs no script. -->
+        <span class="wk-faq__toc-toggle" aria-hidden="true"></span>
       </summary>
       <?php /* On the reference the group label is itself a link back to the top
                of the page, and it is set in bold. */ ?>
