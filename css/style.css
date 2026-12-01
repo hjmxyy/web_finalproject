@@ -28,6 +28,7 @@ a {
 }
 
 a:hover,
+/* Keyboard focus gets the same underline as hover. */
 a:focus {
     text-decoration: underline;
 }
@@ -107,10 +108,12 @@ a:focus {
     margin: 0;
 }
 
+/* The "last edited" line keeps a short gap above the licence. */
 .wk-footer__lastedit {
     margin-bottom: 0.55rem;
 }
 
+/* Break the long licence line rather than widen the page. */
 .wk-footer__license {
     overflow-wrap: break-word;  /* long words wrap instead of widening the page */
 }
@@ -122,6 +125,7 @@ a:focus {
 }
 
 .wk-footer__license a:hover,
+/* Licence links darken and underline on hover and on focus. */
 .wk-footer__license a:focus {
     color: var(--wk-link-hover);
     text-decoration: underline;
@@ -138,6 +142,7 @@ a:focus {
     margin: 0;
 }
 
+/* Legal links take the palette link colour and wrap if needed. */
 .wk-footer__links a {
     color: var(--wk-link);
     text-decoration: none;
@@ -145,6 +150,7 @@ a:focus {
 }
 
 .wk-footer__links a:hover,
+/* The same pressed colour for focus as for hover. */
 .wk-footer__links a:focus {
     color: var(--wk-link-hover);
     text-decoration: underline;
@@ -180,6 +186,7 @@ a:focus {
     flex: 0 0 auto;
 }
 
+/* The two logo buttons sit on one row. */
 .wk-footer__icons-list {
     display: flex;
     align-items: center;
@@ -207,6 +214,7 @@ a:focus {
     text-decoration: none;
 }
 
+/* Logos keep their own proportions inside the row. */
 .wk-footer__icons img {
     display: block;
     max-width: 100%;
@@ -294,6 +302,7 @@ a:focus {
     cursor: pointer;
 }
 
+/* The language button fills with the wash on hover. */
 .wk-page-languages:hover {
     background-color: var(--wk-wash);
     text-decoration: none;
@@ -315,6 +324,7 @@ a:focus {
 }
 
 .wk-main a:hover,
+/* Links inside the main column darken on focus. */
 .wk-main a:focus {
     color: var(--wk-link-hover);
 }
@@ -330,6 +340,7 @@ a:focus {
     font-size: 0.875rem;
 }
 
+/* Each tab group is one flex row with a fixed gap. */
 .wk-page-tabs__group {
     display: flex;
     gap: 1.25rem;
@@ -340,6 +351,7 @@ a:focus {
     margin-left: auto;
 }
 
+/* A tab is a 33px block whose underline sits on the strip rule. */
 .wk-page-tabs a {
     display: block;
     /* -1px lands the underline on the strip rule; padding + line box give 33px. */
@@ -350,11 +362,13 @@ a:focus {
     text-decoration: none;
 }
 
+/* Hover previews the tab underline in hairline grey. */
 .wk-page-tabs a:hover {
     color: var(--wk-link-hover);
     border-bottom-color: var(--wk-footer-rule);
 }
 
+/* The active tab keeps a solid ink underline. */
 .wk-page-tabs a.is-active {
     color: var(--wk-footer-text);
     border-bottom-color: var(--wk-footer-text);
@@ -425,10 +439,12 @@ a:focus {
     cursor: pointer;
 }
 
+/* While open the toggle reads "hide". */
 .wk-toc-toggle::after {
     content: "hide";
 }
 
+/* Folded, the same toggle reads "show". */
 .wk-toc-box:not([open]) .wk-toc-toggle::after {
     content: "show";
 }
@@ -503,6 +519,7 @@ a:focus {
     font-weight: 700;
 }
 
+/* The contents group label: bold, one step down in size. */
 .wk-toc-group {
     margin: 0.6rem 0 0.25rem;
     color: var(--wk-footer-text);
@@ -516,10 +533,12 @@ a:focus {
     text-decoration: none;
 }
 
+/* Group labels underline on hover like the rows below. */
 .wk-toc-group a:hover {
     text-decoration: underline;
 }
 
+/* Contents rows: no bullets, 14px, tight leading. */
 .wk-toc-list {
     margin: 0;
     padding: 0;
@@ -528,6 +547,7 @@ a:focus {
     line-height: 1.45;
 }
 
+/* A row fills its 32px line, so the whole row is clickable. */
 .wk-toc-list a {
     display: block;
     /* 20px line box + 6px each side = the reference's 32px row. */
@@ -537,6 +557,7 @@ a:focus {
     text-decoration: none;
 }
 
+/* Rows underline on hover; the ink colour stays. */
 .wk-toc-list a:hover {
     text-decoration: underline;
 }
@@ -563,20 +584,24 @@ a:focus {
     margin: 0.5rem 0 1rem;
 }
 
+/* Definition lists lose the default gap above and below. */
 .wk-article dl {
     margin: -0.5rem 0 0.5rem;
 }
 
+/* The definition is indented under its term, as on the reference. */
 .wk-article dd {
     margin: 0 0 0.1rem 1.6em;
 }
 
 .wk-article ul,
+/* Ordered lists keep the reference's 26px indent. */
 .wk-article ol {
     margin: 0.3rem 0 0 1.6em;
     padding-left: 1.1em;
 }
 
+/* Items sit closer together than the browser default. */
 .wk-article li {
     margin-bottom: 0.1rem;
 }
@@ -597,7 +622,7 @@ a:focus {
     white-space: pre-wrap;
 }
 
-/* Han-script terms (呢喃) print 20% larger. */
+/* Han-script terms on the page print 20% larger. */
 .wk-article .wk-hani {
     font-size: 1.2em;
     font-style: normal;
@@ -636,20 +661,24 @@ a:focus {
     font-weight: 700;
 }
 
+/* Punctuation inside a code sample prints in the darker ink. */
 .wk-article pre .p {
     color: var(--wk-ink-strong);
 }
 
+/* XML tag names, as the reference's highlighter colours them. */
 .wk-article pre .nt {
     color: #008000;
     font-weight: 700;
 }
 
+/* Attribute names use the reference's purple. */
 .wk-article pre .gu {
     color: #800080;
     font-weight: 700;
 }
 
+/* Keywords in a code sample use the reference's green. */
 .wk-article pre .k {
     color: #008000;
 }
@@ -667,6 +696,7 @@ a:focus {
     color: #bf3c2c;
 }
 
+/* A red link keeps its colour when underlined on hover. */
 .wk-article a.new:hover {
     color: #bf3c2c;
 }
@@ -686,6 +716,7 @@ a:focus {
     line-height: 1.625;     /* 23.4px at 14.4px, as on the reference */
 }
 
+/* The plate holds the logo at a fixed 44px square. */
 .wk-faq__ipbox-logo {
     display: flex;
     flex: none;
@@ -694,12 +725,14 @@ a:focus {
     width: 44px;
 }
 
+/* The logo fills the plate without stretching. */
 .wk-faq__ipbox-logo img {
     display: block;
     width: 44px;
     height: 40px;
 }
 
+/* The note sits just off the plate. */
 .wk-faq__ipbox-text {
     margin-left: 0.55em;
 }
@@ -727,6 +760,7 @@ a:focus {
     clear: both;
 }
 
+/* Categories read as one run of inline items. */
 .wk-catlinks ul {
     display: inline;
     margin: 0;
@@ -734,6 +768,7 @@ a:focus {
     list-style: none;
 }
 
+/* Each category stays inline so the row wraps naturally. */
 .wk-catlinks li {
     display: inline;
 }
@@ -750,6 +785,7 @@ a:focus {
     font-weight: normal;
 }
 
+/* The "Q:" label stays bold inside the answered question. */
 .wk-faq__question strong {
     font-weight: bold;
 }
@@ -827,6 +863,7 @@ a:focus {
     font-size: 13px;
 }
 
+/* The bracket keeps a hair of space around the word. */
 .wk-entry__editsection a {
     margin: 0 0.15rem;
     font-size: 1em;
@@ -855,6 +892,7 @@ a:focus {
     margin: 0.4rem 0 0.4rem;
 }
 
+/* The headword prints bold on its line. */
 .wk-entry__headword {
     font-weight: 700;
 }
@@ -864,6 +902,7 @@ a:focus {
     display: inline;
 }
 
+/* The chip is an inline fold that never splits across lines. */
 .wk-entry__nym-chip {
     display: inline;
     /* The chip is short; keep its bracket on the same line as the word. */
@@ -876,6 +915,7 @@ a:focus {
     cursor: pointer;
 }
 
+/* Hide the browser's own fold triangle on the chip. */
 .wk-entry__nym-chip::-webkit-details-marker {
     display: none;
 }
@@ -885,6 +925,7 @@ a:focus {
     content: "[";
 }
 
+/* Close the chip's bracket after its caret. */
 .wk-entry__nym-chip::after {
     content: "]";
 }
@@ -900,6 +941,7 @@ a:focus {
     border-bottom: 4px solid currentColor;
 }
 
+/* Folded, the caret points down again. */
 .wk-entry__nyms-fold:not([open]) .wk-nym-caret {
     transform: rotate(180deg);
 }
@@ -914,6 +956,7 @@ a:focus {
     margin: 0.1rem 0 0;
 }
 
+/* The "Antonym:" label prints one size smaller. */
 .wk-entry__nym-label {
     font-size: smaller;
 }
@@ -941,6 +984,7 @@ a:focus {
     cursor: pointer;
 }
 
+/* Hide the browser's own triangle on the gloss bar. */
 .wk-entry__gloss::-webkit-details-marker {
     display: none;
 }
@@ -966,16 +1010,19 @@ a:focus {
     font-weight: 400;
 }
 
+/* The word before the caret, as the reference writes it. */
 .wk-entry__gloss-toggle::before {
     content: "[show";
     /* A trailing space would collapse at the flex edge, so a margin spaces it. */
     margin-right: 0.15rem;
 }
 
+/* Close the toggle's bracket after its caret. */
 .wk-entry__gloss-toggle::after {
     content: "]";
 }
 
+/* Open, the same toggle reads "hide". */
 .wk-entry__translations[open] .wk-entry__gloss-toggle::before {
     content: "[hide";
 }
@@ -989,6 +1036,7 @@ a:focus {
     border-top: 5px solid currentColor;
 }
 
+/* Open, the caret points up. */
 .wk-entry__translations[open] .wk-entry__gloss-toggle .wk-gloss-caret {
     transform: rotate(180deg);
 }
@@ -1008,6 +1056,7 @@ a:focus {
     font-size: 0.8em;
 }
 
+/* Sister-project links carry no external arrow. */
 .wk-entry__tt-list a.external::after {
     content: none;
 }
@@ -1033,6 +1082,7 @@ a:focus {
     column-gap: 0;
 }
 
+/* Terms sit on tight single lines. */
 .wk-entry__tt-list li {
     margin: 0;
 }
@@ -1043,6 +1093,7 @@ a:focus {
     padding: 4px 0 14px;
 }
 
+/* The input row keeps a hair of padding, not a paragraph gap. */
 .wk-entry__translations .wk-entry__tt-add p {
     margin: 0;
     padding: 0.05rem 0;
@@ -1190,10 +1241,12 @@ a:focus {
     box-shadow: 0 -6px 0 var(--wk-footer-text), 0 6px 0 var(--wk-footer-text);
 }
 
+/* The three-dot button fills with the wash on hover. */
 .wk-page-tabs__more:hover {
     background-color: var(--wk-wash);
 }
 
+/* Keyboard focus rings the button inside its own box. */
 .wk-page-tabs__more:focus-visible {
     outline: 2px solid var(--wk-link);
     outline-offset: -2px;
