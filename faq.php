@@ -155,7 +155,9 @@ require __DIR__ . '/includes/header.php';
       <summary class="wk-faq__toc-summary">
         <span class="wk-faq__toc-title">Contents</span>
       </summary>
-      <p class="wk-faq__toc-group">Beginning</p>
+      <?php /* On the reference the group label is itself a link back to the top
+               of the page, and it is set in bold. */ ?>
+      <p class="wk-faq__toc-group"><a href="#top">Beginning</a></p>
       <ul class="wk-faq__toc">
         <?php foreach ($faq as $section) { ?>
           <li><a href="#<?php echo $section['id']; ?>"><?php echo wk_escape($section['title']); ?></a></li>
