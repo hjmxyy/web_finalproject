@@ -1,0 +1,601 @@
+/*
+Group 4
+Members: 
+SHI Hau Yan
+HUI Ka Tung
+HUANG Kin Ming
+Date: 1 December 2026
+Assignment: Final Project Part I - Wiktionary Create Account Page
+*/
+/* Light Theme of the Website | Will Revise when the Appearance Function is ready */
+html {
+    color-scheme: light;
+}
+
+/* White Background Colour with Suitbale Font Sytle and 0 Margin */
+body {
+    margin: 0;
+    background-color: #fff;
+    color: #202122;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation Bar Start */
+/* Login Page Navigation bar */
+.navbar {
+    padding: 6px 24px;
+    background-color: #fff;
+    color: #202122;
+}
+
+/*  */
+.navbar .container-fluid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    background-color: #fff;
+}
+
+/* Left Part of Navigation */
+.nav-bar-left {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+/* Sidebar Menu */
+.nav-minisidebar {
+    display: flex;
+    align-items: center;
+}
+
+/* Sidebar Menu Links */
+.nav-minisidebar .nav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 40px;
+    padding: 4px;
+    border: 0;
+    background-color: transparent;
+}
+
+/* Menu Burger Icon Image Size */
+.nav-minisidebar .nav-link img {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+/* .nav-minisidebar .menu {
+ min-width: 190px;
+ background-color: #fff;
+ color: #202122;
+} */
+/* Menu Item Font Colour */
+.nav-minisidebar .menu .menu-item {
+    color: #36c;
+}
+
+/* Wiki Logo Section | Combine 3 image : icon + Wiktionary + The free dictionary */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 0;
+}
+
+/* Icon Image size */
+.nav-logo-icon {
+    display: block;
+    width: 50px;
+    height: auto;
+}
+
+/* Wiktionary and The free dictionary Section */
+.nav-logo-words {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+}
+
+/* Wiktionary Size */
+.nav-logo-wordmark {
+    display: block;
+    width: 155px;
+    height: auto;
+}
+
+/* The free dictionary Size */
+.nav-logo-tagline {
+    display: block;
+    width: 145px;
+    height: auto;
+}
+
+/* Left Navigation End */
+/* Right Navigation Bar Start */
+.nav-bar-right {
+    display: flex;
+    align-items: center;
+    /* Place align to the end */
+    justify-content: flex-end;
+    gap: 14px;
+    margin-left: auto;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+/* Right Navigation Bar Font colour */
+.nav-bar-right a {
+    color: #36c;
+    text-decoration: none;
+}
+
+.nav-bar-right a[aria-current="page"] {
+    color: #5459a6;
+}
+
+/* Right Navigation Bar End */
+/* Navigation Bar End */
+/* Heading Start */
+/* Page heading and horizontal lines */
+.login-layout {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto 48px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mobile Login-Layout Size */
+@media (min-width: 1200px) {
+    .login-layout {
+        padding-left: 9%;
+        padding-right: 9%;
+    }
+}
+
+/* Heading Placement */
+.login-content {
+    max-width: none;
+    margin: 0;
+    padding: 0 28px 64px;
+}
+
+/* Heading : Log in Style  */
+.login-content h1 {
+    margin: 12px 0 4px;
+    color: #202122;
+    font-family: Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+}
+
+/* Separate Lines Style */
+.login-content hr {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #a2a9b1;
+    opacity: 1;
+}
+
+/* Vertical Dot Button Section Style */
+.page-tools {
+    position: relative;
+    height: 34px;
+    padding-right: 4px;
+    font-size: 28px;
+    line-height: 34px;
+    text-align: right;
+}
+
+/* Vertical Dot Button Style */
+.page-tools-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: #fff;
+    box-shadow: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.page-tools-button:focus,
+.page-tools-button:active,
+.page-tools-button[aria-expanded="true"] {
+    background-color: #fff;
+    box-shadow: none;
+}
+
+/* Vertical Dot Image Style */
+.page-tools-button img {
+    display: block;
+    width: 24px;
+    height: 24px;
+}
+
+/* Vertical Dot Menu Content Style */
+.page-tools .menu {
+    min-width: 210px;
+    border: 1px solid #eaecf0;
+    border-radius: 0;
+    background-color: #fff;
+    color: #202122;
+    box-shadow: none;
+    text-align: left;
+}
+
+/* Vertical Dot Menu "Tools" Style */
+.page-tools .menu-header {
+    color: #202122;
+    font-weight: 700;
+}
+
+/* Vertical Dot Menu "Tools" and "General" Font Colour */
+.page-tools .menu-text {
+    color: #54595d;
+}
+
+/* Vertical Dot Menu "Tools" and "General" Divider Style */
+.page-tools .menu-divider {
+    border-color: #eaecf0;
+}
+
+/* Vertical Dot Menu other Items Font Colour */
+.page-tools .menu-item {
+    color: #36c;
+}
+
+.nav-minisidebar .menu,
+.page-tools .menu {
+    --bs-menu-item-hover-bg: #fff;
+    --bs-menu-item-focus-bg: #fff;
+    --bs-menu-item-focus-color: #36c;
+    --bs-menu-item-border-radius: 0;
+    background-color: #fff;
+}
+
+.nav-minisidebar .nav-link:hover,
+.page-tools-button:hover {
+    background-color: #fff;
+}
+
+.nav-minisidebar .menu .menu-item:hover,
+.nav-minisidebar .menu .menu-item:focus,
+.nav-minisidebar .menu .menu-item:active,
+.page-tools .menu-item:hover,
+.page-tools .menu-item:focus,
+.page-tools .menu-item:active {
+    background-color: #fff;
+    color: #36c;
+    border-radius: 0;
+}
+
+.nav-minisidebar .menu {
+    min-width: 270px;
+}
+
+.menu-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+}
+
+.menu-heading-title {
+    color: #202122;
+    font-weight: 700;
+}
+
+.page-tools .menu-heading-row .menu-header {
+    padding: 0;
+    margin: 0;
+}
+
+.menu-sidebar-button {
+    border: 0;
+    border-radius: 2px;
+    background-color: #eaecf0;
+    color: #202122;
+    font-size: 14px;
+    padding: 4px 8px;
+    white-space: nowrap;
+    opacity: 1;
+}
+
+/* End of Verticla Dot Menu */
+/* Language Section Start */
+.Language {
+    margin: 18px 0 20px;
+    color: #202122;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Language Font Style */
+.Language a {
+    color: #5459a6;
+    text-decoration: none;
+}
+
+/* Language Section End */
+/* Login Form Start */
+.login-form,
+.login-wordings {
+    width: 100%;
+    max-width: 570px;
+}
+
+/* Spacing Between Each Form Field */
+.login-form .form-field {
+    margin-bottom: 18px;
+}
+
+/* "Username" and "Password" Style in Form Title */
+.login-form .form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #202122;
+    font-weight: 700;
+}
+
+/* Content Style in the Form */
+.login-form .form-control {
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #a2a9b1;
+    border-radius: 0;
+    background-color: #fff;
+    color: #202122;
+}
+
+/* Placeholder Style */
+.login-form .form-control::placeholder {
+    color: #72777d;
+}
+
+/* Blue Border around the Form Field  */
+.login-form .form-control:focus {
+    border-color: #36c;
+    background-color: #fff;
+    color: #202122;
+    box-shadow: 0 0 0 1px #36c;
+}
+
+/* Checkbox Row Style */
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Checkbox "Keep me logging in" Style */
+.checkbox-row label {
+    margin: 0;
+    color: #202122;
+}
+
+/* Checkbox before-check style */
+.login-form .check {
+    appearance: none;
+    display: inline-block;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid #72777d;
+    border-radius: 0;
+    background-color: #fff;
+}
+
+/* Checkbox after-check style */
+.login-form .check:checked {
+    border-color: #36c;
+    background-color: #36c;
+}
+
+/* Login Button Style */
+.login-form .btn-solid.theme-primary {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid #36c;
+    border-radius: 0;
+    background-color: #36c;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* "Help with logging in" Section Style */
+.login-wordings {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* "Help with logging in" Word Style */
+.login-wordings a {
+    color: #36c;
+    text-decoration: none;
+}
+
+/* Join-Wiktionary Section with background image Style */
+.join-wiktionary {
+    width: 360px;
+    max-width: 100%;
+    min-height: 240px;
+    margin: 76px 0 0 105px;
+    padding-top: 105px;
+    background-image: url("../img/glyph-people-large.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 220px auto;
+}
+
+/* "Dont have an account" Word Style */
+.join-wiktionary p {
+    margin: 0 0 4px;
+    color: #202122;
+    font-weight: 700;
+}
+
+/* "Join Wiktionary" Word Style */
+.join-wiktionary a {
+    display: block;
+    padding: 8px 12px;
+    border: 1px solid #36c;
+    border-radius: 0;
+    background-color: #eaf0ff;
+    color: #36c;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* Mobile Size of Page */
+@media (max-width: 1023px) {
+    .login-content {
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+}
+
+@media (max-width: 575px) {
+    .navbar {
+        padding: 8px 12px;
+    }
+
+    .navbar .container-fluid {
+        flex-wrap: wrap;
+    }
+
+    .nav-logo-icon {
+        width: 42px;
+    }
+
+    .nav-logo-wordmark {
+        width: 120px;
+    }
+
+    .nav-logo-tagline {
+        width: 115px;
+    }
+
+    .nav-bar-right {
+        justify-content: flex-end;
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .login-content {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .login-form,
+    .login-wordings {
+        max-width: 100%;
+    }
+
+    .join-wiktionary {
+        margin: 48px auto 0;
+    }
+}
+
+/* Page title and language button */
+.auth-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px
+}
+
+.language-dropdown {
+    border: 0;
+    background: #fff;
+    color: #36c;
+    font-weight: 700;
+    opacity: 1
+}
+
+@media (max-width:575px) {
+    .auth-title-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px
+    }
+}
+
+/* Register form additions */
+.field-hint {
+    margin: 0 0 6px;
+    color: #54595d
+}
+
+.field-hint-icon {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    vertical-align: middle
+}
+
+.password-field {
+    position: relative
+}
+
+.password-field .form-control {
+    padding-right: 44px
+}
+
+.password-eye {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    background: transparent;
+    opacity: 1
+}
+
+.password-eye img {
+    display: block;
+    width: 20px;
+    height: 20px
+}
+
+.optional {
+    color: #54595d;
+    font-weight: 400
+}
+
+.captcha-note {
+    margin: 16px 0 0;
+    color: #54595d;
+    line-height: 1.5
+}
+
+.captcha-note a {
+    color: inherit
+}
