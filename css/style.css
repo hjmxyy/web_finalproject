@@ -1042,8 +1042,8 @@ a:focus {
 .wk-entry__sister {
     display: flex;
     align-items: center;
-    /* 40px mark + 20px gap: the sentence starts 60px in, as it does there. */
-    gap: 1.25rem;
+    /* 44px mark + 16px gap: the sentence starts 60px in, as it does there. */
+    gap: 1rem;
     /* 7px, the gap the reference leaves between the two plates. */
     margin-bottom: 0.4375rem;
     padding: 5px;
@@ -1080,61 +1080,31 @@ a:focus {
     padding: 0 0 0.5rem 1.6rem;
 }
 
-/* The mark sits in a 40px square, whatever it is drawn from. */
+/* The mark sits in the 44px column the reference gives its logo. */
 .wk-entry__sister-icon {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 2.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
 }
 
-/* Wikipedia: a wire globe, a circle with an equator and a meridian. */
-.wk-entry__sister--wikipedia .wk-entry__sister-icon {
-    border: 1px solid var(--wk-footer-text);
-    border-radius: 50%;
+/* The logos are the projects' own, so each keeps its proportions. */
+.wk-entry__sister-icon img {
+    display: block;
 }
 
-/* The equator runs across the middle of the wire globe. */
-.wk-entry__sister--wikipedia .wk-entry__sister-icon::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 0;
-    right: 0;
-    border-top: 1px solid var(--wk-footer-text);
+/* Wikipedia's globe is 44px wide, the height following its own proportions. */
+.wk-entry__sister--wikipedia .wk-entry__sister-icon img {
+    width: 44px;
+    height: auto;
 }
 
-/* The meridian is an ellipse tall enough to touch both poles. */
-.wk-entry__sister--wikipedia .wk-entry__sister-icon::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0.75rem;
-    right: 0.75rem;
-    border: 1px solid var(--wk-footer-text);
-    border-radius: 50%;
-}
-
-/* Wikiquote: a solid plate carrying an opening quotation mark. */
-.wk-entry__sister--wikiquote .wk-entry__sister-icon {
-    overflow: hidden;
-    background-color: var(--wk-accent);
-    border-radius: 0.25rem;
-}
-
-/* The quote glyph is painted, so the plate stays one empty element. It is
-   nudged off centre, because a quotation mark sits low in its own em box. */
-.wk-entry__sister--wikiquote .wk-entry__sister-icon::before {
-    content: "\201C";
-    margin: -0.35rem 0 0 0.2rem;
-    color: var(--wk-page-bg);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 2.4rem;
-    line-height: 1;
+/* Wikiquote's blue plate is 41px tall, its width following the artwork. */
+.wk-entry__sister--wikiquote .wk-entry__sister-icon img {
+    width: auto;
+    height: 41px;
 }
 
 /* The term the box points at keeps the reference's darker link. */

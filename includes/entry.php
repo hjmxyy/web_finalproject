@@ -141,7 +141,15 @@ function wk_entry_article(array $entry, string $selfUrl): void
             <div class="wk-entry__sisters">
               <?php foreach ($entry['sisters'] as $sister) { ?>
                 <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?><?php echo $sister['style'] === 'italic' ? ' is-italic' : ''; ?>">
-                  <span class="wk-entry__sister-icon" aria-hidden="true"></span>
+                  <?php
+                  // Wikipedia's globe already ships with the site under its own name.
+                  $sisterLogo = $sister['project'] === 'wikipedia'
+                      ? 'wiki-logo.png'
+                      : $sister['project'] . '-logo.png';
+                  ?>
+                  <span class="wk-entry__sister-icon"><img
+                     src="img/<?php echo wk_escape($sisterLogo); ?>"
+                     alt="" decoding="async"></span>
                   <div class="wk-entry__sister-body">
                     <p class="wk-entry__sister-text"><?php echo $sister['lead']; ?></p>
                     <p class="wk-entry__sister-label"><a
