@@ -108,8 +108,9 @@ $siteNav = [
         <span class="wk-header__user"><?php echo wk_escape($_SESSION['username']); ?></span>
         <a href="login.php?action=logout">Log out</a>
       <?php } else { ?>
-        <a href="login.php">Log in</a>
+        <?php /* The reference prints "Create account" before "Log in". */ ?>
         <a href="register.php">Create account</a>
+        <a href="login.php">Log in</a>
       <?php } ?>
     </div>
 

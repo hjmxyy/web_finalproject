@@ -53,7 +53,7 @@ $footerLegalLinks = [
     <ul class="wk-footer__info list-unstyled">
 
       <li class="wk-footer__lastedit">
-        This page was last edited on 23 September 2026, at 21:43.
+        This page was last edited on 28 October 2026, at 21:48.
       </li>
 
       <li class="wk-footer__license">

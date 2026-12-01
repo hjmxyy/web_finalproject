@@ -15,7 +15,14 @@
  * typographically identical instead of mixing two sans-serif faces.
  * -------------------------------------------------------------------------- */
 body {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /* The reference declares only the generic family, so it renders in the
+       system sans face; naming Arial here would set every line a few percent
+       narrower and wrap the paragraphs at different words. */
+    font-family: sans-serif;
+    /* Bootstrap paints body text #212529; the reference uses #202122, which is
+       a shade darker and is the ink every other rule below inherits. */
+    color: #202122;
+    background-color: #ffffff;
 }
 
 /* Bootstrap underlines every link by default. The reference does the opposite -
@@ -63,15 +70,20 @@ a:focus {
  * The band: the white strip below the page content.
  * -------------------------------------------------------------------------- */
 .wk-footer {
+    /* No border on the band itself: the reference draws the rule inside the
+       gutters, not edge to edge, so it sits on the inner wrapper below. */
     background-color: var(--wk-footer-bg);
-    border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
-    /* Arial, as on the reference footer: the local default sans-serif
-       (PingFang SC here) renders Latin text about 6% wider. */
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /* The reference footer uses the same generic sans face as the article. */
     font-size: 0.75rem;     /* 12px */
     line-height: 1.66;      /* 20px, same rhythm as the reference */
-    padding: 1.15rem 0 2.25rem;   /* extra space under the buttons, as on the reference */
+    padding: 0 0 5.125rem;
+}
+
+/* The 26px gap the reference leaves between the rule and the first footer line. */
+.wk-footer > .wk-shell {
+    border-top: 1px solid var(--wk-footer-rule);
+    padding-top: 0.7rem;
 }
 
 /* -----------------------------------------------------------------------------
@@ -241,7 +253,9 @@ a:focus {
 .wk-header__wordmark-name {
     color: var(--wk-footer-text);
     font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
-    font-size: 1.5rem;
+    /* The reference draws the wordmark as a 107px-wide image; 19px of Linux
+       Libertine is the size that measures the same on our page. */
+    font-size: 1.1875rem;
     line-height: 1;
 }
 
@@ -258,8 +272,10 @@ a:focus {
 .wk-header__search {
     display: flex;
     flex: 1 1 18rem;
-    max-width: 29rem;
-    gap: 0.35rem;
+    /* 474px is the width the reference gives field plus button. */
+    max-width: 29.625rem;
+    gap: 0;
+    align-items: stretch;
 }
 
 .wk-header__search-input {
@@ -278,18 +294,25 @@ a:focus {
     background-position: 0.45rem center;
     color: var(--wk-footer-text);
     background-color: #ffffff;
-    border: 1px solid var(--wk-footer-rule);
-    border-radius: 2px;
+    /* 1px #72777d is the field outline the reference uses (a shade darker than
+       the footer rule); its right edge is dropped so it meets the button. */
+    border: 1px solid var(--wk-btn-border);
+    border-right: 0;
+    border-radius: 2px 0 0 2px;
 }
 
 .wk-header__search-button {
-    padding: 0.35rem 0.85rem;
+    /* The reference joins the button to the field: one shared outline, a pale
+       fill and only the right corners rounded. */
+    padding: 1px 11px;
     font-family: inherit;
     font-size: 0.875rem;
-    color: var(--wk-footer-text);
-    background-color: var(--wk-btn-bg);
+    color: #404244;
+    background-color: #f8f9fa;
     border: 1px solid var(--wk-btn-border);
-    border-radius: 2px;
+    border-left: 0;
+    border-radius: 0 2px 2px 0;
+    margin-left: -1px;
 }
 
 .wk-header__search-button:hover {
@@ -304,6 +327,17 @@ a:focus {
     gap: 1rem;
     margin-left: auto;
     font-size: 0.875rem;
+}
+
+/* The four account links keep the reference link blue instead of the brighter
+   blue Bootstrap gives a bare anchor. */
+.wk-header__account a {
+    color: var(--wk-link);
+}
+
+.wk-header__account a:hover {
+    color: var(--wk-link-hover);
+    text-decoration: underline;
 }
 
 .wk-header__user {
@@ -648,10 +682,10 @@ a:focus {
     max-width: 12rem;
     margin: 0 0 0.75rem 1rem;
     padding: 0.35rem 0.6rem;
-    background-color: #ffffff;
+    background-color: #f8f9fa;
     border: 1px solid var(--wk-footer-rule);
-    color: #54595d;
-    font-size: 0.8125rem;
+    color: #202122;
+    font-size: 0.8333em;
     line-height: 1.4;
 }
 
@@ -705,29 +739,30 @@ a:focus {
     line-height: 1.625;
 }
 
-/* The copied answers arrive as definition lists, which is how the reference
-   indents an "A:" line under its question. Bootstrap's reboot drops the dd
-   margin, so the indent is put back here. */
+/* Paragraph and list rhythm copied from the reference, which gives a
+   paragraph 8px above and 16px below, pulls the following definition list up
+   by 8px, and keeps list items almost touching. Bootstrap's reboot zeroes all
+   of this, so the numbers are set back here. */
 .wk-faq__body p {
-    margin: 0.5rem 0;
+    margin: 0.5rem 0 1rem;
 }
 
 .wk-faq__body dl {
-    margin: 0 0 0.5rem;
+    margin: -0.5rem 0 0.5rem;
 }
 
 .wk-faq__body dd {
-    margin: 0 0 0.5rem 1.6em;
+    margin: 0 0 0.1rem 1.6em;
 }
 
 .wk-faq__body ul,
 .wk-faq__body ol {
-    margin: 0.25rem 0 0.5rem 1.6em;
+    margin: 0.3rem 0 0 1.6em;
     padding-left: 1.1em;
 }
 
 .wk-faq__body li {
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.1rem;
 }
 
 /* Wiki markup such as {{rfc}} keeps its code look, as on the reference: a pale
@@ -737,8 +772,13 @@ a:focus {
     background-color: #f8f9fa;
     border: 1px solid #dbdde2;
     border-radius: 2px;
-    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 0.875em;
+    /* Bootstrap tints inline code pink and italicises it; the reference keeps
+       the surrounding ink and simply narrows the face. */
+    color: inherit;
+    font-family: monospace;
+    font-size: 0.8333em;
+    font-style: normal;
+    font-weight: inherit;
     white-space: pre-wrap;
 }
 
@@ -749,10 +789,11 @@ a:focus {
     padding: 0.8rem 1rem;
     background-color: #f8f9fa;
     border: 1px solid #dbdde2;
-    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 0.875rem;
+    /* The reference prints code blocks at the body size, not smaller. */
+    font-family: monospace;
+    font-size: 1em;
     line-height: 1.5;
-    color: #111418;
+    color: #101418;
     overflow-x: auto;
     tab-size: 4;
 }
@@ -764,20 +805,30 @@ a:focus {
 }
 
 .wk-faq__body pre .p {
-    color: #111418;
+    color: #101418;
 }
 
 .wk-faq__body pre .nt {
-    color: #377e22;
+    color: #008000;
+    font-weight: 700;
 }
 
 .wk-faq__body pre .gu {
-    color: #75147c;
+    color: #800080;
     font-weight: 700;
 }
 
 .wk-faq__body pre .k {
-    color: #377e22;
+    color: #008000;
+}
+
+/* A link that leaves the wiki carries the small arrow the reference appends
+   to external links. */
+.wk-faq__body a.external::after {
+    content: "\2197";
+    margin-left: 0.15em;
+    font-size: 0.75em;
+    vertical-align: 0.35em;
 }
 
 /* Links to pages that do not exist yet are red on the reference, not blue. */
@@ -798,7 +849,7 @@ a:focus {
     width: 250px;
     margin: 0 0 0.75rem 1rem;
     padding: 5px;
-    background-color: #f9f9f9;
+    background-color: #f8f8f8;
     border: 1px solid #a2a9b1;
     font-size: 90%;
 }
@@ -816,11 +867,11 @@ a:focus {
 
 /* Category line under the last section, a grey box like the reference's. */
 .wk-catlinks {
-    margin-top: 1.5rem;
-    padding: 0.35rem 0.75rem;
+    margin-top: 1rem;
+    padding: 5px;
     background-color: #f8f9fa;
     border: 1px solid #a2a9b1;
-    font-size: 0.875rem;
+    font-size: 1em;
     clear: both;
 }
 
