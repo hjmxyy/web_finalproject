@@ -70,20 +70,15 @@ a:focus {
  * The band: the white strip below the page content.
  * -------------------------------------------------------------------------- */
 .wk-footer {
-    /* No border on the band itself: the reference draws the rule inside the
-       gutters, not edge to edge, so it sits on the inner wrapper below. */
     background-color: var(--wk-footer-bg);
+    border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
-    /* The reference footer uses the same generic sans face as the article. */
+    /* Arial, as on the reference footer: the local default sans-serif
+       (PingFang SC here) renders Latin text about 6% wider. */
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     font-size: 0.75rem;     /* 12px */
     line-height: 1.66;      /* 20px, same rhythm as the reference */
-    padding: 0 0 5.125rem;
-}
-
-/* The 26px gap the reference leaves between the rule and the first footer line. */
-.wk-footer > .wk-shell {
-    border-top: 1px solid var(--wk-footer-rule);
-    padding-top: 0.7rem;
+    padding: 1.15rem 0 2.25rem;   /* extra space under the buttons, as on the reference */
 }
 
 /* -----------------------------------------------------------------------------
