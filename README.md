@@ -66,9 +66,13 @@ project/
 ├── js/                       all JavaScript files
 ├── data/                     all XML data files (users.xml, items.xml, ...)
 ├── includes/                 shared code: page parts, XML helpers, validation
+│   ├── entry.php             the article both entry pages draw
+│   ├── xml.php               reads data/*.xml into arrays
+│   ├── header.php            opens the document
+│   └── footer.php            closes the document
 ├── index.php                 home page
-├── items.php                 item list page (reads XML)
-├── item_detail.php           one dictionary entry, read by ?id= from items.xml
+├── items.php                 the item page: the word "music" (reads XML)
+├── item_detail.php           the item detail page: a term built on it, read by ?id= from items.xml
 ├── login.php                 login page
 ├── register.php              register page (validation, hashed password)
 ├── forgot-password.php       password reset with e-mailed verification code

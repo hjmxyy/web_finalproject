@@ -154,13 +154,15 @@ function wk_item(string $id): ?array
            with none simply renders nothing there. */
         $sisters = [];
 
-        foreach ($node->sisters->sister as $sister) {
-            $sisters[] = [
-                'project' => (string) $sister['project'],
-                'lead'    => (string) $sister['lead'],
-                'href'    => (string) $sister['href'],
-                'label'   => (string) $sister['label'],
-            ];
+        if (isset($node->sisters)) {
+            foreach ($node->sisters->sister as $sister) {
+                $sisters[] = [
+                    'project' => (string) $sister['project'],
+                    'lead'    => (string) $sister['lead'],
+                    'href'    => (string) $sister['href'],
+                    'label'   => (string) $sister['label'],
+                ];
+            }
         }
 
         return [
