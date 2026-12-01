@@ -32,29 +32,18 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ================================ HELP:FAQ =========================== -->
-<!-- Two columns on a wide screen: contents on the left, the article on the
-     right, the same arrangement the reference help page uses. Below 992px the
-     columns stack and the contents turn into a box above the text. -->
-<!-- Bootstrap grid carries the two columns; the exact 176px / 916px tracks are
-     pinned in style.css, so the framework handles the stacking and the site
-     keeps the reference measurements. -->
+<!-- Two columns: contents on the left, article on the right. The Bootstrap
+     grid stacks them below 992px; the 176px / 916px tracks live in style.css. -->
 <div class="wk-faq row g-0">
 
   <aside class="wk-faq__toc-panel col-12 col-lg-auto" aria-label="Contents">
-    <!-- The reference folds the contents list away behind a "hide" button, so
-         ours is a <details> that starts open; the label of the button is drawn
-         by style.css, which swaps hide/show with the open state. -->
+    <!-- A <details> that starts open, so the list folds away like the reference. -->
     <details class="wk-faq__toc-box" open>
       <summary class="wk-faq__toc-summary">
         <span class="wk-faq__toc-title">Contents</span>
-        <!-- The pill beside the heading is the fold control, as on the
-             reference: it reads "hide" while the list is open and "show"
-             while it is folded, and style.css does both the wording and the
-             greying so the markup needs no script. -->
+        <!-- Fold control: "hide" while open, "show" once folded (see style.css). -->
         <span class="wk-faq__toc-toggle" aria-hidden="true"></span>
       </summary>
-      <?php /* On the reference the group label is itself a link back to the top
-               of the page, and it is set in bold. */ ?>
       <p class="wk-faq__toc-group"><a href="#top">Beginning</a></p>
       <ul class="wk-faq__toc">
         <?php foreach ($faq as $section) { ?>
@@ -68,24 +57,13 @@ require __DIR__ . '/includes/header.php';
 
   <div class="wk-faq__body col-12 col-lg-auto">
 
-    <!-- Title row. The reference puts a language count at the right end of it;
-         the link opens the same page on the live site, where the language list
-         of the FAQ lives. -->
+    <!-- Title row, with the language count at its right end. -->
     <div class="wk-page-title-row">
       <h1 class="wk-page-title">Help:FAQ</h1>
-      <?php /* The reference puts a translation icon and a caret on this link;
-               the icon is drawn as an inline glyph so no extra file is needed. */
-      ?>
-      <!-- The language count is a button, not a link: the clone has no language
-           picker behind it, so pressing it opens nothing and goes nowhere. -->
+      <!-- A button, not a link: there is no language picker behind it. -->
       <button class="wk-page-languages" type="button">
-        <!-- The glyph is an inline SVG rather than an image file: it has to
-             take the link colour, and a file in img/ could not be recoloured. -->
+        <!-- Inline SVG so the glyph can take the link colour. -->
         <span class="wk-page-languages__icon" aria-hidden="true">
-          <!-- The path data is the official glyph copied from the reference; it
-               is wrapped at token boundaries because no line should run past the
-               column. A line break inside d is a separator to the path parser,
-               so the drawn shape is unchanged. -->
           <svg viewBox="0 0 20 20" width="20" height="20" focusable="false">
             <path fill="currentColor"
                   d="m17.835 19-1.248-3h-4.174l-1.248 3.001H9l4.577-11.005h1.846L20
@@ -102,10 +80,8 @@ require __DIR__ . '/includes/header.php';
       </button>
     </div>
 
-    <!-- Tab strip under the title, as on the reference page: the page tabs on
-         the left, the view tabs on the right, the current one underlined.
-         Discussion, View source and View history open the real page they
-         describe; this clone has no wiki editing behind them. -->
+    <!-- Tab strip: page tabs on the left, view tabs on the right. The view tabs
+         open the matching page on the live site; there is no editing here. -->
     <nav class="wk-page-tabs d-flex flex-wrap align-items-center justify-content-between"
          aria-label="Page tabs">
       <span class="wk-page-tabs__group">
@@ -121,20 +97,12 @@ require __DIR__ . '/includes/header.php';
            target="_blank" rel="noopener noreferrer">View history</a>
       </span>
 
-      <!-- The three dots that close the tab strip. A real button, so it takes
-           focus and shows its hover state, but this clone has no page
-           information, backlink or permanent-link screen behind it: pressing it
-           opens no menu and goes nowhere. -->
+      <!-- The three dots: a real button with no menu behind it, as agreed. -->
       <button class="wk-page-tabs__more" type="button" aria-label="More">&#8942;</button>
     </nav>
 
-    <!-- The reference page carries a small bordered "Shortcut" box at the top
-         right of the article, so the same box (and the same shortcut) is
-         repeated here. It floats, so the first answers wrap to its left; the
-         media query in style.css turns it into a normal block on narrow
-         screens. -->
-    <!-- Shortcut box: the label links to the shortcut help page, the code sits
-         in its own small frame, exactly as the reference prints it. -->
+    <!-- Shortcut box: it floats at the top right of the article and becomes a
+         normal block on narrow screens (see style.css). -->
     <aside class="wk-faq__shortcut">
       <a href="https://en.wiktionary.org/wiki/Wiktionary:Shortcut"
          target="_blank" rel="noopener">Shortcut</a>:<br>
@@ -146,24 +114,19 @@ require __DIR__ . '/includes/header.php';
   <!-- ==================== topic: <?php echo $section['title']; ?> ==================== -->
   <section id="<?php echo $section['id']; ?>">
     <h2 class="wk-faq__topic">
-      <?php /* A few section titles carry links on the reference page; those
-               sections ship a ready-made title_html, the rest are plain. */
+      <?php /* Some titles carry links, so those sections ship ready-made markup. */
             echo isset($section['title_html'])
                  ? $section['title_html']
                  : wk_escape($section['title']); ?>
     </h2>
 
-    <?php /* The body is the reference page's own text, cleaned when it was
-             copied: questions are tagged so they can be styled, answers keep
-             their definition-list indent and their inline links. */ ?>
+    <?php /* Questions are tagged for styling; answers keep their indent and links. */ ?>
     <?php echo $section['html']; ?>
   </section>
   <!-- ==================== /topic: <?php echo $section['title']; ?> =================== -->
 <?php } ?>
 
-    <!-- Category line. The reference closes the article with a grey box naming
-         the category the page belongs to; ours links to the same category on
-         the live site. -->
+    <!-- Category line that closes the article, as on the reference. -->
     <div class="wk-catlinks">
       <a href="https://en.wiktionary.org/wiki/Special:Categories"
          target="_blank" rel="noopener noreferrer">Category</a>:
