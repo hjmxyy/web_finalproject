@@ -160,6 +160,21 @@ require __DIR__ . '/includes/header.php';
           target="_blank" rel="noopener noreferrer">edit</a>]</span>
       </div>
 
+      <?php if ($entry['sisters'] !== []) { ?>
+        <!-- Sister plates: the entry's word on the other projects. -->
+        <div class="wk-entry__sisters">
+          <?php foreach ($entry['sisters'] as $sister) { ?>
+            <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?>">
+              <span class="wk-entry__sister-icon" aria-hidden="true"></span>
+              <p class="wk-entry__sister-text"><?php echo wk_escape($sister['lead']); ?>
+                <a href="<?php echo wk_escape($sister['href']); ?>" target="_blank"
+                   rel="noopener noreferrer"><i><?php echo wk_escape($sister['label']); ?></i></a></p>
+            </div>
+          <?php } ?>
+        </div>
+        <!-- /Sister plates -->
+      <?php } ?>
+
       <?php foreach ($entry['sections'] as $section) {
             /* The data file may only ask for the two levels the entry uses. */
             $tag = $section['level'] === 4 ? 'h4' : 'h3'; ?>

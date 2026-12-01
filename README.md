@@ -55,6 +55,7 @@ as tokens in the same block, so no rule writes a raw colour:
 | `--wk-red-link` | `#bf3c2c` | red links: pages that do not exist yet |
 | `--wk-sister-link` | `#2f445c` | sister-project links |
 | `--wk-more-link` | `#3333ff` | the "More" word beside the submit button |
+| `--wk-terms-bar` | `#e9e8f9` | the "[show more]" strip under a long term list |
 
 ## Folder structure
 

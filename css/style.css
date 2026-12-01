@@ -59,6 +59,7 @@ a:focus {
     --wk-red-link: #bf3c2c;     /* red links: pages that do not exist yet */
     --wk-sister-link: #2f445c;  /* sister-project links, one shade darker */
     --wk-more-link: #3333ff;    /* the "More" word next to the submit button */
+    --wk-terms-bar: #e9e8f9;    /* the "[show more]" strip under a long term list */
 }
 
 /* .wk-shell: full-width wrapper with the 16-44px gutter, shared with the footer. */
@@ -858,8 +859,9 @@ a:focus {
     padding-left: 0;
 }
 
-/* Derived terms prints as a term cloud: four columns across the 916px pane,
-   one column's worth of gutter between them. */
+/* Derived terms prints as a term cloud: four balanced columns across the pane,
+   one column's worth of gutter between them. The list keeps its own height, so
+   the browser balances the columns instead of spilling a fifth one. */
 .wk-entry__terms {
     column-count: 4;
     column-gap: 1em;
@@ -871,10 +873,80 @@ a:focus {
     break-inside: avoid;
 }
 
-/* Narrower panes carry fewer columns, so the terms never crush together. */
+/* Three rows of terms show until the reader asks for the rest: 86px is three
+   26px rows plus the 3.2px the list lifts itself by, and the box clips there. */
+.wk-entry__termsbox {
+    max-height: 5.375rem;
+    overflow: hidden;
+}
+
+/* The checkbox is the fold's state; it is in the page but not on it. */
+.wk-terms__state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+/* Ticked, the box opens to whatever height the terms need. */
+.wk-terms__state:checked ~ .wk-entry__termsbox {
+    max-height: none;
+}
+
+/* The bar is the visible control: the reference prints it on lavender, centred. */
+.wk-terms__more {
+    display: block;
+    padding: 0.125rem 0 0.1875rem;
+    background-color: var(--wk-terms-bar);
+    color: var(--wk-ink-strong);
+    font-size: 0.8125em;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* A keyboard reaches the checkbox, so the bar has to show where it is. */
+.wk-terms__state:focus-visible ~ .wk-terms__more {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: -2px;
+}
+
+/* The bar says "more" until the list is open. */
+.wk-terms__more-open {
+    display: none;
+}
+
+/* Open, the bar asks for less instead. */
+.wk-terms__state:checked ~ .wk-terms__more .wk-terms__more-open {
+    display: inline;
+}
+
+/* ...and the "more" half of the label steps aside. */
+.wk-terms__state:checked ~ .wk-terms__more .wk-terms__more-closed {
+    display: none;
+}
+
+/* The caret is a printed glyph, as on the reference. */
+.wk-terms__caret {
+    font-size: 0.9em;
+}
+
+/* On a narrower pane the fold would hand back columns that start halfway
+   through the alphabet, so it opens and the bar steps out of the way. */
 @media (max-width: 991.98px) {
     .wk-entry__terms {
-        column-count: 3;
+        column-count: 2;
+    }
+
+    .wk-entry__termsbox {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* The control goes with the bar; a hidden checkbox would only take focus. */
+    .wk-terms__state,
+    .wk-terms__more {
+        display: none;
     }
 }
 
@@ -920,6 +992,103 @@ a:focus {
 /* The headword line: bold term, then the countability in italics. */
 .wk-entry__headword-line {
     margin: 0.4rem 0 0.4rem;
+}
+
+/* Sister boxes: the reference floats two 260px plates at the head of the
+   language section, so the first few sections read beside them. */
+.wk-entry__sisters {
+    float: right;
+    width: 260px;
+    margin: 0 0 0.75rem 1.6rem;
+}
+
+/* One plate: grey card, hairline frame, mark on the left of the sentence. */
+.wk-entry__sister {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--wk-wash);
+    border: 1px solid var(--wk-footer-rule);
+    font-size: 0.875em;
+    line-height: 1.4;
+}
+
+/* The sentence keeps the space the mark does not take. */
+.wk-entry__sister-text {
+    margin: 0;
+}
+
+/* The mark sits in a 40px square, whatever it is drawn from. */
+.wk-entry__sister-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+/* Wikipedia: a wire globe, a circle with an equator and a meridian. */
+.wk-entry__sister--wikipedia .wk-entry__sister-icon {
+    border: 1px solid var(--wk-footer-text);
+    border-radius: 50%;
+}
+
+/* The equator runs across the middle of the wire globe. */
+.wk-entry__sister--wikipedia .wk-entry__sister-icon::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    border-top: 1px solid var(--wk-footer-text);
+}
+
+/* The meridian is an ellipse tall enough to touch both poles. */
+.wk-entry__sister--wikipedia .wk-entry__sister-icon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0.75rem;
+    right: 0.75rem;
+    border: 1px solid var(--wk-footer-text);
+    border-radius: 50%;
+}
+
+/* Wikiquote: a solid plate carrying an opening quotation mark. */
+.wk-entry__sister--wikiquote .wk-entry__sister-icon {
+    overflow: hidden;
+    background-color: var(--wk-accent);
+    border-radius: 0.25rem;
+}
+
+/* The quote glyph is painted, so the plate stays one empty element. It is
+   nudged off centre, because a quotation mark sits low in its own em box. */
+.wk-entry__sister--wikiquote .wk-entry__sister-icon::before {
+    content: "\201C";
+    margin: -0.35rem 0 0 0.2rem;
+    color: var(--wk-page-bg);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+/* The term the box points at keeps the reference's darker link. */
+.wk-entry__sister-text a {
+    color: var(--wk-sister-link);
+}
+
+/* On a phone the plates cannot float beside the text, so they stack above it. */
+@media (max-width: 767.98px) {
+    .wk-entry__sisters {
+        float: none;
+        width: auto;
+        margin: 0 0 1rem;
+    }
 }
 
 /* The headword prints bold on its line. */

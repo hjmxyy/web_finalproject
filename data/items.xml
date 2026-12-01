@@ -155,6 +155,14 @@
     <language>English</language>
     <language_count>81</language_count>
 
+    <!-- Sister projects: the two boxes the reference floats at the top. -->
+    <sisters>
+      <sister project="wikipedia" lead="English Wikipedia has an article on:"
+              href="https://en.wikipedia.org/wiki/music" label="music" />
+      <sister project="wikiquote" lead="Wikiquote has a collection of quotations related to:"
+              href="https://en.wikiquote.org/wiki/Music" label="Music" />
+    </sisters>
+
     <sections>
 
       <!-- 1.1 Alternative forms: the older spellings the reference lists. -->
@@ -268,56 +276,181 @@
         ]]></html>
       </section>
 
-      <!-- 1.4.2 Derived terms: the head of the reference's list, in its order. -->
+      <!-- 1.4.2 Derived terms: the whole list, behind the reference's "[show more]" fold. -->
       <section id="Derived_terms" level="4" edit="6">
         <title>Derived terms</title>
         <html><![CDATA[
-          <ul class="wk-entry__terms">
-            <li><a href="https://en.wiktionary.org/wiki/absolute_music#English">absolute music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/abstract_music#English">abstract music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/alternative_music#English">alternative music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/ambient_music#English">ambient music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/antimusic#English">antimusic</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/art_music#English">art music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/background_music#English">background music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/ballet_music#English">ballet music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/banku_music#English">banku music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/beautiful_music#English">beautiful music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/biomusic#English">biomusic</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/bumper_music#English">bumper music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/burger_music#English">burger music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/Caribbean_dance_music#English">Caribbean dance music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/Celtic_music#English">Celtic music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/chamber_music#English">chamber music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/champagne_music#English">champagne music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/chart_music#English">chart music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/chin_music#English">chin music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/chipmusic#English">chipmusic</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/classical_music#English">classical music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/club_music#English">club music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/cocktail_music#English">cocktail music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/concrete_music#English">concrete music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/country_music#English">country music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/country-western_music#English">country-western music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/coworker_music#English">coworker music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/dance_music#English">dance music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/danger_music#English">danger music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/electronic_music#English">electronic music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/folk_music#English">folk music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/house_music#English">house music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/jazz#English">jazz</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/musical#English">musical</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/musician#English">musician</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/music_box#English">music box</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/music_hall#English">music hall</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/music_theory#English">music theory</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/music_video#English">music video</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/pop_music#English">pop music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/rock_music#English">rock music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/sheet_music#English">sheet music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/soul_music#English">soul music</a></li>
-            <li><a href="https://en.wiktionary.org/wiki/world_music#English">world music</a></li>
-          </ul>
+          <div class="wk-entry__termsfold">
+            <input class="wk-terms__state" type="checkbox" id="derived-terms-more">
+            <div class="wk-entry__termsbox">
+            <ul class="wk-entry__terms">
+<li><a href="https://en.wiktionary.org/wiki/absolute_music#English">absolute music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/abstract_music#English">abstract music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/alternative_music#English">alternative music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/ambient_music#English">ambient music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/antimusic#English">antimusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/art_music#English">art music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/background_music#English">background music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/ballet_music#English">ballet music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/banku_music#English">banku music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/beautiful_music#English">beautiful music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/biomusic#English">biomusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/bumper_music#English">bumper music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/burger_music#English">burger music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/Caribbean_dance_music#English">Caribbean dance music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/Celtic_music#English">Celtic music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/chamber_music#English">chamber music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/champagne_music#English">champagne music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/chart_music#English">chart music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/chin_music#English">chin music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/chipmusic#English">chipmusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/classical_music#English">classical music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/club_music#English">club music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/cocktail_music#English">cocktail music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/concrete_music#English">concrete music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/country_music#English">country music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/country-western_music#English">country-western music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/coworker_music#English">coworker music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/dance_music#English">dance music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/danger_music#English">danger music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/day_the_music_died#English">day the music died</a></li>
+<li><a href="https://en.wiktionary.org/wiki/devil_in_music#English">devil in music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/director_of_music#English">director of music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/disco_music#English">disco music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/doujin_music#English">doujin music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/drone_music#English">drone music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/electronic_body_music#English">electronic body music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/electronic_dance_music#English">electronic dance music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/electronic_music#English">electronic music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/elevator_music#English">elevator music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/ethnic_music#English">ethnic music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/ethnomusic#English">ethnomusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/eye_music#English">eye music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/face_the_music#English">face the music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/fast_food_music#English">fast food music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/field_music#English">field music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/fill_music#English">fill music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/folk_music#English">folk music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/found_music#English">found music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/functional_music#English">functional music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/furniture_music#English">furniture music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/gospel_music#English">gospel music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/hate_music#English">hate music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/have_Van_Gogh%27s_ear_for_music#English">have Van Gogh's ear for music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/hillbilly_music#English">hillbilly music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/house_music#English">house music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/incidental_music#English">incidental music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/industrial_music#English">industrial music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/intelligent_dance_music#English">intelligent dance music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/janissary_music#English">janissary music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/jungle_music#English">jungle music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/lift_music#English">lift music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/light_music#English">light music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/lounge_music#English">lounge music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/make_beautiful_music_together#English">make beautiful music together</a></li>
+<li><a href="https://en.wiktionary.org/wiki/make_music#English">make music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/marching_music#English">marching music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/march_music#English">march music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/micromusic#English">micromusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/mood_music#English">mood music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/mouth_music#English">mouth music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicaholic#English">musicaholic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musical#English">musical</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicality#English">musicality</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musically#English">musically</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicassette#English">musicassette</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicaster#English">musicaster</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_box#English">music box</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_bread#English">music bread</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_cassette#English">music cassette</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_center#English">music center</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_centre#English">music centre</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_chart#English">music chart</a></li>
+<li><a href="https://en.wiktionary.org/wiki/Music_City#English">Music City</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_demy#English">music demy</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_desk#English">music desk</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicdisk#English">musicdisk</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_frog#English">music frog</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_game#English">music game</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_group#English">music group</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_hall#English">music hall</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_house#English">music house</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musician%2C_muso#English">musician, muso</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicing#English">musicing</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicker#English">musicker</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicless#English">musicless</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musiclike#English">musiclike</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicmaking#English">musicmaking</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicmonger#English">musicmonger</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicness#English">musicness</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_notation#English">music notation</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_of_the_spheres#English">music of the spheres</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicography#English">musicography</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicologic#English">musicologic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicologist#English">musicologist</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicology#English">musicology</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicon#English">musicon</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicophile#English">musicophile</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_paper#English">music paper</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_pen#English">music pen</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_room#English">music room</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicscape#English">musicscape</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_school#English">music school</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_shell#English">music shell</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_shop#English">music shop</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_stand#English">music stand</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musicstick#English">musicstick</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music-stick#English">music-stick</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_theory#English">music theory</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_therapy#English">music therapy</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_to_someone%27s_ears#English">music to someone's ears</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_video#English">music video</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_video_game#English">music video game</a></li>
+<li><a href="https://en.wiktionary.org/wiki/music_volute#English">music volute</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musiczine#English">musiczine</a></li>
+<li><a href="https://en.wiktionary.org/wiki/musivisual#English">musivisual</a></li>
+<li><a href="https://en.wiktionary.org/wiki/New_Age_music#English">New Age music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/nonmusic#English">nonmusic</a></li>
+<li><a href="https://en.wiktionary.org/wiki/old-time_music#English">old-time music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/Original_Pilipino_Music#English">Original Pilipino Music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/outsider_music#English">outsider music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/piped_music#English">piped music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/pop_music#English">pop music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/popular_music#English">popular music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/production_music#English">production music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/programme_music#English">programme music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/program_music#English">program music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/punk_music#English">punk music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/race_music#English">race music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/rap_music#English">rap music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/rock_music#English">rock music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/roots_music#English">roots music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/rough_music#English">rough music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/salon_music#English">salon music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/scene_music#English">scene music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/serial_music#English">serial music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/set_to_music#English">set to music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/sewing-machine_music#English">sewing-machine music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/sheet_music#English">sheet music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/snap_music#English">snap music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/soul_music#English">soul music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/studio_music#English">studio music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/techno_music#English">techno music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/theory_of_music#English">theory of music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/township_music#English">township music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/trance_music#English">trance music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/trap_music#English">trap music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/west_gallery_music#English">west gallery music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/what_kind_of_music_do_you_like#English">what kind of music do you like</a></li>
+<li><a href="https://en.wiktionary.org/wiki/when_the_music_stops#English">when the music stops</a></li>
+<li><a href="https://en.wiktionary.org/wiki/word_music#English">word music</a></li>
+<li><a href="https://en.wiktionary.org/wiki/world_music#English">world music</a></li>
+            </ul>
+            </div>
+            <label class="wk-terms__more" for="derived-terms-more"><span
+              class="wk-terms__more-closed">[show more <span class="wk-terms__caret" aria-hidden="true">▼</span>]</span><span
+              class="wk-terms__more-open">[show less <span class="wk-terms__caret" aria-hidden="true">▲</span>]</span></label>
+          </div>
         ]]></html>
       </section>
 
@@ -338,11 +471,11 @@
         ]]></html>
       </section>
 
-      <!-- 1.4.4 Translations: gloss bar, a head of the language list, the add row. -->
+      <!-- 1.4.4 Translations: one fold per sense, the three the reference carries. -->
       <section id="Translations" level="4" edit="8">
         <title>Translations</title>
         <html><![CDATA[
-          <details class="wk-entry__translations">
+                    <details class="wk-entry__translations">
             <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">sound, organized in time in a melodious way</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
 
             <p class="wk-entry__tt-select">[<a class="wk-entry__tt-btn">Select preferred languages</a>]</p>
@@ -350,22 +483,97 @@
             <div class="wk-entry__tt-body">
               <ul class="wk-entry__tt-list">
                 <li>Abkhaz:
-                  <a lang="ab" href="https://en.wiktionary.org/wiki/%D0%B0%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Abkhaz">амузика</a> (amuzikʼa)</li>
+                  <a href="https://en.wiktionary.org/wiki/%D0%B0%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Abkhaz">амузика</a> (amuzikʼa)</li>
                 <li>Acehnese:
-                  <a lang="ace" href="https://en.wiktionary.org/wiki/musik#Acehnese">musik</a></li>
+                  <a href="https://en.wiktionary.org/wiki/musik#Acehnese">musik</a></li>
                 <li>Afrikaans:
-                  <a lang="af" href="https://en.wiktionary.org/wiki/musiek#Afrikaans">musiek</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                  <a href="https://en.wiktionary.org/wiki/musiek#Afrikaans">musiek</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                 <li>Albanian:
-                  <a lang="sq" href="https://en.wiktionary.org/wiki/muzik%C3%AB#Albanian">muzikë</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr>,
-                  <a lang="sq" href="https://en.wiktionary.org/wiki/m%C3%ABzik%C3%AB#Albanian">mëzikë</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                  <a href="https://en.wiktionary.org/wiki/muzik%C3%AB#Albanian">muzikë</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Altai:
+                  <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Altai">музыка</a> (muzïka)</li>
+                <li>Amharic:
+                  <a href="https://en.wiktionary.org/wiki/%E1%88%99%E1%8B%9A%E1%89%83#Amharic">ሙዚቃ</a> (muziḳa)</li>
+                <li>Antillean Creole:
+                  <a href="https://en.wiktionary.org/wiki/mizik#Antillean_Creole">mizik</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                 <li>Arabic:
-                  <a lang="ar" href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89#Arabic">مُوسِيقَى</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqā)</li>
+                  <a href="https://en.wiktionary.org/wiki/%D9%85%D9%8F%D9%88%D8%B3%D9%90%D9%8A%D9%82%D9%8E%D9%89#Arabic">مُوسِيقَى</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqā)</li>
+              </ul>
+            </div>
+
+            <ul class="wk-entry__tt-addlist">
+              <li>
+                <form class="wk-entry__tt-add" action="" method="get">
+                  <input type="hidden" name="id" value="music">
+                  <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
+                    <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
+                    <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
+                    <input type="submit" value="Preview translation">
+                    <span class="wk-entry__tt-more">More</span></p>
+                </form>
+              </li>
+            </ul>
+          </details>
+
+          <details class="wk-entry__translations">
+            <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">any pleasing or interesting sounds</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
+
+            <div class="wk-entry__tt-body">
+              <ul class="wk-entry__tt-list">
                 <li>Armenian:
-                  <a lang="hy" href="https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6#Armenian">երաժշտություն</a> (eražštutʿyun)</li>
-                <li>Asturian:
-                  <a lang="ast" href="https://en.wiktionary.org/wiki/m%C3%BAsica#Asturian">música</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                <li>Belarusian:
-                  <a lang="be" href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Belarusian">музыка</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr> (muzyka)</li>
+                  <a href="https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6#Armenian">երաժշտություն</a> (eražštutʻyun)</li>
+                <li>Bengali:
+                  <a href="https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%A8#Bengali">গান</a> (gan)</li>
+                <li>Catalan:
+                  <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Catalan">música</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Czech:
+                  <a href="https://en.wiktionary.org/wiki/hudba#Czech">hudba</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Danish:
+                  <a href="https://en.wiktionary.org/wiki/musik#Danish">musik</a><abbr class="wk-entry__gender" title="common gender">c</abbr></li>
+                <li>Dutch:
+                  <a href="https://en.wiktionary.org/wiki/muziek#Dutch">muziek</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Estonian:
+                  <a href="https://en.wiktionary.org/wiki/muusika#Estonian">muusika</a></li>
+                <li>Finnish:
+                  <a href="https://en.wiktionary.org/wiki/musiikki#Finnish">musiikki</a></li>
+              </ul>
+            </div>
+
+            <ul class="wk-entry__tt-addlist">
+              <li>
+                <form class="wk-entry__tt-add" action="" method="get">
+                  <input type="hidden" name="id" value="music">
+                  <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
+                    <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
+                    <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
+                    <input type="submit" value="Preview translation">
+                    <span class="wk-entry__tt-more">More</span></p>
+                </form>
+              </li>
+            </ul>
+          </details>
+
+          <details class="wk-entry__translations">
+            <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">sheet music</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
+
+            <div class="wk-entry__tt-body">
+              <ul class="wk-entry__tt-list">
+                <li>Bulgarian:
+                  <a href="https://en.wiktionary.org/wiki/%D0%BD%D0%BE%CC%81%D1%82%D0%B8#Bulgarian">но́ти</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr> (nóti)</li>
+                <li>Chinese:
+                  <a href="https://en.wiktionary.org/wiki/%E6%A8%82%E8%AD%9C#Chinese">樂譜</a> (yuèpǔ)</li>
+                <li>Czech:
+                  <a href="https://en.wiktionary.org/wiki/notace#Czech">notace</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Danish:
+                  <a href="https://en.wiktionary.org/wiki/noder#Danish">noder</a></li>
+                <li>Dutch:
+                  <a href="https://en.wiktionary.org/wiki/bladmuziek#Dutch">bladmuziek</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Estonian:
+                  <a href="https://en.wiktionary.org/wiki/noodipaber#Estonian">noodipaber</a></li>
+                <li>Finnish:
+                  <a href="https://en.wiktionary.org/wiki/nuotit#Finnish">nuotit</a></li>
+                <li>French:
+                  <a href="https://en.wiktionary.org/wiki/partition#French">partition</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
               </ul>
             </div>
 

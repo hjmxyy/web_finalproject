@@ -118,7 +118,8 @@ function wk_faq_language_count(): int
  * level decides whether the section prints as an h3 or as an h4.
  *
  * Nodes used: /items/item (@id), item/headword, item/language,
- *             item/language_count, item/sections/section (@id, @level, @edit),
+ *             item/language_count, item/sisters/sister (@project, @lead,
+ *             @href, @label), item/sections/section (@id, @level, @edit),
  *             section/title, section/html, item/categories/category.
  */
 function wk_item(string $id): ?array
@@ -149,11 +150,25 @@ function wk_item(string $id): ?array
             ];
         }
 
+        /* Optional: the sister-project plates above the first section. An entry
+           with none simply renders nothing there. */
+        $sisters = [];
+
+        foreach ($node->sisters->sister as $sister) {
+            $sisters[] = [
+                'project' => (string) $sister['project'],
+                'lead'    => (string) $sister['lead'],
+                'href'    => (string) $sister['href'],
+                'label'   => (string) $sister['label'],
+            ];
+        }
+
         return [
             'id'             => (string) $node['id'],
             'headword'       => (string) $node->headword,
             'language'       => (string) $node->language,
             'language_count' => (int) $node->language_count,
+            'sisters'        => $sisters,
             'sections'       => $sections,
             'categories'     => $categories,
         ];
