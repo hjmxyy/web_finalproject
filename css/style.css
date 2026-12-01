@@ -836,27 +836,43 @@ a:focus {
 }
 
 /* The sister project box the reference floats beside the Wikipedia answer. */
+/* The sister-project box the reference floats in the Wikipedia answer: a
+   250px column of 90% text with the logo on the left, centred vertically. */
 .wk-faq__ipbox {
     display: flex;
     align-items: center;
     float: right;
-    gap: 0.55rem;
-    width: 250px;
-    margin: 0 0 0.75rem 1rem;
+    /* 250px of text plus the 5px padding and the 1px border. */
+    width: 262px;
+    margin: 0 0 0.45rem 0.45rem;
     padding: 5px;
-    background-color: #f8f8f8;
+    background-color: #f8f9fa;
     border: 1px solid #a2a9b1;
     font-size: 90%;
+    line-height: 1.625;     /* 23.4px at 14.4px, as on the reference */
 }
 
 .wk-faq__ipbox-logo {
     display: flex;
     flex: none;
-    width: 44px;
+    align-items: center;
     justify-content: center;
+    width: 44px;
 }
 
-.wk-faq__ipbox-text strong {
+.wk-faq__ipbox-logo img {
+    display: block;
+    width: 44px;
+    height: 40px;
+}
+
+.wk-faq__ipbox-text {
+    margin-left: 0.55em;
+}
+
+/* The article name sits indented under the sentence and is set bold. */
+.wk-faq__ipbox-article {
+    margin-left: 10px;
     font-weight: 700;
 }
 
