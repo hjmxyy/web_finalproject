@@ -18,6 +18,8 @@ require_once __DIR__ . '/includes/xml.php';
 
 $pageTitle  = 'Help:FAQ';
 $activePage = 'faq';
+/* The live page this one stands for; the footer's "Mobile view" opens it. */
+$livePageTitle = 'Help:FAQ';
 /* Both finished pages run the wide frame; the FAQ takes it here, and
    style.css keys the two-column layout off this class. */
 $bodyClass  = 'wk-page--wide';

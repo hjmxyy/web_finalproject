@@ -41,6 +41,9 @@ $entryPath = $entry === null
     ? ''
     : rawurlencode(str_replace(' ', '_', $entry['headword']));
 
+/* The live page this one stands for; the footer's "Mobile view" opens it. */
+$livePageTitle = $entry === null ? 'Wiktionary:Main_Page' : $entry['headword'];
+
 /* Contents: the language heads every row, and a level-4 section hangs under
    the level-3 section before it. */
 $tocChildren = [];

@@ -27,6 +27,15 @@
  */
 function wk_xml_load(string $fileName): SimpleXMLElement
 {
+    /* One page may ask for the same file twice (the FAQ reads its sections and
+       its language count from faq.xml), so a parsed file is kept for the rest
+       of the request instead of being read again. */
+    static $parsed = [];
+
+    if (isset($parsed[$fileName])) {
+        return $parsed[$fileName];
+    }
+
     $path = __DIR__ . '/../data/' . $fileName;
 
     if (!is_file($path)) {
@@ -44,6 +53,8 @@ function wk_xml_load(string $fileName): SimpleXMLElement
     if ($root === false) {
         throw new RuntimeException('Malformed data file: data/' . $fileName);
     }
+
+    $parsed[$fileName] = $root;
 
     return $root;
 }

@@ -10,6 +10,15 @@
  * =============================================================================
  */
 
+/* "Mobile view" flips the reader to the mobile skin of the page they are on, so
+   its address is built from that page's own title: a page sets $livePageTitle
+   before including this file, and the FAQ title is the fallback for a page that
+   does not name one. */
+$livePageTitle = $livePageTitle ?? 'Help:FAQ';
+$mobileViewHref = 'https://en.wiktionary.org/w/index.php?title='
+    . rawurlencode(str_replace(' ', '_', $livePageTitle))
+    . '&mobileaction=toggle_view_mobile';
+
 /* -----------------------------------------------------------------------------
  * Legal links - the nine entries of the reference site's footer-places, in the
  * same order and with the same wording, each pointing at the real Wikimedia
@@ -33,12 +42,8 @@ $footerLegalLinks = [
      'href'  => 'https://stats.wikimedia.org/#/en.wiktionary.org'],
     ['label' => 'Cookie statement',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Cookie_statement'],
-    /* The reference's "Mobile view" flips the same page to its mobile skin
-       rather than opening another article, so this points at the same toggle
-       for the page the clone was built from. */
     ['label' => 'Mobile view',
-     'href'  => 'https://en.wiktionary.org/w/index.php?title=Help:FAQ'
-              . '&mobileaction=toggle_view_mobile'],
+     'href'  => $mobileViewHref],
 ];
 ?>
 
@@ -52,8 +57,8 @@ $footerLegalLinks = [
   <div class="wk-shell">
 
     <!-- ---- 1. footer-info: last-edit line + licence sentence ----
-         The date shown is the fixed value required for the demo, so the band
-         looks identical on every page and on every day it is marked. -->
+         The date is a fixed value, so the band reads the same on every page, on
+         any day the demo is opened. -->
     <ul class="wk-footer__info list-unstyled">
 
       <li class="wk-footer__lastedit">
@@ -80,9 +85,9 @@ $footerLegalLinks = [
     <!-- ---- 2. footer-places: legal links on the left; 3. footer-icons:
          the two badges on the right ----
          Each group sits in a <nav> with an aria-label: both groups are
-         navigation (one to our own pages' policies, one to partner sites), and
-         a screen reader then announces them as such instead of as two bare
-         lists. -->
+         navigation (one to the Wikimedia policy pages, one to the two project
+         badges), and a screen reader then announces them as such instead of as
+         two bare lists. -->
     <div class="wk-footer__bottom">
 
       <nav class="wk-footer__places" aria-label="Legal and site links">
