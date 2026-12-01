@@ -1275,15 +1275,22 @@ html:has(#wk-color-dark:checked) .wk-appearance__group input:checked {
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.wk-page-tabs__more a {
+/* Items are buttons rather than links: the menu demonstrates the control and
+   must not navigate anywhere, so it is styled to look like the reference list. */
+.wk-page-tabs__more button {
     display: block;
+    width: 100%;
     padding: 0.3rem 0.75rem;
     color: var(--wk-link);
+    background: none;
+    border: 0;
+    font-family: inherit;
     font-size: 0.8125rem;
-    text-decoration: none;
+    text-align: left;
+    cursor: pointer;
 }
 
-.wk-page-tabs__more a:hover {
+.wk-page-tabs__more button:hover {
     background-color: #eaecf0;
     text-decoration: underline;
 }
