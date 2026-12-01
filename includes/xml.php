@@ -149,7 +149,8 @@ function wk_item_detail(string $id): ?array
  * level, because the level decides whether it prints as an h3 or as an h4.
  *
  * Nodes used: /items/item or /item_details/item (@id), item/headword,
- *             item/hatnote, item/language_count, item/sisters/sister (@project, @href,
+ *             item/hatnote, item/language_count, item/tabs (@red),
+ *             item/sisters/sister (@project, @href,
  *             @label, @style), sister/lead, item/language (@anchor, @name, @edit),
  *             language/sections/section (@id, @level, @edit), section/title,
  *             section/html, item/categories/category.
@@ -216,6 +217,7 @@ function wk_item_find(string $fileName, string $id): ?array
             'headword'       => (string) $node->headword,
             'hatnote'        => isset($node->hatnote) ? (string) $node->hatnote : '',
             'language_count' => (int) $node->language_count,
+            'tabs_red'       => isset($node->tabs) && (string) $node->tabs['red'] === 'yes',
             'sisters'        => $sisters,
             'languages'      => $languages,
             'categories'     => $categories,

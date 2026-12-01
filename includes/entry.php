@@ -23,6 +23,9 @@
  */
 function wk_entry_article(array $entry, string $selfUrl): void
 {
+    /* Entries the reference marks with red tabs say so in their own data. */
+    $tabsRed = !empty($entry['tabs_red']);
+
     /* Live-site edit links: the entry's own name, with spaces as underscores. */
     $entryPath = rawurlencode(str_replace(' ', '_', $entry['headword']));
     ?>
@@ -99,10 +102,11 @@ function wk_entry_article(array $entry, string $selfUrl): void
           <span class="wk-page-tabs__group">
             <a class="is-active" href="<?php echo $selfUrl; ?>"
                aria-current="page">Entry</a>
-            <!-- class="new": no talk page and no citation page exist for this entry. -->
-            <a class="new" target="_blank" rel="noopener noreferrer"
+            <!-- class="new" only where the term has no talk or citation page, so
+                 the two tabs print red on a detail entry and blue on an item. -->
+            <a<?php echo $tabsRed ? ' class="new"' : ''; ?> target="_blank" rel="noopener noreferrer"
                href="https://en.wiktionary.org/w/index.php?title=Talk:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Discussion</a>
-            <a class="new" target="_blank" rel="noopener noreferrer"
+            <a<?php echo $tabsRed ? ' class="new"' : ''; ?> target="_blank" rel="noopener noreferrer"
                href="https://en.wiktionary.org/w/index.php?title=Citations:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Citations</a>
           </span>
           <span class="wk-page-tabs__group">

@@ -17,6 +17,7 @@
     @id     - the anchor the contents box links to,
     @level  - the heading level it is printed at (3 = h3, 4 = h4),
     @edit   - the "edit" link's section number on the live site,
+    <tabs>  - whether the page tabs print as red links (detail entries: yes),
     <title> - the heading text,
     <html>  - the section body, as markup inside CDATA.
 
@@ -32,6 +33,9 @@
     <headword>absolute music</headword>
     <language_count>2</language_count>
 
+    <!-- This term has no talk page or citation page, so both tabs print red. -->
+    <tabs red="yes" />
+
   <language anchor="English" name="English" edit="1">
         <sections>
 
@@ -40,7 +44,7 @@
             <title>Pronunciation</title>
             <html><![CDATA[
               <ul class="wk-entry__pron">
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/American_English">US</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/American_English">US</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈæb.səˌlut ˈmju.sɪk/</span>,
                   <span class="wk-entry__ipa">/ˌæb.səˈljut ˈmju.sɪk/</span></li>
@@ -96,13 +100,13 @@
                       <a lang="af" href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
                       <a lang="af" href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
                     <li>Dutch:
-                      <a class="new" lang="nl" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
+                      <a class="new" lang="nl" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
                     <li>German:
                       <a class="new" lang="de" href="https://en.wiktionary.org/w/index.php?title=absolute_Musik&amp;action=edit&amp;redlink=1">absolute Musik</a>
-                      <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                      <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                     <li>Portuguese:
                       <a lang="pt" href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
-                      <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                      <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                   </ul>
                 </div>
 

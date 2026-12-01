@@ -17,6 +17,7 @@
     @id     - the anchor the contents box links to,
     @level  - the heading level it is printed at (3 = h3, 4 = h4),
     @edit   - the "edit" link's section number on the live site,
+    <tabs>  - whether the page tabs print as red links (detail entries: yes),
     <title> - the heading text,
     <html>  - the section body, as markup inside CDATA.
 
@@ -31,6 +32,9 @@
     <!-- Headword, language and the count on the "N languages" button. -->
     <headword>music</headword>
     <language_count>81</language_count>
+
+    <!-- The two page tabs print as ordinary blue links on this entry. -->
+    <tabs red="no" />
 
     <!-- The line the reference prints above the first language heading. -->
     <hatnote><![CDATA[
@@ -69,12 +73,20 @@
           <section id="Etymology" level="3" edit="2">
             <title>Etymology</title>
             <html><![CDATA[
-              <p>From <a href="https://en.wiktionary.org/wiki/musik#Middle_English">Middle English <i>musik, musike</i></a>, borrowed from
-                <a href="https://en.wiktionary.org/wiki/musik#Anglo-Norman">Anglo-Norman <i>musik, musike</i></a>,
-                <a href="https://en.wiktionary.org/wiki/musique#Old_French">Old French <i>musique</i></a>, and their source
-                <a href="https://en.wiktionary.org/wiki/musica#Latin">Latin <i>mūsica</i></a>, from
-                <a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE">Ancient Greek <i>μουσική</i> (mousikḗ)</a>, from
-                <a href="https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1">Ancient Greek <i>Μοῦσα</i> (Moûsa, “Muse”)</a>, an Ancient Greek deity of the arts.
+              <p>From <a class="extiw" href="https://en.wikipedia.org/wiki/Middle_English">Middle English</a>
+                <i><a href="https://en.wiktionary.org/wiki/musik#Middle_English">musik</a></i>,
+                <i><a href="https://en.wiktionary.org/wiki/musike#Middle_English">musike</a></i>, borrowed from
+                <a class="extiw" href="https://en.wikipedia.org/wiki/Anglo-Norman_language">Anglo-Norman</a>
+                <i><a href="https://en.wiktionary.org/wiki/musik#Old_French">musik</a></i>,
+                <i><a href="https://en.wiktionary.org/wiki/musike#Old_French">musike</a></i>,
+                <a class="extiw" href="https://en.wikipedia.org/wiki/Old_French">Old French</a>
+                <i><a href="https://en.wiktionary.org/wiki/musique#Old_French">musique</a></i>, and their source
+                <a class="extiw" href="https://en.wikipedia.org/wiki/Latin">Latin</a>
+                <i><a href="https://en.wiktionary.org/wiki/musica#Latin">mūsica</a></i>, from
+                <a class="extiw" href="https://en.wikipedia.org/wiki/Ancient_Greek">Ancient Greek</a>
+                <i><a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE#Ancient_Greek">μουσική</a></i> (mousikḗ), from
+                <a class="extiw" href="https://en.wikipedia.org/wiki/Ancient_Greek">Ancient Greek</a>
+                <i><a href="https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1#Ancient_Greek">Μοῦσα</a></i> (Moûsa, “Muse”), an Ancient Greek deity of the arts.
                 By surface analysis, <a href="https://en.wiktionary.org/wiki/muse#English">muse</a> + <a href="https://en.wiktionary.org/wiki/-ic#English">-ic</a> (“pertaining to”).
                 In this sense, displaced native Old English <i>drēam</i> (“music”), whence Modern English <i>dream</i>. Fully displaced Old English <i>sweġl</i>.</p>
             ]]></html>
@@ -86,25 +98,25 @@
             <html><![CDATA[
               <ul class="wk-entry__pron">
                 <li>enPR: <span class="wk-entry__ipa">myo͞oʹzĭk</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/Received_Pronunciation">Received Pronunciation</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Received_Pronunciation">Received Pronunciation</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmjuːzɪk/</span></li>
                 <li><span class="wk-entry__qualifier">(Standard Southern British)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmjʉwzɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/General_American">General American</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/General_American">General American</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmju.zɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/Australian_English">Australia</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Australian_English">Australia</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmjʉːzɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/New_Zealand_English">New Zealand</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/New_Zealand_English">New Zealand</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmjʉːzək/</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/Scottish_English">Scotland</a>, Northern Ireland)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Scottish_English">Scotland</a>, Northern Ireland)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmjʉ.zɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/Welsh_English">Wales</a>)</span>
+                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Welsh_English">Wales</a>)</span>
                   <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
                   <span class="wk-entry__ipa">/ˈmɪʊ.zɪk/</span></li>
                 <li>Hyphenation: <span class="wk-entry__ipa">mus‧ic</span></li>
@@ -144,11 +156,11 @@
                 <li>(<a href="https://en.wiktionary.org/wiki/military#English">military</a>,
                   <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a>) Electronic signal
                   <a href="https://en.wiktionary.org/wiki/jamming#English">jamming</a>.</li>
-                <li>(<a href="https://en.wiktionary.org/wiki/Appendix:Glossary#US">US</a>,
+                <li>(<a class="extiw" href="https://en.wikipedia.org/wiki/American_English">US</a>,
                   <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a>,
                   <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#dated">dated</a>) Heated
                   <a href="https://en.wiktionary.org/wiki/argument#English">argument</a>.</li>
-                <li>(<a href="https://en.wiktionary.org/wiki/Appendix:Glossary#US">US</a>,
+                <li>(<a class="extiw" href="https://en.wikipedia.org/wiki/American_English">US</a>,
                   <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a>,
                   <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#dated">dated</a>)
                   <a href="https://en.wiktionary.org/wiki/fun#English">Fun</a>;
@@ -267,7 +279,7 @@
     <li><a href="https://en.wiktionary.org/wiki/music_group#English">music group</a></li>
     <li><a href="https://en.wiktionary.org/wiki/music_hall#English">music hall</a></li>
     <li><a href="https://en.wiktionary.org/wiki/music_house#English">music house</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musician%2C_muso#English">musician, muso</a></li>
+    <li><a href="https://en.wiktionary.org/wiki/musician#English">musician</a>, <a href="https://en.wiktionary.org/wiki/muso#English">muso</a></li>
     <li><a href="https://en.wiktionary.org/wiki/musicing#English">musicing</a></li>
     <li><a href="https://en.wiktionary.org/wiki/musicker#English">musicker</a></li>
     <li><a href="https://en.wiktionary.org/wiki/musicless#English">musicless</a></li>
@@ -358,7 +370,7 @@
                 <li>→ Japanese: <a href="https://en.wiktionary.org/wiki/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF">ミュージック</a> (myūjikku)</li>
                 <li>→ Malay: <a href="https://en.wiktionary.org/wiki/muzik#Malay">muzik</a></li>
                 <li>→ Swahili: <a href="https://en.wiktionary.org/wiki/muziki#Swahili">muziki</a></li>
-                <li>→ Welsh: <a href="https://en.wiktionary.org/wiki/miwsig#Welsh">miwsig</a></li>
+                <li>→ Welsh: <a class="new" href="https://en.wiktionary.org/w/index.php?title=miwsig&amp;action=edit&amp;redlink=1">miwsig</a></li>
               </ul>
             ]]></html>
           </section>
@@ -936,7 +948,7 @@
         <title>Pronunciation</title>
         <html><![CDATA[
           <ul class="wk-entry__pron">
-            <li><a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:Interlingua_pronunciation">key</a>)</sup>:
+            <li><a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a class="extiw" href="https://en.wikipedia.org/wiki/Interlingua_phonology">key</a>)</sup>:
               <span class="wk-entry__ipa">[&#712;muzik]</span></li>
           </ul>
         ]]></html>

@@ -808,6 +808,11 @@ a:focus {
     font-weight: bold;
 }
 
+/* A long web address in an answer breaks instead of widening the page. */
+.wk-article a.external {
+    overflow-wrap: anywhere;
+}
+
 /* Topic heading: 24px serif, 1px rule and 4px gap under it. */
 .wk-faq__topic {
     /* 26px above; measured so every heading stays within 40px of the reference. */
