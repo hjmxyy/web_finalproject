@@ -1,7 +1,7 @@
 <?php
 /**
  * =============================================================================
- * header.php - shared top of every page (document head, site header, site nav)
+ * header.php - shared top of every page (document head and page shell)
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
@@ -10,6 +10,11 @@
  *
  * Pages open <main> here and the shared footer closes it, so a page file holds
  * only its own content.
+ *
+ * NOTE: the site header bar (logo, search, nav, account links) is not drawn
+ * here yet - a group member is building that part and it will be dropped into
+ * the BODY marker below. Everything above the marker is the document shell the
+ * whole site needs: doctype, <head>, the stylesheets and the opening <main>.
  * =============================================================================
  */
 
@@ -20,8 +25,7 @@ require_once __DIR__ . '/helpers.php';
 /* Defaults, so a page that forgets to set them still renders sensibly. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
-/* Optional class on <!-- The body carries the page-top id the contents panel points back to. -->
-<body id="top" class="<?php echo wk_escape($bodyClass); ?>">, used by a page that needs its own frame (the FAQ
+/* Optional class for <body>, used by a page that needs its own frame (the FAQ
    widens the column to fit its contents sidebar). */
 $bodyClass  = $bodyClass  ?? '';
 
@@ -30,15 +34,6 @@ $bodyClass  = $bodyClass  ?? '';
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-/* The site links printed in the nav bar. 'key' is compared with $activePage
-   to decide which link is highlighted. */
-$siteNav = [
-    ['label' => 'Home',        'href' => 'index.php',   'key' => 'home'],
-    ['label' => 'All entries', 'href' => 'items.php',   'key' => 'items'],
-    ['label' => 'FAQ',         'href' => 'faq.php',     'key' => 'faq'],
-    ['label' => 'Contact',     'href' => 'contact.php', 'key' => 'contact'],
-];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -56,70 +51,10 @@ $siteNav = [
 <!-- The body carries the page-top id the contents panel points back to. -->
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
-<!-- ============================ SITE HEADER ============================= -->
-<header class="wk-header">
-  <div class="wk-shell wk-header__inner">
-
-    <!-- Site menu. The reference keeps its links behind a hamburger button at
-         the far left, so ours does the same; <details> opens it without any
-         JavaScript. -->
-    <details class="wk-header__menu">
-      <summary class="wk-header__menu-button" aria-label="Site menu">&#9776;</summary>
-      <ul class="wk-header__menu-list">
-        <?php foreach ($siteNav as $item) { ?>
-          <?php /* A page that is not written yet is left out, so the menu never
-                   links to a 404 while the site is being built. */ ?>
-          <?php if (!file_exists(__DIR__ . '/../' . $item['href'])) { continue; } ?>
-          <li>
-            <a class="wk-header__menu-link<?php echo $item['key'] === $activePage ? ' is-active' : ''; ?>"
-               href="<?php echo $item['href']; ?>"><?php echo $item['label']; ?></a>
-          </li>
-        <?php } ?>
-      </ul>
-    </details>
-
-    <!-- Wiktionary logo, the same round mark as the reference site.
-         It always links back to the home page. -->
-    <a class="wk-header__brand" href="index.php">
-      <img src="img/wiktionary-icon.png" alt="" width="50" height="49">
-      <span class="wk-header__wordmark">
-        <span class="wk-header__wordmark-name">Wiktionary</span>
-        <span class="wk-header__wordmark-tag">The free dictionary</span>
-      </span>
-    </a>
-
-    <!-- Search box. It submits to items.php, which lists the matching entries,
-         so a search never lands on a dead page. -->
-    <form class="wk-header__search" action="items.php" method="get" role="search">
-      <label class="visually-hidden" for="wk-search">Search entries</label>
-      <input class="wk-header__search-input" id="wk-search" type="search"
-             name="q" placeholder="Search Wiktionary">
-      <button class="wk-header__search-button" type="submit">Search</button>
-    </form>
-
-    <!-- Personal links, right aligned like on the reference header. A logged-in
-         visitor sees the name and a log-out link instead. -->
-    <div class="wk-header__account">
-      <?php /* The two Wikimedia-wide links the reference prints first; both open
-               the real page they name. */ ?>
-      <a href="https://donate.wikimedia.org/" target="_blank" rel="noopener noreferrer">Donations</a>
-      <a href="https://en.wiktionary.org/wiki/Special:Preferences"
-         target="_blank" rel="noopener noreferrer">Preferences</a>
-
-      <?php if (!empty($_SESSION['username'])) { ?>
-        <span class="wk-header__user"><?php echo wk_escape($_SESSION['username']); ?></span>
-        <a href="login.php?action=logout">Log out</a>
-      <?php } else { ?>
-        <?php /* The reference prints "Create account" before "Log in". */ ?>
-        <a href="register.php">Create account</a>
-        <a href="login.php">Log in</a>
-      <?php } ?>
-    </div>
-
-  </div>
-</header>
-
-<!-- ============================ /SITE HEADER ============================= -->
+<!-- ======================== SITE HEADER (PLACEHOLDER) =================== -->
+<!-- The header bar is being built by a group member. When it is ready it goes
+     here, before <main>, and takes the place of this comment. -->
+<!-- ======================== /SITE HEADER (PLACEHOLDER) ================== -->
 
 <!-- ============================= PAGE BODY ============================== -->
 <main class="wk-main wk-content">

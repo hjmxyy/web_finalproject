@@ -269,61 +269,6 @@ require __DIR__ . '/includes/header.php';
 
   </div>
 
-  <!-- Appearance panel, the third column of the reference layout. The radio
-       buttons are real controls: style.css reads the checked one with :has()
-       and resizes the text or recolours the page, the same three settings the
-       reference offers. -->
-  <aside class="wk-appearance" aria-label="Appearance">
-    <details class="wk-appearance__box" open>
-      <summary class="wk-appearance__summary">
-        <span class="wk-appearance__title">Appearance</span>
-      </summary>
-
-      <fieldset class="wk-appearance__group">
-        <legend>Text</legend>
-        <label>
-          <input type="radio" name="wk-text" id="wk-text-small">
-          Small
-        </label>
-        <label>
-          <input type="radio" name="wk-text" id="wk-text-standard" checked>
-          Standard
-        </label>
-        <label>
-          <input type="radio" name="wk-text" id="wk-text-large">
-          Large
-        </label>
-      </fieldset>
-
-      <fieldset class="wk-appearance__group">
-        <legend>Width</legend>
-        <label>
-          <input type="radio" name="wk-width" id="wk-width-standard" checked>
-          Standard
-        </label>
-        <label>
-          <input type="radio" name="wk-width" id="wk-width-wide">
-          Wide
-        </label>
-      </fieldset>
-
-      <fieldset class="wk-appearance__group">
-        <legend>Color (beta)</legend>
-        <label>
-          <input type="radio" name="wk-color" id="wk-color-auto">
-          Automatic
-        </label>
-        <label>
-          <input type="radio" name="wk-color" id="wk-color-light" checked>
-          Light
-        </label>
-        <label>
-          <input type="radio" name="wk-color" id="wk-color-dark">
-          Dark
-        </label>
-      </fieldset>
-    </details>
-  </aside>
 </div>
 <!-- ================================ /HELP:FAQ ========================== -->
 
