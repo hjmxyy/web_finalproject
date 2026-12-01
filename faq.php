@@ -149,7 +149,8 @@ $faq = [
     [
         'id'    => 'why-cant-i-see-words-like-ads-facebook-or-twitter-in-some-entries',
         'title' => 'Why can’t I see words like “ads”, “Facebook” or “Twitter” in some entries?',
-        'html'  => '<p>Some ad-blockers censor these words. For instance, with an ad-blocker turned on, you may not be able to see the word “twitter” in the first definition for the word <i><a href="https://en.wiktionary.org/wiki/%E5%91%A2%E5%96%83#Chinese" target="_blank" rel="noopener noreferrer">呢喃</a></i> (nínán)—the first definition will end with the word “to”. Or, you may not be able to see the content of the entry “<a href="https://en.wiktionary.org/wiki/ads" target="_blank" rel="noopener noreferrer">ads</a>” or “<a href="https://en.wiktionary.org/wiki/advert" target="_blank" rel="noopener noreferrer">advert</a>”. In most cases allowlisting “wiktionary.org” or temporarily disabling any ad-blockers you use will fix this but following an issue in April 2019, Wiktionary was allowlisted on a system used by major ad-blockers.<sup><a id="cite_ref-1" href="#cite_note-1">[1]</a></sup> If the issue persists, make a post in the <a href="https://en.wiktionary.org/wiki/Wiktionary:Grease_pit" target="_blank" rel="noopener noreferrer">Wiktionary:Grease pit</a>. </p> <ol> <li id="cite_note-1"><a href="#cite_ref-1"> ^ </a> <a href="https://meta.wikimedia.org/wiki/Tech/20190404-Adblock-issue" target="_blank" rel="noopener noreferrer">meta:Tech/20190404-Adblock-issue</a> </li> </ol>',
+        'title_html' => 'Why can’t I see words like “<a href="https://en.wiktionary.org/wiki/ads" target="_blank" rel="noopener noreferrer">ads</a>”, “<a href="https://en.wiktionary.org/wiki/Facebook" target="_blank" rel="noopener noreferrer">Facebook</a>” or “<a href="https://en.wiktionary.org/wiki/Twitter" target="_blank" rel="noopener noreferrer">Twitter</a>” in some entries?',
+        'html'  => '<p>Some ad-blockers censor these words. For instance, with an ad-blocker turned on, you may not be able to see the word “twitter” in the first definition for the word <i class="wk-hani"><a href="https://en.wiktionary.org/wiki/%E5%91%A2%E5%96%83#Chinese" target="_blank" rel="noopener noreferrer">呢喃</a></i> (nínán)—the first definition will end with the word “to”. Or, you may not be able to see the content of the entry “<a href="https://en.wiktionary.org/wiki/ads" target="_blank" rel="noopener noreferrer">ads</a>” or “<a href="https://en.wiktionary.org/wiki/advert" target="_blank" rel="noopener noreferrer">advert</a>”. In most cases allowlisting “wiktionary.org” or temporarily disabling any ad-blockers you use will fix this but following an issue in April 2019, Wiktionary was allowlisted on a system used by major ad-blockers.<sup><a id="cite_ref-1" href="#cite_note-1">[1]</a></sup> If the issue persists, make a post in the <a href="https://en.wiktionary.org/wiki/Wiktionary:Grease_pit" target="_blank" rel="noopener noreferrer">Wiktionary:Grease pit</a>. </p> <ol> <li id="cite_note-1"><a href="#cite_ref-1"> ^ </a> <a href="https://meta.wikimedia.org/wiki/Tech/20190404-Adblock-issue" target="_blank" rel="noopener noreferrer">meta:Tech/20190404-Adblock-issue</a> </li> </ol>',
     ],
 ];
 
@@ -238,7 +239,13 @@ require __DIR__ . '/includes/header.php';
 <?php foreach ($faq as $section) { ?>
   <!-- ==================== topic: <?php echo $section['title']; ?> ==================== -->
   <section id="<?php echo $section['id']; ?>">
-    <h2 class="wk-faq__topic"><?php echo wk_escape($section['title']); ?></h2>
+    <h2 class="wk-faq__topic">
+      <?php /* A few section titles carry links on the reference page; those
+               sections ship a ready-made title_html, the rest are plain. */
+            echo isset($section['title_html'])
+                 ? $section['title_html']
+                 : wk_escape($section['title']); ?>
+    </h2>
 
     <?php /* The body is the reference page's own text, cleaned when it was
              copied: questions are tagged so they can be styled, answers keep

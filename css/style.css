@@ -722,7 +722,7 @@ a:focus {
 }
 
 /* Scoped through the body wrapper so it outranks the general inline-code rule,
-   which would otherwise shrink the shortcut to 0.8333em with 0.1em padding. */
+   which would otherwise print the chip at the body size with 0.1em padding. */
 .wk-faq__body .wk-faq__shortcut code {
     padding: 1px 4px;
     background-color: #f8f9fa;
@@ -769,6 +769,9 @@ a:focus {
    panel can scale every line inside it by changing this one value. */
 .wk-faq__body {
     font-size: 1rem;
+    /* 16px on a 26px line, the reference's body rhythm; blocks that hold the
+       text (dl, ul, div) inherit it instead of Bootstrap's 24px. */
+    line-height: 1.625;
 }
 
 /* Body copy matches the reference: 16px on a 26px line, not 14px. */
@@ -815,14 +818,23 @@ a:focus {
     background-color: #f8f9fa;
     border: 1px solid #dbdde2;
     border-radius: 2px;
-    /* Bootstrap tints inline code pink and italicises it; the reference keeps
-       the surrounding ink and simply narrows the face. */
-    color: inherit;
+    /* Bootstrap tints inline code pink and italicises it; the reference prints
+       it in the darker heading ink on the same pale panel. */
+    color: #101418;
     font-family: monospace;
-    font-size: 0.8333em;
+    /* The reference keeps inline code at the body size and only swaps the
+       face, so the line box stays 26px. */
+    font-size: 1em;
     font-style: normal;
     font-weight: inherit;
     white-space: pre-wrap;
+}
+
+/* A term quoted in Han script (呢喃) prints 20% larger on the reference. */
+.wk-faq__body .wk-hani {
+    font-size: 1.2em;
+    font-style: normal;
+    line-height: 1;
 }
 
 /* Indented markup examples are printed as code blocks: pale panel, hairline
@@ -835,10 +847,23 @@ a:focus {
     /* The reference prints code blocks at the body size, not smaller. */
     font-family: monospace;
     font-size: 1em;
-    line-height: 1.5;
+    line-height: 1.3;       /* 20.8px, the line box the reference blocks use */
     color: #101418;
     overflow-x: auto;
     tab-size: 4;
+}
+
+/* The footnote marker is 13.33px on the reference on a single line box. */
+.wk-faq__body sup {
+    font-size: 0.8333em;
+    line-height: 1;
+}
+
+/* <b> inside already-bold text (the shortcut chip, the sister-project box)
+   stays at 700 instead of climbing to 900. */
+.wk-faq__body b,
+.wk-faq__body strong {
+    font-weight: 700;
 }
 
 /* Bold markup, punctuation, template names, headings and list marks each get
