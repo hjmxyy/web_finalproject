@@ -80,3 +80,61 @@ function wk_faq_sections(): array
 
     return $sections;
 }
+
+/**
+ * wk_item() - read one entry of data/items.xml.
+ *
+ * Input : $id - the item's @id, for example 'absolute_music'.
+ * Output: array with 'headword', 'language', 'language_count', 'sections' and
+ *         'categories', or null when no item carries that id.
+ *
+ * Sections keep the order of the file, which is also reading order and the
+ * order of the contents box. Each one carries its heading level and number
+ * because both are printed.
+ *
+ * Nodes used: /items/item (@id), item/headword, item/language,
+ *             item/language_count, item/sections/section (@id, @level, @number,
+ *             @edit), section/title, section/html, item/categories/category.
+ */
+function wk_item(string $id): ?array
+{
+    foreach (wk_xml_load('items.xml')->item as $node) {
+        if ((string) $node['id'] !== $id) {
+            continue;
+        }
+
+        $sections = [];
+
+        foreach ($node->sections->section as $section) {
+            $sections[] = [
+                'id'     => (string) $section['id'],
+                'title'  => (string) $section->title,
+                'level'  => (int) $section['level'],
+                'number' => (string) $section['number'],
+                'edit'   => (string) $section['edit'],
+                'html'   => (string) $section->html,
+            ];
+        }
+
+        $categories = [];
+
+        foreach ($node->categories->category as $category) {
+            $categories[] = [
+                'label' => (string) $category,
+                'href'  => (string) $category['href'],
+            ];
+        }
+
+        return [
+            'id'             => (string) $node['id'],
+            'headword'       => (string) $node->headword,
+            'language'       => (string) $node->language,
+            'language_count' => (int) $node->language_count,
+            'sections'       => $sections,
+            'categories'     => $categories,
+        ];
+    }
+
+    /* No such entry: the page turns this into its "not found" message. */
+    return null;
+}

@@ -231,8 +231,8 @@ a:focus {
     min-height: 16rem;
 }
 
-/* FAQ frame: 48px edge, 176px contents, 40px gap, 916px article. */
-.wk-page--faq .wk-content {
+/* Article frame: 48px edge, 176px contents, 40px gap, 916px article. */
+.wk-page--wide .wk-content {
     max-width: none;
     margin-inline: 0;
 }
@@ -360,25 +360,33 @@ a:focus {
 }
 
 /* -----------------------------------------------------------------------------
- * FAQ page (faq.php). The reference help page is a list of sections, each made
- * of a bold question followed by its answer; on a wide screen the contents sit
- * in a column of their own on the left, as they do on the reference.
+ * SHARED ARTICLE FRAME (faq.php and item_detail.php). A contents column on the
+ * left and the article on the right; the same frame the reference uses for both
+ * a help page and a dictionary entry, so both pages share these rules.
  * -------------------------------------------------------------------------- */
 /* Narrow screens: contents as a box above the article, in two columns. */
-.wk-faq__toc-panel {
+.wk-toc-panel {
     margin-bottom: 1.5rem;
     padding: 0.75rem 1rem;
     background-color: var(--wk-paper);
     border: 1px solid var(--wk-footer-rule);
 }
 
-.wk-faq__toc {
+/* Only the outermost list splits into two columns; a nested list stays one, or
+   the subsections of one heading would be spread across both columns. */
+.wk-toc-box > .wk-toc-list {
     columns: 2;
     column-gap: 1.25rem;
 }
 
+/* An entry's contents box has subsections, which read badly in two columns, so
+   it stays a single column at every width. */
+.wk-page--entry .wk-toc-box > .wk-toc-list {
+    columns: 1;
+}
+
 /* Heading row: label, fold pill, and the 1px hairline under it. */
-.wk-faq__toc-summary {
+.wk-toc-summary {
     display: block;
     /* The rule starts at the panel edge; the label sits a few px inside it. */
     margin-left: -0.75rem;
@@ -389,12 +397,12 @@ a:focus {
 }
 
 /* No triangle: the reference draws no marker at all. */
-.wk-faq__toc-summary::-webkit-details-marker {
+.wk-toc-summary::-webkit-details-marker {
     display: none;
 }
 
 /* A label, not a section title: 14px, weight 700, 8px before the pill. */
-.wk-faq__toc-title {
+.wk-toc-title {
     display: inline-block;
     margin-right: 8px;
     color: var(--wk-ink);
@@ -405,7 +413,7 @@ a:focus {
 }
 
 /* The pill reads hide/show from CSS and only toggles the <details>. */
-.wk-faq__toc-toggle {
+.wk-toc-toggle {
     display: inline-block;
     padding: 4px 8px;
     border-radius: 2px;
@@ -416,17 +424,17 @@ a:focus {
     cursor: pointer;
 }
 
-.wk-faq__toc-toggle::after {
+.wk-toc-toggle::after {
     content: "hide";
 }
 
-.wk-faq__toc-box:not([open]) .wk-faq__toc-toggle::after {
+.wk-toc-box:not([open]) .wk-toc-toggle::after {
     content: "show";
 }
 
 /* Two columns from 992px; the sidebar stays in view while the article scrolls. */
 @media (min-width: 992px) {
-    .wk-faq {
+    .wk-page-grid {
         display: grid;
         /* 176px + 40px + 916px article, measured on the reference at 1444px. */
         grid-template-columns: 11rem minmax(0, 57.25rem);
@@ -435,11 +443,11 @@ a:focus {
     }
 
     /* The reference uses a 48px gutter here; the clamp would give 43px. */
-    .wk-page--faq .wk-content {
+    .wk-page--wide .wk-content {
         padding-inline: 3rem;
     }
 
-    .wk-faq__toc-panel {
+    .wk-toc-panel {
         position: sticky;
         top: 1rem;
         /* The list starts level with the first heading, below the tab strip. */
@@ -455,14 +463,14 @@ a:focus {
     }
 
     /* One column again: the split above only shortens the box on a phone. */
-    .wk-faq__toc {
+    .wk-toc-box > .wk-toc-list {
         columns: 1;
     }
 }
 
 /* A third, empty track from 1200px, where the reference puts its panel. */
 @media (min-width: 1200px) {
-    .wk-faq {
+    .wk-page-grid {
         /* The article fills the rest and ends on the reference's right edge. */
         grid-template-columns: 11rem minmax(0, 1fr) 11rem;
         column-gap: 2.5rem 2.25rem;
@@ -485,7 +493,7 @@ a:focus {
 }
 
 /* Scoped to outrank the general inline-code rule. */
-.wk-faq__body .wk-faq__shortcut code {
+.wk-article .wk-faq__shortcut code {
     padding: 1px 4px;
     background-color: var(--wk-paper);
     border: 1px solid #dadde3;
@@ -494,7 +502,7 @@ a:focus {
     font-weight: 700;
 }
 
-.wk-faq__toc-group {
+.wk-toc-group {
     margin: 0.6rem 0 0.25rem;
     color: var(--wk-footer-text);
     font-size: 0.875rem;
@@ -502,16 +510,16 @@ a:focus {
 }
 
 /* The group label is a link but keeps the ink and the weight. */
-.wk-faq__toc-group a {
+.wk-toc-group a {
     color: inherit;
     text-decoration: none;
 }
 
-.wk-faq__toc-group a:hover {
+.wk-toc-group a:hover {
     text-decoration: underline;
 }
 
-.wk-faq__toc {
+.wk-toc-list {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -519,14 +527,14 @@ a:focus {
     line-height: 1.45;
 }
 
-.wk-faq__toc a {
+.wk-toc-list a {
     display: block;
     /* 20px line box + 6px each side = the reference's 32px row. */
     padding: 0.375rem 0;
 }
 
 /* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. */
-.wk-faq__body {
+.wk-article {
     font-size: 1rem;
     /* 16px on a 26px line; dl, ul and div inherit it, not Bootstrap's 24px. */
     line-height: 1.625;
@@ -534,39 +542,39 @@ a:focus {
 
 /* Body copy at 16px on a 26px line, not 14px. */
 .wk-faq__question,
-.wk-faq__body p,
-.wk-faq__body dd,
-.wk-faq__body li {
+.wk-article p,
+.wk-article dd,
+.wk-article li {
     color: var(--wk-footer-text);
     font-size: 1em;
     line-height: 1.625;
 }
 
 /* Paragraph 8px/16px rhythm and tight list items; Bootstrap zeroes these. */
-.wk-faq__body p {
+.wk-article p {
     margin: 0.5rem 0 1rem;
 }
 
-.wk-faq__body dl {
+.wk-article dl {
     margin: -0.5rem 0 0.5rem;
 }
 
-.wk-faq__body dd {
+.wk-article dd {
     margin: 0 0 0.1rem 1.6em;
 }
 
-.wk-faq__body ul,
-.wk-faq__body ol {
+.wk-article ul,
+.wk-article ol {
     margin: 0.3rem 0 0 1.6em;
     padding-left: 1.1em;
 }
 
-.wk-faq__body li {
+.wk-article li {
     margin-bottom: 0.1rem;
 }
 
 /* Wiki markup keeps its code box, as on the reference. */
-.wk-faq__body code {
+.wk-article code {
     padding: 0.1rem 0.25rem;
     background-color: var(--wk-paper);
     border: 1px solid #dbdde2;
@@ -582,14 +590,14 @@ a:focus {
 }
 
 /* Han-script terms (呢喃) print 20% larger. */
-.wk-faq__body .wk-hani {
+.wk-article .wk-hani {
     font-size: 1.2em;
     font-style: normal;
     line-height: 1;
 }
 
 /* Code blocks: pale panel, hairline border, the same five inks. */
-.wk-faq__body pre {
+.wk-article pre {
     margin: 0.75rem 0;
     padding: 0.8rem 1rem;
     background-color: var(--wk-paper);
@@ -604,42 +612,42 @@ a:focus {
 }
 
 /* Footnote marker: 13.33px on a single line box. */
-.wk-faq__body sup {
+.wk-article sup {
     font-size: 0.8333em;
     line-height: 1;
 }
 
 /* <b> inside bold text stays 700 instead of 900. */
-.wk-faq__body b,
-.wk-faq__body strong {
+.wk-article b,
+.wk-article strong {
     font-weight: 700;
 }
 
 /* Each token type takes its own ink from the reference block. */
-.wk-faq__body pre .gs {
+.wk-article pre .gs {
     font-weight: 700;
 }
 
-.wk-faq__body pre .p {
+.wk-article pre .p {
     color: var(--wk-ink-strong);
 }
 
-.wk-faq__body pre .nt {
+.wk-article pre .nt {
     color: #008000;
     font-weight: 700;
 }
 
-.wk-faq__body pre .gu {
+.wk-article pre .gu {
     color: #800080;
     font-weight: 700;
 }
 
-.wk-faq__body pre .k {
+.wk-article pre .k {
     color: #008000;
 }
 
 /* External links carry the reference's small arrow. */
-.wk-faq__body a.external::after {
+.wk-article a.external::after {
     content: "\2197";
     margin-left: 0.15em;
     font-size: 0.75em;
@@ -647,11 +655,11 @@ a:focus {
 }
 
 /* Red links: pages that do not exist yet. */
-.wk-faq__body a.new {
+.wk-article a.new {
     color: #bf3c2c;
 }
 
-.wk-faq__body a.new:hover {
+.wk-article a.new:hover {
     color: #bf3c2c;
 }
 
@@ -722,6 +730,12 @@ a:focus {
     display: inline;
 }
 
+/* A pipe between categories, and none before the first. */
+.wk-catlinks li + li::before {
+    content: " | ";
+    color: var(--wk-footer-text);
+}
+
 /* Only the Q: label is bold; the question stays body text. */
 .wk-faq__question {
     margin: 0.5rem 0 0.5rem;
@@ -743,6 +757,164 @@ a:focus {
     font-size: 1.5em;
     font-weight: normal;
     line-height: 1.375;
+}
+
+/* -----------------------------------------------------------------------------
+ * ENTRY PAGE (item_detail.php). A dictionary entry opens with its language, then
+ * pronunciation, the part of speech, that sense's translations and the sources,
+ * each heading followed by the reference's small "[edit]" link.
+ * -------------------------------------------------------------------------- */
+
+/* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
+.wk-entry__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8125rem;
+}
+
+/* The language heading: 24px serif, the same face as the page title. */
+.wk-entry__heading h2 {
+    /* 45px below the tab rule, as the reference spaces its language heading. */
+    margin: 1.1rem 0 0.375rem;
+    color: var(--wk-ink-strong);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.5em;
+    font-weight: normal;
+    line-height: 1.375;
+}
+
+/* Part-of-speech headings: 20px bold sans, no rule under them. */
+.wk-entry__heading h3 {
+    margin: 0.875rem 0 0.3rem;
+    color: var(--wk-ink-strong);
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* Translations sits one level down and prints 17.6px, as the reference does. */
+.wk-entry__heading h4 {
+    margin: 0.35rem 0 0.275rem;
+    color: var(--wk-ink-strong);
+    font-size: 1.1em;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* "[ edit ]" at 13px: the brackets keep the ink, the word keeps the link blue. */
+.wk-entry__editsection {
+    color: var(--wk-ink-strong);
+    font-size: 0.8125rem;
+}
+
+.wk-entry__editsection a {
+    margin: 0 0.15rem;
+}
+
+/* Pronunciation: the qualifier and the region are plainer than the terms. */
+.wk-entry__qualifier {
+    color: var(--wk-footer-text);
+}
+
+/* IPA is set as printed, so it must not wrap inside a reading. */
+.wk-entry__ipa {
+    white-space: nowrap;
+}
+
+/* The headword line: bold term, then the countability in italics. */
+.wk-entry__headword-line {
+    margin: 0.5rem 0 0.75rem;
+}
+
+.wk-entry__headword {
+    font-weight: 700;
+}
+
+/* Antonym note under the sense: the label prints one size smaller. */
+.wk-entry__nyms {
+    margin: 0.1rem 0 0;
+}
+
+.wk-entry__nym-label {
+    font-size: smaller;
+}
+
+/* Translation panel: gloss bar on the wash, terms on the paper. The reference
+   fills the terms with pale yellow; the site keeps one palette instead. */
+.wk-entry__translations {
+    margin: 0.25rem 0 0.75rem;
+    border: 1px solid var(--wk-footer-rule);
+    /* 15.2px, the size the reference box prints at. */
+    font-size: 0.95em;
+}
+
+/* The gloss bar is the fold control; the reference prints "[show]" at its end. */
+.wk-entry__gloss {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 1px 5px 1px 10px;
+    background-color: var(--wk-wash);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.wk-entry__gloss::-webkit-details-marker {
+    display: none;
+}
+
+.wk-entry__gloss-toggle {
+    flex: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+
+.wk-entry__gloss-toggle::after {
+    content: "[show]";
+}
+
+.wk-entry__translations[open] .wk-entry__gloss-toggle::after {
+    content: "[hide]";
+}
+
+.wk-entry__trans-list {
+    margin: 0;
+    padding: 1px 5px 1px 10px;
+    background-color: var(--wk-paper);
+    list-style: none;
+}
+
+.wk-entry__trans-list li {
+    margin: 0;
+}
+
+/* Gender of a translation, as the reference abbreviates it. */
+.wk-entry__gender {
+    font-style: italic;
+}
+
+/* The "^" of a footnote points back at the sense that cites it. */
+.wk-entry__backlink {
+    margin-right: 0.25rem;
+}
+
+/* Contents box: a subsection indents one step under its parent heading. */
+.wk-toc-list .wk-toc-list {
+    padding-left: 0.6875rem;
+}
+
+/* Caret before a contents entry that has subsections, drawn with borders. */
+.wk-toc-caret {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.35rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
 }
 
 /* =============================================================================

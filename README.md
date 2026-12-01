@@ -13,11 +13,12 @@ files under `data/`; MySQL is not used.
 
 ## What we use from Bootstrap
 
-Bootstrap 5.3 is loaded from the official CDN in `includes/header.php`. The FAQ
-page builds on it rather than fighting it:
+Bootstrap 5.3 is loaded from the official CDN in `includes/header.php`. The two
+finished pages build on it rather than fighting it:
 
-- `row` + `g-0` + `col-12 col-lg-auto` carry the two-column FAQ layout, so the
-  columns stack below 992px without a media query of our own.
+- `row` + `g-0` + `col-12 col-lg-auto` carry the contents-and-article layout
+  shared by `faq.php` and `item_detail.php`, so the columns stack below 992px
+  without a media query of our own.
 - `d-flex flex-wrap align-items-center justify-content-between` drive the tab
   strip.
 - `css/style.css` only pins the measurements the reference site uses (a 176px
@@ -46,7 +47,7 @@ project/
 ├── includes/                 shared code: page parts, XML helpers, validation
 ├── index.php                 home page
 ├── items.php                 item list page (reads XML)
-├── item.php                  item detail page (?id=)
+├── item_detail.php           one dictionary entry, read by ?id= from items.xml
 ├── login.php                 login page
 ├── register.php              register page (validation, hashed password)
 ├── forgot-password.php       password reset with e-mailed verification code
@@ -71,9 +72,13 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 
 - [x] Shared footer (`includes/footer.php`, `css/style.css`)
 - [x] FAQ page (`faq.php`) reproduced from the reference, content read from XML
-- [x] XML layer: `data/faq.xml` + `includes/xml.php` (loaded with `LIBXML_NONET`)
+- [x] Item detail page (`item_detail.php`) reproduced from the `absolute music`
+      entry, content read from XML
+- [x] XML layer: `data/faq.xml`, `data/items.xml` + `includes/xml.php`
+      (loaded with `LIBXML_NONET`)
 - [ ] Site header and Appearance panel (placeholders in `includes/header.php`,
       waiting for the team's version)
-- [ ] The other seven pages
-- [ ] `data/users.xml`, `data/items.xml` and the shared validation helpers
+- [ ] The other six pages (home, item list, login, register, forgot password,
+      contact)
+- [ ] `data/users.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic

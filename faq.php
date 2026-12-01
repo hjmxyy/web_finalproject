@@ -20,7 +20,7 @@ $pageTitle  = 'Help:FAQ';
 $activePage = 'faq';
 /* The FAQ is the one page with a contents sidebar, so it needs a wider column
    than the other pages; style.css keys the wider frame off this class. */
-$bodyClass  = 'wk-page--faq';
+$bodyClass  = 'wk-page--wide';
 
 /* Every question and answer is stored in data/faq.xml, not in this file: the
    page only lays them out. wk_faq_sections() returns one entry per <section>
@@ -34,18 +34,18 @@ require __DIR__ . '/includes/header.php';
 <!-- ================================ HELP:FAQ =========================== -->
 <!-- Two columns: contents on the left, article on the right. The Bootstrap
      grid stacks them below 992px; the 176px / 916px tracks live in style.css. -->
-<div class="wk-faq row g-0">
+<div class="wk-page-grid row g-0">
 
-  <aside class="wk-faq__toc-panel col-12 col-lg-auto" aria-label="Contents">
+  <aside class="wk-toc-panel col-12 col-lg-auto" aria-label="Contents">
     <!-- A <details> that starts open, so the list folds away like the reference. -->
-    <details class="wk-faq__toc-box" open>
-      <summary class="wk-faq__toc-summary">
-        <span class="wk-faq__toc-title">Contents</span>
+    <details class="wk-toc-box" open>
+      <summary class="wk-toc-summary">
+        <span class="wk-toc-title">Contents</span>
         <!-- Fold control: "hide" while open, "show" once folded (see style.css). -->
-        <span class="wk-faq__toc-toggle" aria-hidden="true"></span>
+        <span class="wk-toc-toggle" aria-hidden="true"></span>
       </summary>
-      <p class="wk-faq__toc-group"><a href="#top">Beginning</a></p>
-      <ul class="wk-faq__toc">
+      <p class="wk-toc-group"><a href="#top">Beginning</a></p>
+      <ul class="wk-toc-list">
         <?php foreach ($faq as $section) { ?>
           <li><a href="#<?php echo wk_escape($section['id']); ?>"><?php
             echo wk_escape($section['title']);
@@ -55,7 +55,7 @@ require __DIR__ . '/includes/header.php';
     </details>
   </aside>
 
-  <div class="wk-faq__body col-12 col-lg-auto">
+  <div class="wk-article col-12 col-lg-auto">
 
     <!-- Title row, with the language count at its right end. -->
     <div class="wk-page-title-row">
