@@ -951,7 +951,6 @@ a:focus {
     display: inline-flex;
     flex: none;
     align-items: center;
-    gap: 0.12rem;
     margin-left: 1rem;
     font-size: 0.8125rem;
     font-weight: 400;
@@ -959,6 +958,8 @@ a:focus {
 
 .wk-entry__gloss-toggle::before {
     content: "[show";
+    /* A trailing space would collapse at the flex edge, so a margin spaces it. */
+    margin-right: 0.15rem;
 }
 
 .wk-entry__gloss-toggle::after {
@@ -973,17 +974,17 @@ a:focus {
 .wk-entry__gloss-toggle .wk-gloss-caret {
     width: 0;
     height: 0;
-    border-left: 3.5px solid transparent;
-    border-right: 3.5px solid transparent;
-    border-top: 4px solid currentColor;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
 }
 
 .wk-entry__gloss-toggle .wk-gloss-caret {
     width: 0;
     height: 0;
-    border-left: 3.5px solid transparent;
-    border-right: 3.5px solid transparent;
-    border-top: 4px solid currentColor;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid currentColor;
 }
 
 .wk-entry__translations[open] .wk-entry__gloss-toggle .wk-gloss-caret {
