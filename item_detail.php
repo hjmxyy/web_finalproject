@@ -151,7 +151,7 @@ require __DIR__ . '/includes/header.php';
     <!-- ======================= language: English ======================= -->
     <section id="<?php echo wk_escape($entry['language']); ?>">
 
-      <div class="wk-entry__heading">
+      <div class="wk-entry__heading wk-entry__heading--language">
         <h2><?php echo wk_escape($entry['language']); ?></h2>
         <span class="wk-entry__editsection">[<a
           href="https://en.wiktionary.org/w/index.php?title=<?php echo $entryPath; ?>&amp;action=edit&amp;section=1"

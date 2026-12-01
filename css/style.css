@@ -531,6 +531,13 @@ a:focus {
     display: block;
     /* 20px line box + 6px each side = the reference's 32px row. */
     padding: 0.375rem 0;
+    /* Black, not link blue: the reference prints its contents list in ink. */
+    color: inherit;
+    text-decoration: none;
+}
+
+.wk-toc-list a:hover {
+    text-decoration: underline;
 }
 
 /* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. */
@@ -765,6 +772,18 @@ a:focus {
  * each heading followed by the reference's small "[edit]" link.
  * -------------------------------------------------------------------------- */
 
+/* The language heading rules off the whole article, like the reference's. */
+.wk-entry__heading--language {
+    border-bottom: 1px solid var(--wk-footer-rule);
+    /* 10px of air between the heading and its rule, as the reference leaves. */
+    padding-bottom: 10px;
+}
+
+/* The rule sits under the heading, so the heading needs no gap of its own. */
+.wk-entry__heading--language h2 {
+    margin-bottom: 0;
+}
+
 /* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
 .wk-entry__heading {
     display: flex;
@@ -775,7 +794,7 @@ a:focus {
 /* The language heading: 24px serif, the same face as the page title. */
 .wk-entry__heading h2 {
     /* 45px below the tab rule, as the reference spaces its language heading. */
-    margin: 1.1rem 0 0.375rem;
+    margin: 0.85rem 0 0.375rem;
     color: var(--wk-ink-strong);
     font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
     font-size: 1.5em;
@@ -785,7 +804,7 @@ a:focus {
 
 /* Part-of-speech headings: 20px bold sans, no rule under them. */
 .wk-entry__heading h3 {
-    margin: 0.875rem 0 0.3rem;
+    margin: 0.55rem 0 0.3rem;
     color: var(--wk-ink-strong);
     font-size: 1.25em;
     font-weight: 700;
@@ -823,11 +842,61 @@ a:focus {
 
 /* The headword line: bold term, then the countability in italics. */
 .wk-entry__headword-line {
-    margin: 0.5rem 0 0.75rem;
+    margin: 0.4rem 0 0.4rem;
 }
 
 .wk-entry__headword {
     font-weight: 700;
+}
+
+/* The antonym chip rides at the end of the sense line, so the fold is inline. */
+.wk-entry__nyms-fold {
+    display: inline;
+}
+
+.wk-entry__nym-chip {
+    display: inline;
+    /* The chip is short; keep its bracket on the same line as the word. */
+    white-space: nowrap;
+    /* 8px after the citation marker, as the reference spaces it. */
+    margin-left: 0.5rem;
+    color: var(--wk-footer-text);
+    font-size: 0.8125rem;
+    list-style: none;
+    cursor: pointer;
+}
+
+.wk-entry__nym-chip::-webkit-details-marker {
+    display: none;
+}
+
+/* Brackets are drawn, so the label stays one piece of text in the markup. */
+.wk-entry__nym-chip::before {
+    content: "[";
+}
+
+.wk-entry__nym-chip::after {
+    content: "]";
+}
+
+/* Same triangle as the translation bar, pointing up while the line shows. */
+.wk-nym-caret {
+    display: inline-block;
+    width: 0;
+    height: 0;
+    margin: 0 0.15rem;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-bottom: 4px solid currentColor;
+}
+
+.wk-entry__nyms-fold:not([open]) .wk-nym-caret {
+    transform: rotate(180deg);
+}
+
+/* An inline <details> does not hide its body by itself, so the fold is explicit. */
+.wk-entry__nyms-fold:not([open]) .wk-entry__nyms {
+    display: none;
 }
 
 /* Antonym note under the sense: the label prints one size smaller. */
@@ -851,9 +920,9 @@ a:focus {
 /* The gloss bar is the fold control; the reference prints "[show]" at its end. */
 .wk-entry__gloss {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+    /* Baseline, so the "±" stays on the first line when the gloss wraps. */
+    align-items: baseline;
+    gap: 0;
     margin: 0;
     padding: 1px 5px 1px 10px;
     background-color: var(--wk-wash);
@@ -866,18 +935,59 @@ a:focus {
     display: none;
 }
 
+/* The gloss takes the free space, so the toggle stays at the right end. */
+.wk-entry__gloss-text {
+    flex: 1 1 auto;
+}
+
+/* The reference prints a small "±" before the gloss: the fold mark of the box. */
+.wk-entry__gloss-mark {
+    margin-right: 0.1rem;
+    font-weight: 400;
+}
+
+/* "[show]"/"[hide]" with a caret, the pair the reference prints on the right. */
 .wk-entry__gloss-toggle {
+    display: inline-flex;
     flex: none;
+    align-items: center;
+    gap: 0.12rem;
+    margin-left: 1rem;
     font-size: 0.8125rem;
     font-weight: 400;
 }
 
-.wk-entry__gloss-toggle::after {
-    content: "[show]";
+.wk-entry__gloss-toggle::before {
+    content: "[show";
 }
 
-.wk-entry__translations[open] .wk-entry__gloss-toggle::after {
-    content: "[hide]";
+.wk-entry__gloss-toggle::after {
+    content: "]";
+}
+
+.wk-entry__translations[open] .wk-entry__gloss-toggle::before {
+    content: "[hide";
+}
+
+/* Caret after the word, pointing down while folded and up while open. */
+.wk-entry__gloss-toggle .wk-gloss-caret {
+    width: 0;
+    height: 0;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 4px solid currentColor;
+}
+
+.wk-entry__gloss-toggle .wk-gloss-caret {
+    width: 0;
+    height: 0;
+    border-left: 3.5px solid transparent;
+    border-right: 3.5px solid transparent;
+    border-top: 4px solid currentColor;
+}
+
+.wk-entry__translations[open] .wk-entry__gloss-toggle .wk-gloss-caret {
+    transform: rotate(180deg);
 }
 
 .wk-entry__trans-list {

@@ -67,10 +67,15 @@
               <a href="https://en.wiktionary.org/wiki/contrapuntal">contrapuntal</a>
               structure.<sup class="wk-entry__refmark" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
 
-              <dl class="wk-entry__nyms">
-                <dd><span class="wk-entry__nym-label">Antonym:</span>
-                  <a href="https://en.wiktionary.org/wiki/program_music#English">program music</a></dd>
-              </dl>
+              <!-- The reference folds the antonym line behind a small chip that
+                   sits at the end of the sense; a <details> does it without JS. -->
+              <details class="wk-entry__nyms-fold" open>
+                <summary class="wk-entry__nym-chip">antonym<span class="wk-nym-caret" aria-hidden="true"></span></summary>
+                <dl class="wk-entry__nyms">
+                  <dd><span class="wk-entry__nym-label">Antonym:</span>
+                    <a href="https://en.wiktionary.org/wiki/program_music#English">program music</a></dd>
+                </dl>
+              </details>
             </li>
           </ol>
         ]]></html>
@@ -81,7 +86,7 @@
         <title>Translations</title>
         <html><![CDATA[
           <details class="wk-entry__translations">
-            <summary class="wk-entry__gloss">music which depends solely on its rhythmic, melodic and contrapuntal structure<span class="wk-entry__gloss-toggle" aria-hidden="true"></span></summary>
+            <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">music which depends solely on its rhythmic, melodic and contrapuntal structure</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
 
             <ul class="wk-entry__trans-list">
               <li>Afrikaans:
