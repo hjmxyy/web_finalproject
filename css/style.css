@@ -786,6 +786,11 @@ a:focus {
     .wk-page-title {
         font-size: 1.5em;
     }
+
+    /* The tabs wrap here, and a pushed group would sit alone on the right. */
+    .wk-page-tabs__group + .wk-page-tabs__group {
+        margin-left: 0;
+    }
 }
 
 /* =============================================================================

@@ -42,6 +42,8 @@ if (session_status() === PHP_SESSION_NONE) {
         crossorigin="anonymous">
   <!-- Our stylesheet, loaded after Bootstrap so it overrides it. -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- The same dictionary mark the article uses, so a tab is recognisable. -->
+  <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 </head>
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
