@@ -393,12 +393,20 @@ require __DIR__ . '/includes/header.php';
 <div class="wk-faq">
 
   <aside class="wk-faq__toc-panel" aria-label="Contents">
-    <h2 class="wk-faq__toc-title">Contents</h2>
-    <ul class="wk-faq__toc">
-      <?php foreach ($faq as $section) { ?>
-        <li><a href="#<?php echo $section['id']; ?>"><?php echo wk_escape($section['title']); ?></a></li>
-      <?php } ?>
-    </ul>
+    <!-- The reference folds the contents list away behind a "hide" button, so
+         ours is a <details> that starts open; the label of the button is drawn
+         by style.css, which swaps hide/show with the open state. -->
+    <details class="wk-faq__toc-box" open>
+      <summary class="wk-faq__toc-summary">
+        <span class="wk-faq__toc-title">Contents</span>
+      </summary>
+      <p class="wk-faq__toc-group">Beginning</p>
+      <ul class="wk-faq__toc">
+        <?php foreach ($faq as $section) { ?>
+          <li><a href="#<?php echo $section['id']; ?>"><?php echo wk_escape($section['title']); ?></a></li>
+        <?php } ?>
+      </ul>
+    </details>
   </aside>
 
   <div class="wk-faq__body">
@@ -430,6 +438,20 @@ require __DIR__ . '/includes/header.php';
         <a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=history"
            target="_blank" rel="noopener noreferrer">View history</a>
       </span>
+
+      <!-- The short "more" menu at the end of the tab strip; every entry opens
+           the page it names on the live site. -->
+      <details class="wk-page-tabs__more">
+        <summary aria-label="More">&#8942;</summary>
+        <ul>
+          <li><a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=info"
+                 target="_blank" rel="noopener noreferrer">Page information</a></li>
+          <li><a href="https://en.wiktionary.org/w/index.php?title=Special:WhatLinksHere/Help:FAQ"
+                 target="_blank" rel="noopener noreferrer">What links here</a></li>
+          <li><a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;oldid=0"
+                 target="_blank" rel="noopener noreferrer">Permanent link</a></li>
+        </ul>
+      </details>
     </nav>
 
     <!-- The reference page carries a small bordered "Shortcut" box at the top
@@ -475,6 +497,62 @@ require __DIR__ . '/includes/header.php';
 <?php } ?>
 
   </div>
+
+  <!-- Appearance panel, the third column of the reference layout. The radio
+       buttons are real controls: style.css reads the checked one with :has()
+       and resizes the text or recolours the page, the same three settings the
+       reference offers. -->
+  <aside class="wk-appearance" aria-label="Appearance">
+    <details class="wk-appearance__box" open>
+      <summary class="wk-appearance__summary">
+        <span class="wk-appearance__title">Appearance</span>
+      </summary>
+
+      <fieldset class="wk-appearance__group">
+        <legend>Text</legend>
+        <label>
+          <input type="radio" name="wk-text" id="wk-text-small">
+          Small
+        </label>
+        <label>
+          <input type="radio" name="wk-text" id="wk-text-standard" checked>
+          Standard
+        </label>
+        <label>
+          <input type="radio" name="wk-text" id="wk-text-large">
+          Large
+        </label>
+      </fieldset>
+
+      <fieldset class="wk-appearance__group">
+        <legend>Width</legend>
+        <label>
+          <input type="radio" name="wk-width" id="wk-width-standard" checked>
+          Standard
+        </label>
+        <label>
+          <input type="radio" name="wk-width" id="wk-width-wide">
+          Wide
+        </label>
+      </fieldset>
+
+      <fieldset class="wk-appearance__group">
+        <legend>Color (beta)</legend>
+        <label>
+          <input type="radio" name="wk-color" id="wk-color-auto" checked>
+          Automatic
+        </label>
+        <label>
+          <input type="radio" name="wk-color" id="wk-color-light">
+          Light
+        </label>
+        <label>
+          <input type="radio" name="wk-color" id="wk-color-dark">
+          Dark
+        </label>
+      </fieldset>
+    </details>
+  </aside>
 </div>
 <!-- ================================ /HELP:FAQ ========================== -->
 

@@ -98,6 +98,12 @@ $siteNav = [
     <!-- Personal links, right aligned like on the reference header. A logged-in
          visitor sees the name and a log-out link instead. -->
     <div class="wk-header__account">
+      <?php /* The two Wikimedia-wide links the reference prints first; both open
+               the real page they name. */ ?>
+      <a href="https://donate.wikimedia.org/" target="_blank" rel="noopener noreferrer">Donations</a>
+      <a href="https://en.wiktionary.org/wiki/Special:Preferences"
+         target="_blank" rel="noopener noreferrer">Preferences</a>
+
       <?php if (!empty($_SESSION['username'])) { ?>
         <span class="wk-header__user"><?php echo wk_escape($_SESSION['username']); ?></span>
         <a href="login.php?action=logout">Log out</a>
