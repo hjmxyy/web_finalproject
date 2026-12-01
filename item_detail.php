@@ -8,10 +8,10 @@
  * Date          : 1 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * Input  : ?id= - which entry to detail; data/items.xml holds the entries.
+ * Input  : ?id= - which entry to detail; data/item_details.xml holds them.
  * Output : HTML through includes/header.php and includes/footer.php.
  *
- * The page prints whatever the data file gives it: a second word needs a
+ * The page prints whatever the data file gives it: a second term needs a
  * second <item> here and no change to this file. The article itself is drawn
  * by includes/entry.php, which the Item page uses as well.
  * =============================================================================
@@ -33,7 +33,15 @@ if ($itemId === '') {
     $itemId = 'absolute_music';
 }
 
-$entry = wk_item($itemId);
+$entry = wk_item_detail($itemId);
+
+/* The word itself is an item, not a detail, so an address that asks this page
+   for one is sent to the item page instead of ending in a 404 - links shared
+   before the two pages were split keep working. */
+if ($entry === null && wk_item($itemId) !== null) {
+    header('Location: items.php', true, 301);
+    exit;
+}
 
 /* A missing entry is a 404, not an empty page. */
 if ($entry === null) {

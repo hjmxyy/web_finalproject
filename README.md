@@ -64,7 +64,7 @@ project/
 ├── img/                      all images (logos, badges, photos)
 ├── css/                      all CSS files
 ├── js/                       all JavaScript files
-├── data/                     all XML data files (users.xml, items.xml, ...)
+├── data/                     all XML data files (users.xml, items.xml, item_details.xml, ...)
 ├── includes/                 shared code: page parts, XML helpers, validation
 │   ├── entry.php             the article both entry pages draw
 │   ├── xml.php               reads data/*.xml into arrays
@@ -72,7 +72,7 @@ project/
 │   └── footer.php            closes the document
 ├── index.php                 home page
 ├── items.php                 the item page: the word "music" (reads XML)
-├── item_detail.php           the item detail page: a term built on it, read by ?id= from items.xml
+├── item_detail.php           the item detail page: a term built on it, read by ?id= from item_details.xml
 ├── login.php                 login page
 ├── register.php              register page (validation, hashed password)
 ├── forgot-password.php       password reset with e-mailed verification code
@@ -97,13 +97,16 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 
 - [x] Shared footer (`includes/footer.php`, `css/style.css`)
 - [x] FAQ page (`faq.php`) reproduced from the reference, content read from XML
+- [x] Item page (`items.php`) reproduced from the `music` entry, article drawn
+      by the shared `includes/entry.php`
 - [x] Item detail page (`item_detail.php`) reproduced from the `absolute music`
-      entry, content read from XML
-- [x] XML layer: `data/faq.xml`, `data/items.xml` + `includes/xml.php`
+      entry, same article template, content read from XML, and the two pages
+      link to each other
+- [x] XML layer: `data/faq.xml`, `data/items.xml`, `data/item_details.xml` + `includes/xml.php`
       (loaded with `LIBXML_NONET`)
 - [ ] Site header and Appearance panel (placeholders in `includes/header.php`,
       waiting for the team's version)
-- [ ] The other six pages (home, item list, login, register, forgot password,
-      contact)
+- [ ] The other six pages (home, login, register, forgot password, contact and
+      the members' pages)
 - [ ] `data/users.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic

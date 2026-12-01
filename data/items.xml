@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   =============================================================================
-  items.xml - the dictionary entries shown by item_detail.php
+  items.xml - the dictionary entries shown by items.php
 
   Group number  : Group 4
   Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
   Date          : 1 December 2026
   Assignment    : Final Project Part II - Technology for Web Development
 
-  One <item> is one headword. The page reads an item by its @id, so the same
-  file can grow without touching item_detail.php.
+  One <item> is one word: the broad term a reader starts from. The terms built
+  on it - one step more specific - live in item_details.xml and are shown by
+  item_detail.php. The page reads an item by its @id, so this file can grow
+  without touching items.php.
 
   Every section carries:
     @id     - the anchor the contents box links to,
@@ -23,130 +25,6 @@
   =============================================================================
 -->
 <items>
-
-  <item id="absolute_music">
-
-    <!-- Headword, language and the count on the "N languages" button. -->
-    <headword>absolute music</headword>
-    <language>English</language>
-    <language_count>2</language_count>
-
-    <sections>
-
-      <!-- 1.1 Pronunciation: one bullet, qualifier then two IPA readings. -->
-      <section id="Pronunciation" level="3" edit="2">
-        <title>Pronunciation</title>
-        <html><![CDATA[
-          <ul class="wk-entry__pron">
-            <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/American_English">US</a>)</span>
-              <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-              <span class="wk-entry__ipa">/ˈæb.səˌlut ˈmju.sɪk/</span>,
-              <span class="wk-entry__ipa">/ˌæb.səˈljut ˈmju.sɪk/</span></li>
-          </ul>
-        ]]></html>
-      </section>
-
-      <!-- 1.2 Noun: headword line, one sense, and the antonym under it. -->
-      <section id="Noun" level="3" edit="3">
-        <title>Noun</title>
-        <html><![CDATA[
-          <p class="wk-entry__headword-line">
-            <strong class="wk-entry__headword"><a href="https://en.wiktionary.org/wiki/absolute#English">absolute</a>
-              <a href="items.php">music</a></strong>
-            (<i><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#uncountable">uncountable</a></i>)
-          </p>
-
-          <ol class="wk-entry__senses">
-            <li><a href="https://en.wiktionary.org/wiki/instrumental#English">Instrumental</a>
-              <a href="items.php">music</a> having an
-              <a href="https://en.wiktionary.org/wiki/intellectual#English">intellectual</a> and
-              <a href="https://en.wiktionary.org/wiki/affective#English">affective</a> content, which
-              depends solely on its <a href="https://en.wiktionary.org/wiki/rhythmic#English">rhythmic</a>,
-              <a href="https://en.wiktionary.org/wiki/melodic#English">melodic</a>, and
-              <a href="https://en.wiktionary.org/wiki/contrapuntal#English">contrapuntal</a>
-              structure.<sup class="wk-entry__refmark" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
-
-              <!-- The antonym folds behind a chip at the sense's end: a <details>, no JS. -->
-              <details class="wk-entry__nyms-fold" open>
-                <summary class="wk-entry__nym-chip">antonym<span class="wk-nym-caret" aria-hidden="true"></span></summary>
-                <dl class="wk-entry__nyms">
-                  <dd><span class="wk-entry__nym-label">Antonym:</span>
-                    <a href="https://en.wiktionary.org/wiki/program_music#English">program music</a></dd>
-                </dl>
-              </details>
-            </li>
-          </ol>
-        ]]></html>
-      </section>
-
-      <!-- 1.2.1 Translations: one gloss bar, then the languages in one list. -->
-      <section id="Translations" level="4" edit="4">
-        <title>Translations</title>
-        <html><![CDATA[
-          <details class="wk-entry__translations">
-            <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">music which depends solely on its rhythmic, melodic and contrapuntal structure</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
-
-            <p class="wk-entry__tt-select">[<a class="wk-entry__tt-btn">Select preferred languages</a>]</p>
-
-            <div class="wk-entry__tt-body">
-              <ul class="wk-entry__tt-list">
-                <li>Afrikaans:
-                  <a lang="af" href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
-                  <a lang="af" href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
-                <li>Dutch:
-                  <a class="new" lang="nl" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                <li>German:
-                  <a class="new" lang="de" href="https://en.wiktionary.org/w/index.php?title=absolute_Musik&amp;action=edit&amp;redlink=1">absolute Musik</a>
-                  <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                <li>Portuguese:
-                  <a lang="pt" href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
-                  <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-              </ul>
-            </div>
-
-            <ul class="wk-entry__tt-addlist">
-              <li>
-                <form class="wk-entry__tt-add" action="" method="get">
-                  <input type="hidden" name="id" value="absolute_music">
-                  <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
-                    <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
-                    <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
-                    <input type="submit" value="Preview translation">
-                    <span class="wk-entry__tt-more">More</span></p>
-                </form>
-              </li>
-            </ul>
-          </details>
-        ]]></html>
-      </section>
-
-      <!-- 1.3 References: the one source the sense cites. -->
-      <section id="References" level="3" edit="5">
-        <title>References</title>
-        <html><![CDATA[
-          <ol class="wk-entry__references">
-            <li id="cite_note-1">
-              <a class="wk-entry__backlink" href="#cite_ref-1">^</a>
-              Costello, Robert B. et al. (1971),
-              <cite>The American Heritage Dictionary of the English Language</cite>, page 5:
-              “absolute music”
-            </li>
-          </ol>
-        ]]></html>
-      </section>
-
-    </sections>
-
-    <!-- Category line closing the entry, in the reference's order. -->
-    <categories>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_IPA_pronunciation">English terms with IPA pronunciation</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_lemmas">English lemmas</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_nouns">English nouns</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_uncountable_nouns">English uncountable nouns</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_multiword_terms">English multiword terms</category>
-    </categories>
-
-  </item>
 
   <item id="music">
 

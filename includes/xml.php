@@ -107,24 +107,55 @@ function wk_faq_language_count(): int
 }
 
 /**
- * wk_item() - read one entry of data/items.xml.
+ * wk_item() - read one entry of data/items.xml, the Item page's words.
  *
- * Input : $id - the item's @id, for example 'absolute_music'.
- * Output: array with 'headword', 'language', 'language_count', 'sections' and
- *         'categories', or null when no item carries that id.
+ * Input : $id - the item's @id, for example 'music'.
+ * Output: the entry array described under wk_item_find(), or null when no
+ *         entry carries that id.
+ */
+function wk_item(string $id): ?array
+{
+    return wk_item_find('items.xml', $id);
+}
+
+/**
+ * wk_item_detail() - read one entry of data/item_details.xml.
+ *
+ * Input : $id - the detail's @id, for example 'absolute_music'.
+ * Output: the entry array described under wk_item_find(), or null when no
+ *         entry carries that id.
+ */
+function wk_item_detail(string $id): ?array
+{
+    return wk_item_find('item_details.xml', $id);
+}
+
+/**
+ * wk_item_find() - the lookup both readers above share.
+ *
+ * Input : $fileName - which file inside data/ to read,
+ *         $id       - the @id to look for.
+ * Output: array with 'id', 'headword', 'language', 'language_count',
+ *         'sisters', 'sections' and 'categories', or null when no entry
+ *         carries that id.
+ *
+ * The two files hold the same kind of entry - an item is the word, a detail is
+ * a term built on it - so the shape of an entry is described once, here, and
+ * only the file name differs.
  *
  * Sections keep the order of the file, which is also reading order and the
  * order of the contents box. Each one carries its heading level, because the
  * level decides whether the section prints as an h3 or as an h4.
  *
- * Nodes used: /items/item (@id), item/headword, item/language,
- *             item/language_count, item/sisters/sister (@project, @lead,
- *             @href, @label), item/sections/section (@id, @level, @edit),
- *             section/title, section/html, item/categories/category.
+ * Nodes used: /items/item or /item_details/item (@id), item/headword,
+ *             item/language, item/language_count, item/sisters/sister
+ *             (@project, @lead, @href, @label), item/sections/section
+ *             (@id, @level, @edit), section/title, section/html,
+ *             item/categories/category.
  */
-function wk_item(string $id): ?array
+function wk_item_find(string $fileName, string $id): ?array
 {
-    foreach (wk_xml_load('items.xml')->item as $node) {
+    foreach (wk_xml_load($fileName)->item as $node) {
         if ((string) $node['id'] !== $id) {
             continue;
         }
