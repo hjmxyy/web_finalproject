@@ -1136,11 +1136,8 @@ a:focus {
     font-weight: 700;
 }
 
-/* The headword is a self-reference, so it keeps the page ink instead of the
-   link blue the reference reserves for terms that lead elsewhere. */
-.wk-entry__headword a {
-    color: var(--wk-ink-strong);
-}
+/* A headword built from other words links each of them, as the reference does,
+   so those links keep the ordinary blue. */
 
 /* The antonym chip rides at the end of the sense line, so the fold is inline. */
 .wk-entry__nyms-fold {

@@ -130,9 +130,9 @@
             <title>Noun</title>
             <html><![CDATA[
               <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword"><a href="https://en.wiktionary.org/wiki/music#English">music</a></strong>
+                <strong class="wk-entry__headword">music</strong>
                 (<i>usually <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#uncountable">uncountable</a></i>,
-                plural <a href="https://en.wiktionary.org/wiki/musics#English">musics</a>)
+                <i>plural</i> <b><a href="https://en.wiktionary.org/wiki/musics#English">musics</a></b>)
               </p>
 
               <ol class="wk-entry__senses">
@@ -868,9 +868,13 @@
             <title>Verb</title>
             <html><![CDATA[
               <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword"><a href="https://en.wiktionary.org/wiki/music#English">music</a></strong>
-                (third-person singular simple present <i>musics</i>, present participle <i>musicking</i>,
-                simple past and past participle <i>musicked</i>)
+                <strong class="wk-entry__headword">music</strong>
+                (<i>third-person singular simple present</i>
+                <b><a href="https://en.wiktionary.org/wiki/musics#English">musics</a></b>,
+                <i>present participle</i>
+                <b><a href="https://en.wiktionary.org/wiki/musicking#English">musicking</a></b>,
+                <i>simple past and past participle</i>
+                <b><a href="https://en.wiktionary.org/wiki/musicked#English">musicked</a></b>)
               </p>
 
               <ol class="wk-entry__senses">
@@ -886,8 +890,11 @@
             <title>Adjective</title>
             <html><![CDATA[
               <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword"><a href="https://en.wiktionary.org/wiki/music#English">music</a></strong>
-                (comparative <i>more music</i>, superlative <i>most music</i>)
+                <strong class="wk-entry__headword">music</strong>
+                (<i><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#comparative">comparative</a></i>
+                <b>more music</b>,
+                <i><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#superlative">superlative</a></i>
+                <b>most music</b>)
               </p>
 
               <ol class="wk-entry__senses">
