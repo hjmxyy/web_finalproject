@@ -9,11 +9,7 @@
  * =============================================================================
  */
 
-/* -----------------------------------------------------------------------------
- * Site typography: the reference site renders everything in Arial, so the same
- * face is set for the whole site - that keeps our pages and the footer
- * typographically identical instead of mixing two sans-serif faces.
- * -------------------------------------------------------------------------- */
+/* Site typography: Arial everywhere, the face the reference site uses. */
 body {
     /* The reference names no face, so sans-serif here gives the same wrap. */
     font-family: sans-serif;
@@ -33,30 +29,13 @@ a:focus {
     text-decoration: underline;
 }
 
-/* -----------------------------------------------------------------------------
- * COLOUR SCHEME (Color Hunt palette, used on every page of the site)
- *
- * The brief asks for one palette picked on colorhunt.co and kept across the
- * whole site, so the four colours our palette is built from are pinned here as
- * custom properties and nothing else in this file writes a raw colour unless it
- * is a shade of one of them:
- *
- *   #f8f9fa  paper   - page panels, code blocks, the shortcut plate
- *   #eaecf0  wash    - hover fills and the quieter dividers
- *   #3366cc  accent  - links, focus rings, the active tab
- *   #202122  ink     - body text and headings
- *
- * The two greys below them (#a2a9b1, #72777d) are the neutral mid-tones the
- * reference uses for hairlines and disabled labels; they are shades of the ink,
- * not extra palette entries. The same goes for the article's code blocks: their
- * frame greys and the five syntax inks come from the reference's own code
- * colouring, so they are copied as measured and are not part of the palette.
- * -------------------------------------------------------------------------- */
+/* Color Hunt palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
+   The greys and code colours below are shades of the ink, not palette entries. */
 :root {
-    --wk-paper: #f8f9fa;        /* palette paper */
-    --wk-wash: #eaecf0;         /* palette wash */
-    --wk-accent: #3366cc;       /* palette accent */
-    --wk-ink: #202122;          /* palette ink */
+    --wk-paper: #f8f9fa;
+    --wk-wash: #eaecf0;
+    --wk-accent: #3366cc;
+    --wk-ink: #202122;
     --wk-ink-strong: #101418;   /* headings and code: one step darker */
     --wk-lightyellow: #ffffe0;  /* the tint the reference fills translations with */
 
@@ -71,13 +50,7 @@ a:focus {
     --wk-gutter: clamp(1rem, 3vw, 2.75rem);  /* 16px on phones, 44px on wide screens */
 }
 
-/* -----------------------------------------------------------------------------
- * .wk-shell - page-width wrapper shared by the footer and the pages.
- * The reference site runs full width with a fixed gutter, not a centred narrow
- * column, so the content keeps ~44px margins on wide screens, shrinking to 16px
- * on phones. Later pages should use this same wrapper so everything lines up
- * with the footer.
- * -------------------------------------------------------------------------- */
+/* .wk-shell: full-width wrapper with the 16-44px gutter, shared with the footer. */
 .wk-shell {
     width: 100%;
     /* border-box keeps the 16-44px gutter inside the 100% width. */
@@ -85,26 +58,19 @@ a:focus {
     padding-inline: var(--wk-gutter);
 }
 
-/* -----------------------------------------------------------------------------
- * The band: the white strip below the page content.
- * -------------------------------------------------------------------------- */
+/* The band: the white strip below the page content. */
 .wk-footer {
     background-color: var(--wk-footer-bg);
     border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
     /* Arial, as in the reference footer; the local sans is ~6% wider. */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-    font-size: 0.75rem;     /* 12px */
-    line-height: 1.66;      /* 20px, same rhythm as the reference */
+    font-size: 0.75rem;
+    line-height: 1.66;
     padding: 1.15rem 0 2.25rem;   /* extra space under the buttons, as on the reference */
 }
 
-/* -----------------------------------------------------------------------------
- * 1. footer-info: the last-edit line and the licence sentence.
- * The three lists in this footer carry Bootstrap's .list-unstyled utility (markup),
- * which removes the bullets and left padding; only the margin Bootstrap leaves
- * under a list has to be cleared here.
- * -------------------------------------------------------------------------- */
+/* 1. footer-info: the last-edit line and the licence sentence. */
 .wk-footer__info {
     margin: 0;
 }
@@ -116,7 +82,7 @@ a:focus {
 
 /* Break the long licence line rather than widen the page. */
 .wk-footer__license {
-    overflow-wrap: break-word;  /* long words wrap instead of widening the page */
+    overflow-wrap: break-word;
 }
 
 /* Licence links share the link colour and the hover colour of the legal row. */
@@ -125,17 +91,14 @@ a:focus {
     text-decoration: none;
 }
 
+/* Licence links darken and underline on hover and focus. */
 .wk-footer__license a:hover,
-/* Licence links darken and underline on hover and on focus. */
 .wk-footer__license a:focus {
     color: var(--wk-link-hover);
     text-decoration: underline;
 }
 
-/* -----------------------------------------------------------------------------
- * Shared link rows (legal places): one flexible line that wraps, so tablet and
- * mobile never get a horizontal scrollbar from a long list.
- * -------------------------------------------------------------------------- */
+/* Shared link rows: one flexible line that wraps instead of scrolling. */
 .wk-footer__links {
     display: flex;
     flex-wrap: wrap;
@@ -150,8 +113,8 @@ a:focus {
     overflow-wrap: break-word;
 }
 
+/* Legal links take the same pressed colour on hover and focus. */
 .wk-footer__links a:hover,
-/* The same pressed colour for focus as for hover. */
 .wk-footer__links a:focus {
     color: var(--wk-link-hover);
     text-decoration: underline;
@@ -163,10 +126,7 @@ a:focus {
     outline-offset: 2px;
 }
 
-/* -----------------------------------------------------------------------------
- * 2. footer-places: the legal links, left side of the bottom row.
- * 3. footer-icons : the two badges, right side of the same row.
- * -------------------------------------------------------------------------- */
+/* 2. footer-places: the legal links.  3. footer-icons: the two badges. */
 .wk-footer__bottom {
     display: flex;
     flex-wrap: wrap;            /* buttons drop below the links on narrow screens */
@@ -187,7 +147,7 @@ a:focus {
     flex: 0 0 auto;
 }
 
-/* The two logo buttons sit on one row. */
+/* The two badges sit on one row. */
 .wk-footer__icons-list {
     display: flex;
     align-items: center;
@@ -219,12 +179,10 @@ a:focus {
 .wk-footer__icons img {
     display: block;
     max-width: 100%;
-    height: auto;               /* keeps both logos at their real proportions */
+    height: auto;
 }
 
-/* =============================================================================
- * PAGE CONTENT (shared by the eight pages)
- * ========================================================================== */
+/* ===== PAGE CONTENT (shared by the eight pages) ===== */
 
 /* Column width and gutter live here; the shared footer closes </main> for us. */
 .wk-main {
@@ -381,11 +339,7 @@ a:focus {
     border-bottom-color: var(--wk-footer-text);
 }
 
-/* -----------------------------------------------------------------------------
- * SHARED ARTICLE FRAME (faq.php and item_detail.php). A contents column on the
- * left and the article on the right; the same frame the reference uses for both
- * a help page and a dictionary entry, so both pages share these rules.
- * -------------------------------------------------------------------------- */
+/* ===== SHARED ARTICLE FRAME (faq.php and item_detail.php) ===== */
 /* Narrow screens: contents as a box above the article, in two columns. */
 .wk-toc-panel {
     margin-bottom: 1.5rem;
@@ -491,9 +445,8 @@ a:focus {
         columns: 1;
     }
 
-    /* An entry's contents is a handful of rows, so it never needs a scrollbar
-       of its own; without one the parent row's caret may hang in the left
-       margin, level with the label, as the reference draws it. */
+        /* An entry's contents never needs its own scrollbar, and without one the
+       caret may hang in the left margin beside the label. */
     .wk-page--entry .wk-toc-panel {
         max-height: none;
         overflow: visible;
@@ -542,7 +495,7 @@ a:focus {
     font-weight: 700;
 }
 
-/* The group label is a link but keeps the ink and the weight, followed or not. */
+/* The group label is a link, but it keeps the ink and the weight. */
 .wk-toc-group a,
 .wk-toc-group a:visited {
     color: inherit;
@@ -563,9 +516,8 @@ a:focus {
     line-height: 1.45;
 }
 
-/* A row fills its 32px line, so the whole row is clickable. The rows print in
-   the link blue, as the reference does, and keep it once followed: a followed
-   row that turned violet would look like a different state of the page. */
+/* A row fills its 32px line, so the whole row is clickable; it prints in the
+   link blue, followed or not. */
 .wk-toc-list a,
 .wk-toc-list a:visited {
     display: block;
@@ -828,11 +780,7 @@ a:focus {
     line-height: 1.375;
 }
 
-/* -----------------------------------------------------------------------------
- * ENTRY PAGE (item_detail.php). A dictionary entry opens with its language, then
- * pronunciation, the part of speech, that sense's translations and the sources,
- * each heading followed by the reference's small "[edit]" link.
- * -------------------------------------------------------------------------- */
+/* ===== ENTRY PAGE (item_detail.php) ===== */
 
 /* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
 .wk-entry__heading {
@@ -981,7 +929,7 @@ a:focus {
     font-size: 1em;
 }
 
-/* The glyph itself, kept in the chip's ink. */
+/* The glyph: a filled triangle. */
 .wk-nym-caret::before {
     content: "\25B2";
 }
@@ -1080,7 +1028,7 @@ a:focus {
     font-size: 1em;
 }
 
-/* The glyph itself. */
+/* The glyph: a filled triangle. */
 .wk-entry__gloss-toggle .wk-gloss-caret::before {
     content: "\25BC";
 }
@@ -1171,6 +1119,7 @@ a:focus {
         min-width: 0;
     }
 
+    /* The word field takes the free space, the button keeps its own width. */
     .wk-entry__translations .wk-entry__tt-add input[name="word"] {
         flex: 1 1 6rem;
     }
@@ -1199,9 +1148,8 @@ a:focus {
     padding-left: 0.75rem;
 }
 
-/* Caret before a contents entry that has subsections: a chevron drawn inline
-   in the page, hung in the left margin so the label stays flush with the rows
-   above it, and inked like the body text the reference paints it with. */
+/* Caret before a row with subsections: an inline chevron hung in the left
+   margin, inked like the body text. */
 .wk-toc-caret {
     width: 8px;
     height: 8px;
@@ -1210,11 +1158,7 @@ a:focus {
     vertical-align: -0.5px;
 }
 
-/* =============================================================================
- * RESPONSIVE: the brief asks for at least two breakpoints. 768px is the tablet
- * one, 575.98px the phone one; both are the breakpoints Bootstrap itself uses,
- * so our layout and the CDN build change at the same widths.
- * ========================================================================== */
+/* ===== RESPONSIVE: the tablet breakpoint at 767.98px ===== */
 @media (max-width: 767.98px) {
     /* A floated box would squeeze the answers, so it becomes a block. */
     .wk-faq__shortcut {
@@ -1226,9 +1170,7 @@ a:focus {
     }
 }
 
-/* =============================================================================
- * RESPONSIVE: the phone breakpoint (< 576px, the same one Bootstrap uses).
- * ========================================================================== */
+/* ===== RESPONSIVE: the phone breakpoint below 576px ===== */
 @media (max-width: 575.98px) {
     /* Footer: tighter gaps, buttons stacked under the legal links. */
     .wk-footer {
@@ -1258,9 +1200,7 @@ a:focus {
     }
 }
 
-/* =============================================================================
- * TAB STRIP: the "more" menu at the end of it
- * ========================================================================== */
+/* ===== TAB STRIP: the "more" menu at the end of it ===== */
 /* A button with no menu; the dots are drawn because no font sets 3x3px. */
 .wk-page-tabs__more {
     display: flex;
@@ -1279,7 +1219,7 @@ a:focus {
     cursor: pointer;
 }
 
-/* Three 3px squares on a 6px pitch, 15px tall. */
+/* The glyph: three 3px squares on a 6px pitch. */
 .wk-page-tabs__more::before {
     content: "";
     width: 3px;

@@ -11,9 +11,8 @@
  * Input  : ?id= - which entry to show; data/items.xml holds the entries.
  * Output : HTML through includes/header.php and includes/footer.php.
  *
- * The page prints the entry it is given and nothing else: wording, section
- * order, heading levels and the contents box all come from the data file, so a
- * second word needs a second <item> and no change here.
+ * The page prints whatever the data file gives it: a second word needs a
+ * second <item> here and no change to this file.
  * =============================================================================
  */
 
@@ -42,9 +41,8 @@ $entryPath = $entry === null
     ? ''
     : rawurlencode(str_replace(' ', '_', $entry['headword']));
 
-/* Contents box: the language heading is the parent of every section, and a
-   level-4 heading (Translations) sits under the level-3 heading before it. The
-   entry only uses those two levels, so one nesting step is all that is needed. */
+/* Contents: the language heads every row, and a level-4 section hangs under
+   the level-3 section before it. */
 $tocChildren = [];
 
 if ($entry !== null) {
@@ -125,8 +123,7 @@ require __DIR__ . '/includes/header.php';
       </button>
     </div>
 
-    <!-- Tab strip: the entry's own tabs, then the read tabs. There is no
-         editing here, so the edit and history tabs open the live page. -->
+    <!-- Tab strip: no editing here, so edit and history open the live page. -->
     <nav class="wk-page-tabs d-flex flex-wrap align-items-center justify-content-between"
          aria-label="Page tabs">
       <span class="wk-page-tabs__group">
@@ -186,8 +183,7 @@ require __DIR__ . '/includes/header.php';
       <a href="https://en.wiktionary.org/wiki/Special:Categories"
          target="_blank" rel="noopener noreferrer">Categories</a>:
       <ul><?php
-        // Chips are echoed back to back: a newline between two inline-blocks
-        // would render as a space and push every following chip to the right.
+        // Chips are echoed back to back: a newline would render as a space.
         $chips = array();
         foreach ($entry['categories'] as $category) {
           $chips[] = '<li><a href="' . wk_escape($category['href'])
