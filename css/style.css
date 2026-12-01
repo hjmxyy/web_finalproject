@@ -268,11 +268,20 @@ a:focus {
     border-bottom: 1px solid var(--wk-footer-rule);
 }
 
+/* The translation glyph is the SVG in img/, masked rather than placed as an
+   <img>: the mask keeps the shape and lets background-color fill it with
+   currentColor, so the icon follows the link colour exactly as the reference
+   does. 20px square, the size the reference draws it at. */
 .wk-page-languages__icon {
-    display: flex;
+    display: block;
     flex: none;
-    align-items: center;
+    width: 20px;
+    height: 20px;
+    /* 4px before the label, on top of the button's 6px gap. */
     margin-right: 0.25rem;
+    background-color: currentColor;
+    -webkit-mask: url("../img/translate-icon.svg") center / 20px 20px no-repeat;
+    mask: url("../img/translate-icon.svg") center / 20px 20px no-repeat;
 }
 
 /* The dropdown arrow after the label, drawn with borders so it keeps the link
