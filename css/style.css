@@ -809,29 +809,33 @@ a:focus {
  * each heading followed by the reference's small "[edit]" link.
  * -------------------------------------------------------------------------- */
 
-/* The language heading rules off the whole article, like the reference's. */
-.wk-entry__heading--language {
-    border-bottom: 1px solid var(--wk-footer-rule);
-    /* 10px of air between the heading and its rule, as the reference leaves. */
-    padding-bottom: 10px;
-}
-
-/* The rule sits under the heading, so the heading needs no gap of its own. */
-.wk-entry__heading--language h2 {
-    margin-bottom: 0;
-}
-
 /* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
 .wk-entry__heading {
     display: flex;
     align-items: baseline;
     gap: 0.8125rem;
+    /* 5px of margin and 10px of padding, measured off the reference's heading. */
+    margin: 5px 0;
+    padding: 10px 0 0;
+}
+
+/* The language heading rules off the whole article: 6px of margin, 12px above
+   the text and 4px of air over the rule, exactly as the reference spaces it. */
+.wk-entry__heading--language {
+    margin: 6px 0;
+    padding: 12px 0 4px;
+    border-bottom: 1px solid var(--wk-footer-rule);
+}
+
+/* Translations sits one level down, so its heading block is a size smaller. */
+.wk-entry__heading--sub {
+    margin: 4.4px 0;
+    padding: 8.8px 0 0;
 }
 
 /* The language heading: 24px serif, the same face as the page title. */
 .wk-entry__heading h2 {
-    /* 45px below the tab rule, as the reference spaces its language heading. */
-    margin: 0.85rem 0 0.375rem;
+    margin: 0;
     color: var(--wk-ink-strong);
     font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
     font-size: 1.5em;
@@ -841,7 +845,7 @@ a:focus {
 
 /* Part-of-speech headings: 20px bold sans, no rule under them. */
 .wk-entry__heading h3 {
-    margin: 0.55rem 0 0.3rem;
+    margin: 0;
     color: var(--wk-ink-strong);
     font-size: 1.25em;
     font-weight: 700;
@@ -850,11 +854,23 @@ a:focus {
 
 /* Translations sits one level down and prints 17.6px, as the reference does. */
 .wk-entry__heading h4 {
-    margin: 0.35rem 0 0.275rem;
+    margin: 0;
     color: var(--wk-ink-strong);
     font-size: 1.1em;
     font-weight: 700;
     line-height: 1.6;
+}
+
+/* Pronunciation bullets sit at the reference's 25.6px, with no extra padding. */
+.wk-page--entry .wk-article ul {
+    padding-left: 0;
+}
+
+/* Numbered senses and references: 51.2px in, no padding, and the list pulls
+   8px up into its paragraph, which is what leaves the reference's 8px gap. */
+.wk-page--entry .wk-article ol {
+    margin: -0.5rem 0 0 3.2em;
+    padding-left: 0;
 }
 
 /* "[ edit ]" at 13px: the brackets keep the ink, the word keeps the link blue. */
@@ -879,10 +895,12 @@ a:focus {
     font-style: italic;
 }
 
-/* IPA is set as printed, so it must not wrap inside a reading. The reference
-   prints it 1.1x in Gentium, falling back to the sans stack. */
+/* IPA is set as printed, so it must not wrap inside a reading. The stack is the
+   reference's own, which lands on Lucida Grande here and prints 171px wide. */
 .wk-entry__ipa {
-    font-family: Gentium, "Charis SIL", "Doulos SIL", sans-serif;
+    font-family: Gentium, "Gentium Plus", GentiumAlt, "DejaVu Sans", "Segoe UI",
+        "Lucida Grande", "Charis SIL", "Doulos SIL", "TITUS Cyberbit Basic",
+        Code2000, "Lucida Sans Unicode", sans-serif;
     font-size: 1.1em;
     white-space: nowrap;
 }
@@ -930,15 +948,17 @@ a:focus {
     content: "]";
 }
 
-/* Same triangle as the translation bar, pointing up while the line shows. */
+/* The caret is the reference's own "▲" glyph, not a drawn triangle. */
 .wk-nym-caret {
     display: inline-block;
-    width: 0;
-    height: 0;
-    margin: 0 0.15rem;
-    border-left: 3.5px solid transparent;
-    border-right: 3.5px solid transparent;
-    border-bottom: 4px solid currentColor;
+    margin: 0 0.1rem;
+    /* Full size: the glyph has to read as big as the reference's. */
+    font-size: 1em;
+}
+
+/* The glyph itself, kept in the chip's ink. */
+.wk-nym-caret::before {
+    content: "\25B2";
 }
 
 /* Folded, the caret points down again. */
@@ -951,9 +971,10 @@ a:focus {
     display: none;
 }
 
-/* Antonym note under the sense: the label prints one size smaller. */
-.wk-entry__nyms {
-    margin: 0.1rem 0 0;
+/* Antonym note under the sense: it clears the sense by 3.2px, as on the
+   reference, and its label prints one size smaller. */
+.wk-article .wk-entry__nyms {
+    margin: 0.2rem 0 0;
 }
 
 /* The "Antonym:" label prints one size smaller. */
@@ -976,7 +997,8 @@ a:focus {
     /* Baseline, so the "±" stays on the first line when the gloss wraps. */
     align-items: baseline;
     gap: 0;
-    margin: 0;
+    /* 2px above and below, so the framed bar stands 33px high as it does there. */
+    margin: 2px 0;
     padding: 1px 5px 1px 10px;
     background-color: var(--wk-wash);
     font-weight: 700;
@@ -1027,13 +1049,15 @@ a:focus {
     content: "[hide";
 }
 
-/* Caret after the word, pointing down while folded and up while open. */
+/* Caret after the word, the reference's "▼" glyph, up while the panel is open. */
 .wk-entry__gloss-toggle .wk-gloss-caret {
-    width: 0;
-    height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid currentColor;
+    display: inline-block;
+    font-size: 1em;
+}
+
+/* The glyph itself. */
+.wk-entry__gloss-toggle .wk-gloss-caret::before {
+    content: "\25BC";
 }
 
 /* Open, the caret points up. */
@@ -1067,10 +1091,11 @@ a:focus {
     cursor: pointer;
 }
 
-/* The terms keep the reference's pale tint, inset so the frame stays visible. */
+/* The terms keep the reference's pale tint, inset so the frame stays visible;
+   the body holds the term list only, so the add row under it stays white. */
 .wk-entry__tt-body {
     margin-top: 2px;
-    padding: 3px 3px 3px 0;
+    padding: 3px 3px 2px 0;
     background-color: var(--wk-lightyellow);
 }
 
@@ -1130,13 +1155,10 @@ a:focus {
     }
 }
 
-/* A margin, not a text space, keeps the word and its gender apart. */
+/* A margin, not a text space, keeps the word and its gender apart; the gender
+   prints italic with a dotted rule, as the reference abbreviates it. */
 .wk-entry__gender {
     margin-left: 0.3em;
-}
-
-/* Gender of a translation, as the reference abbreviates it, help on hover. */
-.wk-entry__gender {
     font-style: italic;
     text-decoration: underline dotted;
     cursor: help;

@@ -164,7 +164,7 @@ require __DIR__ . '/includes/header.php';
         <!-- ==================== <?php echo wk_escape($section['title']); ?> ==================== -->
         <section id="<?php echo wk_escape($section['id']); ?>">
 
-          <div class="wk-entry__heading">
+          <div class="wk-entry__heading<?php echo $tag === 'h4' ? ' wk-entry__heading--sub' : ''; ?>">
             <<?php echo $tag; ?>><?php echo wk_escape($section['title']); ?></<?php echo $tag; ?>>
             <span class="wk-entry__editsection">[<a
               href="https://en.wiktionary.org/w/index.php?title=<?php echo $entryPath; ?>&amp;action=edit&amp;section=<?php echo wk_escape($section['edit']); ?>"

@@ -88,20 +88,20 @@
           <details class="wk-entry__translations">
             <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">music which depends solely on its rhythmic, melodic and contrapuntal structure</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
 
-            <p class="wk-entry__tt-select">[<a role="button" class="wk-entry__tt-btn" tabindex="0">Select preferred languages</a>]</p>
+            <p class="wk-entry__tt-select">[<a class="wk-entry__tt-btn">Select preferred languages</a>]</p>
 
             <div class="wk-entry__tt-body">
               <ul class="wk-entry__tt-list">
                 <li>Afrikaans:
-                  <a href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
-                  <a href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
+                  <a lang="af" href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
+                  <a lang="af" href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
                 <li>Dutch:
-                  <a class="new" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
+                  <a class="new" lang="nl" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
                 <li>German:
-                  <a class="new" href="https://en.wiktionary.org/w/index.php?title=absolute_Musik&amp;action=edit&amp;redlink=1">absolute Musik</a>
+                  <a class="new" lang="de" href="https://en.wiktionary.org/w/index.php?title=absolute_Musik&amp;action=edit&amp;redlink=1">absolute Musik</a>
                   <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                 <li>Portuguese:
-                  <a href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
+                  <a lang="pt" href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
                   <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
               </ul>
             </div>
