@@ -19,7 +19,7 @@ require_once __DIR__ . '/helpers.php';
 /* Defaults for a page that does not set them. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
-/* Optional <body> class; the FAQ widens its column with it. */
+/* Optional <body> class; the FAQ and the entry page widen their column with it. */
 $bodyClass  = $bodyClass  ?? '';
 
 /* One session per request; starting it twice would raise a notice. */

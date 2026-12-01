@@ -18,8 +18,8 @@ require_once __DIR__ . '/includes/xml.php';
 
 $pageTitle  = 'Help:FAQ';
 $activePage = 'faq';
-/* The FAQ is the one page with a contents sidebar, so it needs a wider column
-   than the other pages; style.css keys the wider frame off this class. */
+/* Both finished pages run the wide frame; the FAQ takes it here, and
+   style.css keys the two-column layout off this class. */
 $bodyClass  = 'wk-page--wide';
 
 /* Every question and answer is stored in data/faq.xml, not in this file: the
@@ -87,7 +87,7 @@ require __DIR__ . '/includes/header.php';
            target="_blank" rel="noopener noreferrer">View history</a>
       </span>
 
-      <!-- The three dots: a real button with no menu behind it, as agreed. -->
+      <!-- The three dots: a real button; no menu opens behind it. -->
       <button class="wk-page-tabs__more" type="button" aria-label="More">&#8942;</button>
     </nav>
 

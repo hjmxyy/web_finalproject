@@ -10,8 +10,8 @@
  * Assignment    : Final Project Part II - Technology for Web Development
  *
  * The brief forbids MySQL, so data/ holds XML files instead of tables. Pages
- * call the two functions below rather than SimpleXML directly, so the file
- * layout is described once and no page repeats parsing code.
+ * call the functions below rather than SimpleXML directly, so the file layout
+ * is described once and no page repeats parsing code.
  * =============================================================================
  */
 
