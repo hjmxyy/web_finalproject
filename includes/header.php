@@ -40,8 +40,10 @@ if (session_status() === PHP_SESSION_NONE) {
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
         crossorigin="anonymous">
-  <!-- Our stylesheet, loaded after Bootstrap so it overrides it. -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Our stylesheet, loaded after Bootstrap so it overrides it. The version
+       stamp is the file's own timestamp, so an edited rule is never served from
+       a browser's cache. -->
+  <link rel="stylesheet" href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
   <!-- The same dictionary mark the article uses, so a tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 </head>
