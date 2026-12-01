@@ -9,11 +9,9 @@
  * Date          : 1 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * The brief forbids MySQL, so the data/ folder holds XML files that stand in
- * for tables: data/faq.xml today, data/users.xml and data/items.xml as the
- * other pages are finished. Every page reads them through the two functions
- * below instead of touching SimpleXML itself, so the file layout is described
- * once and the pages never repeat parsing code.
+ * The brief forbids MySQL, so data/ holds XML files instead of tables. Pages
+ * call the two functions below rather than SimpleXML directly, so the file
+ * layout is described once and no page repeats parsing code.
  * =============================================================================
  */
 
@@ -22,13 +20,10 @@
  *
  * Input : $fileName - the file inside data/, for example 'faq.xml'.
  * Output: SimpleXMLElement - the root element of that document.
- * Throws: RuntimeException when the file is missing or is not well formed, so
- *         a broken data file stops the page with a clear message instead of
- *         printing a half-empty article.
+ * Throws: RuntimeException if the file is missing or not well formed.
  *
- * LIBXML_NONET is passed on purpose: the parser may not open a network
- * connection for a DTD or an external entity, which keeps a hand-edited XML
- * file from pulling in anything from outside the project.
+ * LIBXML_NONET stops the parser from fetching a DTD or an external entity
+ * over the network.
  */
 function wk_xml_load(string $fileName): SimpleXMLElement
 {
@@ -38,7 +33,7 @@ function wk_xml_load(string $fileName): SimpleXMLElement
         throw new RuntimeException('Missing data file: data/' . $fileName);
     }
 
-    /* Errors are collected instead of echoed, so the page decides what to show. */
+    /* Collected, not echoed: the page decides what to show. */
     libxml_use_internal_errors(true);
     $root = simplexml_load_file($path, 'SimpleXMLElement', LIBXML_NONET);
     libxml_clear_errors();
@@ -53,15 +48,10 @@ function wk_xml_load(string $fileName): SimpleXMLElement
 /**
  * wk_faq_sections() - read every section of data/faq.xml in document order.
  *
- * Input : none (the file name is fixed; there is one FAQ page).
- * Output: array of sections, each of them
- *           'id'         => string  anchor and contents-box target,
- *           'title'      => string  plain heading text,
- *           'title_html' => string  optional, heading with live links inside it,
- *           'html'       => string  the question/answer markup of the section.
- *         The order of <section> nodes in the file is the order on the page and
- *         in the contents box, so the XML file is the only place that order is
- *         written down.
+ * Input : none (one FAQ page, one file).
+ * Output: array of ['id', 'title', 'html'] per section, plus 'title_html'
+ *         when a heading carries links. Document order is page order and
+ *         contents-box order, so the file is the only place it is written.
  *
  * Nodes used: /faq/section (@id), section/title, section/title_html,
  *             section/html.
@@ -77,7 +67,7 @@ function wk_faq_sections(): array
             'html'  => (string) $node->html,
         ];
 
-        /* Only a few headings link words inside themselves; the rest have none. */
+        /* Only a few headings carry links. */
         if (isset($node->title_html)) {
             $section['title_html'] = (string) $node->title_html;
         }

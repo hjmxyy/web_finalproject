@@ -8,29 +8,21 @@
  * Date          : 30 November 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * Pages open <main> here and the shared footer closes it, so a page file holds
- * only its own content.
- *
- * NOTE: the site header bar (logo, search, nav, account links) is not drawn
- * here yet - a group member is building that part and it will be dropped into
- * the BODY marker below. Everything above the marker is the document shell the
- * whole site needs: doctype, <head>, the stylesheets and the opening <main>.
+ * Pages open <main> here and includes/footer.php closes it.
+ * The site header bar is still a placeholder: a group member is building it.
  * =============================================================================
  */
 
-/* wk_escape() prints a logged-in username below, and the pages use it for
-   their own output, so the helper is loaded here once. */
+/* Loaded once here; every page prints through it. */
 require_once __DIR__ . '/helpers.php';
 
-/* Defaults, so a page that forgets to set them still renders sensibly. */
+/* Defaults for a page that does not set them. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
-/* Optional class for <body>, used by a page that needs its own frame (the FAQ
-   widens the column to fit its contents sidebar). */
+/* Optional <body> class; the FAQ widens its column with it. */
 $bodyClass  = $bodyClass  ?? '';
 
-/* One session for the whole site: the account pages log in and out, and
-   starting a session twice would raise a notice. */
+/* One session per request; starting it twice would raise a notice. */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -42,18 +34,16 @@ if (session_status() === PHP_SESSION_NONE) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?php echo wk_escape($pageTitle); ?> - Wiktionary</title>
 
-  <!-- Bootstrap 5.3.3, official CDN build (the only external CSS we use). -->
+  <!-- Bootstrap 5.3.3, official CDN build. -->
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <!-- Our own stylesheet, loaded after Bootstrap so it can override it. -->
+  <!-- Our stylesheet, loaded after Bootstrap so it overrides it. -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<!-- The body carries the page-top id the contents panel points back to. -->
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
 <!-- ======================== SITE HEADER (PLACEHOLDER) =================== -->
-<!-- The header bar is being built by a group member. When it is ready it goes
-     here, before <main>, and takes the place of this comment. -->
+<!-- The header bar goes here, before <main>, when the group's version lands. -->
 <!-- ======================== /SITE HEADER (PLACEHOLDER) ================== -->
 
 <!-- ============================= PAGE BODY ============================== -->
