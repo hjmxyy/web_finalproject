@@ -837,6 +837,11 @@ a:focus {
     color: var(--wk-footer-text);
 }
 
+/* The region inside the brackets is set in italics, as the reference does. */
+.wk-entry__qualifier a {
+    font-style: italic;
+}
+
 /* IPA is set as printed, so it must not wrap inside a reading. The reference
    prints it 1.1x in Gentium, falling back to the sans stack. */
 .wk-entry__ipa {
