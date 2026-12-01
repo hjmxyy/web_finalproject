@@ -88,21 +88,35 @@
           <details class="wk-entry__translations">
             <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">music which depends solely on its rhythmic, melodic and contrapuntal structure</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
 
-            <ul class="wk-entry__trans-list">
-              <li>Afrikaans:
-                <a href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
-                <a href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
-              <li>Dutch:
-                <a class="new" href="https://en.wiktionary.org/wiki/abstracte_muziek">abstracte muziek</a>
-                <span class="wk-entry__gender">m</span></li>
-              <li>German:
-                <a class="new" href="https://en.wiktionary.org/wiki/absolute_Musik">absolute Musik</a>
-                <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a>
-                <span class="wk-entry__gender">f</span></li>
-              <li>Portuguese:
-                <a href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
-                <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a>
-                <span class="wk-entry__gender">f</span></li>
+            <p class="wk-entry__tt-select">[<a role="button" class="wk-entry__tt-btn" tabindex="0">Select preferred languages</a>]</p>
+
+            <div class="wk-entry__tt-body">
+              <ul class="wk-entry__tt-list">
+                <li>Afrikaans:
+                  <a href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
+                  <a href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
+                <li>Dutch:
+                  <a class="new" href="https://en.wiktionary.org/wiki/abstracte_muziek">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
+                <li>German:
+                  <a class="new" href="https://en.wiktionary.org/wiki/absolute_Musik">absolute Musik</a>
+                  <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+                <li>Portuguese:
+                  <a href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>
+                  <a class="external" href="https://pt.wiktionary.org/wiki/m%C3%BAsica_absoluta">(pt)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
+              </ul>
+            </div>
+
+            <ul class="wk-entry__tt-addlist">
+              <li>
+                <form class="wk-entry__tt-add" action="" method="get">
+                  <input type="hidden" name="id" value="absolute_music">
+                  <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
+                    <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
+                    <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
+                    <input type="submit" value="Preview translation">
+                    <span class="wk-entry__tt-more">More</span></p>
+                </form>
+              </li>
             </ul>
           </details>
         ]]></html>

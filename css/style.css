@@ -57,6 +57,7 @@ a:focus {
     --wk-accent: #3366cc;       /* palette accent */
     --wk-ink: #202122;          /* palette ink */
     --wk-ink-strong: #101418;   /* headings and code: one step darker */
+    --wk-lightyellow: #ffffe0;  /* the tint the reference fills translations with */
 
     --wk-link: var(--wk-accent);
     --wk-link-hover: #2a4b8d;   /* the accent pressed one step darker */
@@ -908,8 +909,8 @@ a:focus {
     font-size: smaller;
 }
 
-/* Translation panel: gloss bar on the wash, terms on the paper. The reference
-   fills the terms with pale yellow; the site keeps one palette instead. */
+/* Translation panel: gloss bar on the wash, terms on the pale yellow the
+   reference uses for them, so the panel reads the same once it is opened. */
 .wk-entry__translations {
     margin: 0.25rem 0 0.75rem;
     border: 1px solid var(--wk-footer-rule);
@@ -979,32 +980,101 @@ a:focus {
     border-top: 5px solid currentColor;
 }
 
-.wk-entry__gloss-toggle .wk-gloss-caret {
-    width: 0;
-    height: 0;
-    border-left: 4px solid transparent;
-    border-right: 4px solid transparent;
-    border-top: 5px solid currentColor;
-}
-
 .wk-entry__translations[open] .wk-entry__gloss-toggle .wk-gloss-caret {
     transform: rotate(180deg);
 }
 
-.wk-entry__trans-list {
+/* The row that offers the language picker sits over the white body, centred;
+   the pair of selectors beats the article's own paragraph rules. */
+.wk-entry__translations .wk-entry__tt-select {
     margin: 0;
-    padding: 1px 5px 1px 10px;
-    background-color: var(--wk-paper);
-    list-style: none;
+    padding: 1px;
+    font-size: 85%;
+    text-align: center;
 }
 
-.wk-entry__trans-list li {
+/* The reference prints the sister-project links bare, without the arrow. */
+.wk-entry__tt-list a.external::after {
+    content: none;
+}
+
+/* A button upstream, an anchor here, so it takes the link colour and pointer. */
+.wk-entry__tt-btn {
+    color: var(--wk-accent);
+    cursor: pointer;
+}
+
+/* The terms keep the reference's pale tint, inset so the frame stays visible. */
+.wk-entry__tt-body {
+    margin-top: 2px;
+    padding: 3px 3px 3px 0;
+    background-color: var(--wk-lightyellow);
+}
+
+/* Two columns while the panel is wide enough, one when it is not. */
+.wk-entry__tt-list {
+    margin: 0 0 0 1.6em;
+    padding: 0;
+    columns: 380px;
+    column-gap: 0;
+}
+
+.wk-entry__tt-list li {
     margin: 0;
 }
 
-/* Gender of a translation, as the reference abbreviates it. */
+/* "Add translation" follows the same bullet indent as the terms above it. */
+.wk-entry__tt-addlist {
+    margin: 0 0 0 1.6em;
+    padding: 4px 0 14px;
+}
+
+.wk-entry__translations .wk-entry__tt-add p {
+    margin: 0;
+    padding: 0.05rem 0;
+}
+
+/* The reference prints "More" in pure blue next to the submit button. */
+.wk-entry__tt-more {
+    margin-left: 0.35rem;
+    color: #3333ff;
+    cursor: pointer;
+}
+
+/* On a phone the input row wraps into a flex row so nothing is cut off. */
+@media (max-width: 575.98px) {
+    .wk-entry__translations .wk-entry__tt-add p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0 0.5rem 0.5rem 0;
+    }
+
+    .wk-entry__translations .wk-entry__tt-add input[type="text"] {
+        width: auto;
+        min-width: 0;
+    }
+
+    .wk-entry__translations .wk-entry__tt-add input[name="word"] {
+        flex: 1 1 6rem;
+    }
+
+    .wk-entry__translations .wk-entry__tt-add input[type="submit"] {
+        flex: 0 0 auto;
+    }
+}
+
+/* A margin, not a text space, keeps the word and its gender apart. */
+.wk-entry__gender {
+    margin-left: 0.3em;
+}
+
+/* Gender of a translation, as the reference abbreviates it, help on hover. */
 .wk-entry__gender {
     font-style: italic;
+    text-decoration: underline dotted;
+    cursor: help;
 }
 
 /* The "^" of a footnote points back at the sense that cites it. */
