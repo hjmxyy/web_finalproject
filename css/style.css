@@ -15,7 +15,7 @@ body {
     font-family: sans-serif;
     /* Reference ink #202122, a shade darker than Bootstrap's #212529. */
     color: var(--wk-ink);
-    background-color: #ffffff;
+    background-color: var(--wk-page-bg);
 }
 
 /* Links stay plain until hover, so Bootstrap's underline is reset here. */
@@ -30,7 +30,8 @@ a:focus {
 }
 
 /* Color Hunt palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
-   The greys and code colours below are shades of the ink, not palette entries. */
+   The colours under them are the reference site's own inks and hairlines; they
+   are declared here once as well, so no rule below writes a raw colour. */
 :root {
     --wk-paper: #f8f9fa;
     --wk-wash: #eaecf0;
@@ -48,6 +49,16 @@ a:focus {
     --wk-btn-bg: var(--wk-paper);
     --wk-btn-border: #72777d;   /* their 1px border */
     --wk-gutter: clamp(1rem, 3vw, 2.75rem);  /* 16px on phones, 44px on wide screens */
+
+    /* The reference's own colours, measured and named rather than repeated. */
+    --wk-page-bg: #ffffff;      /* the white the reference lays every page on */
+    --wk-code-rule: #dbdde2;    /* frame of inline code and of code blocks */
+    --wk-shortcut-rule: #dadde3;/* the shortcut box's slightly denser frame */
+    --wk-code-tag: #008000;     /* syntax: tag and keyword names */
+    --wk-code-attr: #800080;    /* syntax: attribute names */
+    --wk-red-link: #bf3c2c;     /* red links: pages that do not exist yet */
+    --wk-sister-link: #2f445c;  /* sister-project links, one shade darker */
+    --wk-more-link: #3333ff;    /* the "More" word next to the submit button */
 }
 
 /* .wk-shell: full-width wrapper with the 16-44px gutter, shared with the footer. */
@@ -186,7 +197,7 @@ a:focus {
 
 /* Column width and gutter live here; the shared footer closes </main> for us. */
 .wk-main {
-    background-color: #ffffff;
+    background-color: var(--wk-page-bg);
     padding-block: 1.5rem 2.5rem;
 }
 
@@ -481,7 +492,7 @@ a:focus {
 .wk-article .wk-faq__shortcut code {
     padding: 1px 4px;
     background-color: var(--wk-paper);
-    border: 1px solid #dadde3;
+    border: 1px solid var(--wk-shortcut-rule);
     font-family: monospace;
     font-size: 1em;
     font-weight: 700;
@@ -580,7 +591,7 @@ a:focus {
 .wk-article code {
     padding: 0.1rem 0.25rem;
     background-color: var(--wk-paper);
-    border: 1px solid #dbdde2;
+    border: 1px solid var(--wk-code-rule);
     border-radius: 2px;
     /* Reference prints inline code in the heading ink on a pale panel. */
     color: var(--wk-ink-strong);
@@ -604,7 +615,7 @@ a:focus {
     margin: 0.75rem 0;
     padding: 0.8rem 1rem;
     background-color: var(--wk-paper);
-    border: 1px solid #dbdde2;
+    border: 1px solid var(--wk-code-rule);
     /* Code blocks at body size, not smaller. */
     font-family: monospace;
     font-size: 1em;
@@ -638,19 +649,19 @@ a:focus {
 
 /* XML tag names, as the reference's highlighter colours them. */
 .wk-article pre .nt {
-    color: #008000;
+    color: var(--wk-code-tag);
     font-weight: 700;
 }
 
 /* Attribute names use the reference's purple. */
 .wk-article pre .gu {
-    color: #800080;
+    color: var(--wk-code-attr);
     font-weight: 700;
 }
 
 /* Keywords in a code sample use the reference's green. */
 .wk-article pre .k {
-    color: #008000;
+    color: var(--wk-code-tag);
 }
 
 /* External links carry the reference's small arrow. */
@@ -663,12 +674,12 @@ a:focus {
 
 /* Red links: pages that do not exist yet. */
 .wk-article a.new {
-    color: #bf3c2c;
+    color: var(--wk-red-link);
 }
 
 /* A red link keeps its colour when underlined on hover. */
 .wk-article a.new:hover {
-    color: #bf3c2c;
+    color: var(--wk-red-link);
 }
 
 /* Sister box: 250px column, 90% text, logo centred on the left. */
@@ -1049,7 +1060,7 @@ a:focus {
 
 /* The reference prints the sister-project links bare and one shade darker. */
 .wk-entry__tt-list a.external {
-    color: #2f445c;
+    color: var(--wk-sister-link);
     font-size: 0.8em;
 }
 
@@ -1100,7 +1111,7 @@ a:focus {
 /* The reference prints "More" in pure blue next to the submit button. */
 .wk-entry__tt-more {
     margin-left: 0.35rem;
-    color: #3333ff;
+    color: var(--wk-more-link);
     cursor: pointer;
 }
 

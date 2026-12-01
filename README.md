@@ -36,6 +36,26 @@ properties at the top of `css/style.css`:
 | `--wk-accent` | `#3366cc` | links, focus rings, the active tab |
 | `--wk-ink` | `#202122` | body text and headings |
 
+Those four are the whole palette: every panel, link, heading and divider in the
+pages is one of them or a shade of the ink (`#101418`, `#a2a9b1`, `#72777d`,
+`#2a4b8d`, `#6b4ba1`).
+
+The reference site also prints a few colours of its own — red links, the
+syntax inks inside its code samples, the "More" word in the translation adder.
+Those are not palette entries; they are measured from the reference and pinned
+as tokens in the same block, so no rule writes a raw colour:
+
+| Token | Colour | Used for |
+| --- | --- | --- |
+| `--wk-page-bg` | `#ffffff` | the white every page lies on |
+| `--wk-code-rule` | `#dbdde2` | frames of inline code and code blocks |
+| `--wk-shortcut-rule` | `#dadde3` | the shortcut box's frame |
+| `--wk-code-tag` | `#008000` | syntax: tag and keyword names |
+| `--wk-code-attr` | `#800080` | syntax: attribute names |
+| `--wk-red-link` | `#bf3c2c` | red links: pages that do not exist yet |
+| `--wk-sister-link` | `#2f445c` | sister-project links |
+| `--wk-more-link` | `#3333ff` | the "More" word beside the submit button |
+
 ## Folder structure
 
 ```
