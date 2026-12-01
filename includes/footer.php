@@ -89,11 +89,10 @@ $footerLegalLinks = [
         <ul class="wk-footer__links list-unstyled">
           <?php foreach ($footerLegalLinks as $link) { ?>
             <li>
-              <!-- Every item of the array has a real href, so this always prints
-                   a live link: real page in a new tab, both values escaped. -->
-              <a href="<?php echo htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8'); ?>"
+              <!-- Every item has a real href; both values go through wk_escape(). -->
+              <a href="<?php echo wk_escape($link['href']); ?>"
                  target="_blank" rel="noopener noreferrer">
-                <?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?>
+                <?php echo wk_escape($link['label']); ?>
               </a>
             </li>
           <?php } ?>

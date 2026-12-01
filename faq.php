@@ -47,7 +47,7 @@ require __DIR__ . '/includes/header.php';
       <p class="wk-faq__toc-group"><a href="#top">Beginning</a></p>
       <ul class="wk-faq__toc">
         <?php foreach ($faq as $section) { ?>
-          <li><a href="#<?php echo $section['id']; ?>"><?php
+          <li><a href="#<?php echo wk_escape($section['id']); ?>"><?php
             echo wk_escape($section['title']);
           ?></a></li>
         <?php } ?>
@@ -80,7 +80,7 @@ require __DIR__ . '/includes/header.php';
            target="_blank" rel="noopener noreferrer">Discussion</a>
       </span>
       <span class="wk-page-tabs__group">
-        <a class="is-active" href="faq.php" aria-current="page">Read</a>
+        <a class="is-active" href="faq.php" aria-current="true">Read</a>
         <a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=edit"
            target="_blank" rel="noopener noreferrer">View source</a>
         <a href="https://en.wiktionary.org/w/index.php?title=Help:FAQ&amp;action=history"
@@ -101,8 +101,8 @@ require __DIR__ . '/includes/header.php';
     </aside>
 
 <?php foreach ($faq as $section) { ?>
-  <!-- ==================== topic: <?php echo $section['title']; ?> ==================== -->
-  <section id="<?php echo $section['id']; ?>">
+  <!-- ==================== topic: <?php echo wk_escape($section['title']); ?> ================= -->
+  <section id="<?php echo wk_escape($section['id']); ?>">
     <h2 class="wk-faq__topic">
       <?php /* Some titles carry links, so those sections ship ready-made markup. */
             echo isset($section['title_html'])
@@ -113,7 +113,7 @@ require __DIR__ . '/includes/header.php';
     <?php /* Questions are tagged for styling; answers keep their indent and links. */ ?>
     <?php echo $section['html']; ?>
   </section>
-  <!-- ==================== /topic: <?php echo $section['title']; ?> =================== -->
+  <!-- ==================== /topic: <?php echo wk_escape($section['title']); ?> ================ -->
 <?php } ?>
 
     <!-- Category line that closes the article, as on the reference. -->

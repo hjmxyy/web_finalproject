@@ -33,10 +33,13 @@ function wk_xml_load(string $fileName): SimpleXMLElement
         throw new RuntimeException('Missing data file: data/' . $fileName);
     }
 
-    /* Collected, not echoed: the page decides what to show. */
-    libxml_use_internal_errors(true);
+    /* Collected, not echoed: the page decides what to show. The previous
+       setting is put back afterwards, so including this file cannot change how
+       the rest of the page reports XML and HTML warnings. */
+    $previous = libxml_use_internal_errors(true);
     $root = simplexml_load_file($path, 'SimpleXMLElement', LIBXML_NONET);
     libxml_clear_errors();
+    libxml_use_internal_errors($previous);
 
     if ($root === false) {
         throw new RuntimeException('Malformed data file: data/' . $fileName);
