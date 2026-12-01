@@ -998,7 +998,12 @@ a:focus {
 /* Topic heading: 24px serif with the 1px rule and 4px gap under it that the
    reference draws under every section heading. */
 .wk-faq__topic {
-    margin: 1.75rem 0 0.375rem;
+    /* 26px above.  The reference shows 23px, but its heading box is 27px tall
+       against our 33px, and a few of its sections run a line longer than ours
+       through line wrapping we do not control.  26 is the value that keeps
+       every heading within 40px of the reference down a 9000px page; 20 and 28
+       were both measured and drift further. */
+    margin: 1.625rem 0 0.375rem;
     padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--wk-footer-rule);
     color: #101418;
@@ -1278,17 +1283,33 @@ html:has(#wk-color-dark:checked) .wk-appearance__group input:checked {
  * TAB STRIP: the "more" menu at the end of it
  * ========================================================================== */
 /* The three dots that close the tab strip: a button that reacts to the pointer
-   but opens no menu and navigates nowhere. */
+   but opens no menu and navigates nowhere.  The dots are drawn rather than set
+   as the ⋮ character: the reference prints them 3x3px on a 6px pitch, which no
+   font renders at this size. */
 .wk-page-tabs__more {
-    padding: 0 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2rem;
+    height: 1.6rem;
+    padding: 0;
     color: var(--wk-footer-text);
     background: none;
     border: 0;
     border-radius: 2px;
     font-family: inherit;
-    font-size: 1.15rem;
+    font-size: 0;
     line-height: 1.2;
     cursor: pointer;
+}
+
+/* Three stacked squares: 3px each on a 6px pitch, so the icon is 15px tall. */
+.wk-page-tabs__more::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    background-color: var(--wk-footer-text);
+    box-shadow: 0 -6px 0 var(--wk-footer-text), 0 6px 0 var(--wk-footer-text);
 }
 
 .wk-page-tabs__more:hover {
