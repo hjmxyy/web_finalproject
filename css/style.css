@@ -778,15 +778,22 @@ a:focus {
     list-style: none;
 }
 
-/* Each category stays inline so the row wraps naturally. */
+/* One category per chip. An inline item breaks in the middle of its own name,
+   so the chip is an inline-block and wraps whole, as the reference's does. */
 .wk-catlinks li {
-    display: inline;
+    display: inline-block;
+    /* 20px text boxes inside the 26px rows, the reference's measure. */
+    line-height: 1.25;
+    /* 8px of air on both sides; the border sits in the left gap. */
+    padding: 0 8px;
+    /* The hairline between two categories is the separator, not a "|" glyph. */
+    border-left: 1px solid var(--wk-footer-rule);
 }
 
-/* A pipe between categories, and none before the first. */
-.wk-catlinks li + li::before {
-    content: " | ";
-    color: var(--wk-footer-text);
+/* The first chip opens the list: no separator, and a 4px inset instead. */
+.wk-catlinks li:first-child {
+    padding-left: 4px;
+    border-left: 0;
 }
 
 /* Only the Q: label is bold; the question stays body text. */

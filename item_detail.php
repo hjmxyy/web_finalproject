@@ -183,14 +183,17 @@ require __DIR__ . '/includes/header.php';
     <div class="wk-catlinks">
       <a href="https://en.wiktionary.org/wiki/Special:Categories"
          target="_blank" rel="noopener noreferrer">Categories</a>:
-      <ul>
-        <?php foreach ($entry['categories'] as $category) { ?>
-          <li><a href="<?php echo wk_escape($category['href']); ?>"
-                 target="_blank" rel="noopener noreferrer"><?php
-            echo wk_escape($category['label']);
-          ?></a></li>
-        <?php } ?>
-      </ul>
+      <ul><?php
+        // Chips are echoed back to back: a newline between two inline-blocks
+        // would render as a space and push every following chip to the right.
+        $chips = array();
+        foreach ($entry['categories'] as $category) {
+          $chips[] = '<li><a href="' . wk_escape($category['href'])
+                   . '" target="_blank" rel="noopener noreferrer">'
+                   . wk_escape($category['label']) . '</a></li>';
+        }
+        echo implode('', $chips);
+      ?></ul>
     </div>
 
   </div>
