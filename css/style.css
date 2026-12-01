@@ -585,6 +585,10 @@ body {
         /* The reference starts the contents list level with the first section
            heading, i.e. below the title and the tab strip, not beside the title. */
         margin-top: 2.5rem;
+        /* Twenty topics are taller than a short window, so the column scrolls
+           on its own instead of running off the bottom of the screen. */
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
         margin-bottom: 0;
         padding: 0;
         background-color: transparent;
@@ -652,22 +656,63 @@ body {
 
 /* Body copy matches the reference: 16px on a 26px line, not 14px. */
 .wk-faq__question,
-.wk-faq__answer {
+.wk-faq__answer,
+.wk-faq__body p,
+.wk-faq__body dd,
+.wk-faq__body li {
     color: var(--wk-footer-text);
     font-size: 1em;
     line-height: 1.625;
 }
 
-/* The question is bold and set slightly apart from the answer, exactly how the
-   reference page sets "Q:" lines. */
+/* The copied answers arrive as definition lists, which is how the reference
+   indents an "A:" line under its question. Bootstrap's reboot drops the dd
+   margin, so the indent is put back here. */
+.wk-faq__body p {
+    margin: 0.5rem 0;
+}
+
+.wk-faq__body dl {
+    margin: 0 0 0.5rem;
+}
+
+.wk-faq__body dd {
+    margin: 0 0 0.5rem 1.6em;
+}
+
+.wk-faq__body ul,
+.wk-faq__body ol {
+    margin: 0.25rem 0 0.5rem 1.6em;
+    padding-left: 1.1em;
+}
+
+.wk-faq__body li {
+    margin-bottom: 0.15rem;
+}
+
+/* Wiki markup such as {{rfc}} keeps its code look, as on the reference. */
+.wk-faq__body code {
+    padding: 0.1rem 0.25rem;
+    background-color: #eaecf0;
+    border-radius: 2px;
+    font-size: 0.875em;
+}
+
+/* On the reference page only the "Q:" label is bold - the question itself is
+   ordinary body text - so the weight lives on the <strong> inside the line. */
 .wk-faq__question {
     margin: 0.5rem 0 0.5rem;
+    font-weight: normal;
+}
+
+.wk-faq__question strong,
+.wk-faq__answer strong {
     font-weight: bold;
 }
 
 .wk-faq__answer {
-    /* The A: line sits 20px in from the Q: line, as on the reference. */
-    margin: 0 0 0.5rem 1.25rem;
+    /* dd in the reference is indented by 1.6em. */
+    margin: 0 0 0.5rem 1.6em;
 }
 
 /* Topic heading: 24px serif with the 1px rule and 4px gap under it that the
@@ -895,6 +940,10 @@ html:has(#wk-color-dark:checked) .wk-header__menu-button {
 
 /* The article column and the contents box are white surfaces of their own, so
    they need the dark fill too - otherwise the light body text lands on white. */
+html:has(#wk-color-dark:checked) .wk-faq__body code {
+    background-color: #2a2f35;
+}
+
 html:has(#wk-color-dark:checked) .wk-main {
     background-color: #101418;
 }

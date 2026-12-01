@@ -25,361 +25,116 @@ $bodyClass  = 'wk-page--faq';
  * Every topic is one entry:
  *   id     - anchor used by the contents list and by the section element
  *   title  - the topic heading, worded as on the reference page
- *   items  - one entry per question: q (question), a (answer),
- *            links (optional "See also" links, label + href)
- * An external link is marked so it opens in a new tab and cannot reach back
- * into this window; links to our own pages stay in the same tab.
+ *   html   - the body of the topic: questions in paragraphs, answers in
+ *            definition lists, exactly as the reference page sets them
+ * The links inside that body point at the live Wiktionary pages and open in a
+ * new tab, so a reader never loses this page.
  */
 $faq = [
+    /* One entry per topic. 'html' is the body of that topic as it appears on the
+       reference page, copied from https://en.wiktionary.org/wiki/Help:FAQ
+       (CC BY-SA, credited in the footer) and reduced to paragraphs, definition
+       lists, lists and links: the images and the wiki-only wrappers were
+       dropped when it was copied. */
     [
         'id'    => 'starting-out',
         'title' => 'Starting out',
-        'items' => [
-            [
-                'q' => 'How do I add a new word?',
-                'a' => 'On Wiktionary a new entry starts from the guide for creating a page: '
-                     . 'search the headword first, so an existing entry is improved instead of '
-                     . 'duplicated, then write the entry in the standard layout. This project '
-                     . 'has no editing: its entries are read from an XML file.',
-                'links' => [
-                    ['label' => 'Help:Starting a new page', 'href' => 'https://en.wiktionary.org/wiki/Help:Starting_a_new_page', 'external' => true],
-                ],
-            ],
-            [
-                'q' => 'Where is the alphabetical listing?',
-                'a' => 'The reference site builds its lists from the whole database: one page for '
-                     . 'every page in the wiki, and category pages per language. Here the same '
-                     . 'job is done by the All entries page, which is generated from the entries '
-                     . 'that actually exist in data/items.xml.',
-                'links' => [
-                    ['label' => 'All entries on this site', 'href' => 'items.php'],
-                ],
-            ],
-            [
-                'q' => 'Is a short entry acceptable, or does it have to be complete?',
-                'a' => 'A correct short entry is acceptable: Wiktionary grows by people adding a '
-                     . 'definition they can support with real usage, and others add the rest later. '
-                     . 'What is not acceptable is a guess, or a definition copied from another '
-                     . 'dictionary.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> How do I add a new word? </p> <dl><dd><strong>A:</strong> You can find out at <a href="https://en.wiktionary.org/wiki/Help:Starting_a_new_page" target="_blank" rel="noopener noreferrer">Help:Starting a new page</a>.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Where is the alphabetical listing? </p> <dl><dd><strong>A:</strong> Try using the search feature instead. <a href="https://en.wiktionary.org/wiki/Special:AllPages" target="_blank" rel="noopener noreferrer">Special:AllPages</a> lists all of the pages in Wiktionary, including the utility pages in the Wiktionary: namespace. <a href="https://en.wiktionary.org/wiki/Category:English_lemmas" target="_blank" rel="noopener noreferrer">Category:English lemmas</a> gives an alphabetic listing of English entries in Wiktionary, and pages in <a href="https://en.wiktionary.org/wiki/Category:Lemmas_by_language" target="_blank" rel="noopener noreferrer">Category:Lemmas by language</a> do the same for other languages.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> I’ve found a common word that is missing from Wiktionary, and thought of adding a basic entry. But it seems like you want fully grown entries or nothing! I’m not a lexicologist, just someone who feels they can contribute some simple dictionary definitions. I don’t know anything about etymology, translations either! In Wikipedia a lot of people are quite happy to come along and copy-edit, wikify etc. Does that apply here? </p> <dl><dd><strong>A:</strong> Yes! Wiktionary is far from complete, but the wiki philosophy is just as strong. If a word does not exist on Wiktionary, add it. If you know nothing about etymology that’s fine; your humblest contribution is still better than nothing. Someone else can add the etymology later. The minimum you need to include is the language of the word, its <a href="https://en.wiktionary.org/wiki/part_of_speech" target="_blank" rel="noopener noreferrer">part of speech</a>, and its meaning.</dd></dl> <dl><dd>However, if you are contributing a translation, it is important to know to which meaning of the word the translation applies.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> I’ve already done some work without signing up, but now I would like to create a username to have all my work shown as my own. How can I create a new username? </p> <dl><dd><strong>A:</strong> Just click on the <b>Create an account or log in</b> link on the top right of every Wiktionary page or <a href="https://en.wiktionary.org/wiki/Special:UserLogin" target="_blank" rel="noopener noreferrer">Special:Userlogin</a>.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> What are the characters in the logo? </p> <dl><dd><strong>A:</strong> Clockwise: <a href="https://en.wiktionary.org/wiki/%E3%82%B7" target="_blank" rel="noopener noreferrer">シ</a>, <a href="https://en.wiktionary.org/wiki/%E0%A4%B6" target="_blank" rel="noopener noreferrer">श</a>, <a href="https://en.wiktionary.org/wiki/%EB%A7%90" target="_blank" rel="noopener noreferrer">말</a>, <a href="https://en.wiktionary.org/wiki/%D8%B4" target="_blank" rel="noopener noreferrer">ش</a>, <a href="https://en.wiktionary.org/wiki/%D7%A9" target="_blank" rel="noopener noreferrer">ש</a>, <a href="https://en.wiktionary.org/wiki/%E7%BB%B4" target="_blank" rel="noopener noreferrer">维</a>, <a href="https://en.wiktionary.org/wiki/%D0%96" target="_blank" rel="noopener noreferrer">Ж</a>, <a href="https://en.wiktionary.org/wiki/%CE%BB" target="_blank" rel="noopener noreferrer">λ</a>, <a href="https://en.wiktionary.org/wiki/W" target="_blank" rel="noopener noreferrer">W</a>.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Which words can have entries in Wiktionary? </p> <dl><dd><strong>A:</strong> This Wiktionary is intended to include "all words in all languages", with the definitions given in English. For which terms can be included, see <a href="https://en.wiktionary.org/wiki/Wiktionary:Criteria_for_inclusion" target="_blank" rel="noopener noreferrer">Wiktionary:Criteria for inclusion</a>.</dd></dl>',
     ],
     [
         'id'    => 'pronunciation',
         'title' => 'Pronunciation',
-        'items' => [
-            [
-                'q' => 'Is there a table showing which IPA symbol makes which sound?',
-                'a' => 'Yes. Near the top of an entry there is a pronunciation line with the IPA in '
-                     . 'slashes; each symbol links to the page that explains the sound it stands for, '
-                     . 'and the pronunciation key lists every symbol with an example word.',
-                'links' => [
-                    ['label' => 'Wiktionary:Pronunciation key', 'href' => 'https://en.wiktionary.org/wiki/Wiktionary:Pronunciation_key', 'external' => true],
-                ],
-            ],
-            [
-                'q' => 'How do you type those symbols?',
-                'a' => 'On the reference site the edit box has a character picker under the save '
-                     . 'buttons; choosing "IPA and enPR" from its menu inserts the symbol at the '
-                     . 'cursor, so no special keyboard is needed.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Is there a table indicating which IPA symbols make certain sounds? </p> <dl><dd><strong>A.</strong> Near the top of a page, there should be a pronunciation section, like so: <dl><dd><a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet" target="_blank" rel="noopener noreferrer">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation" target="_blank" rel="noopener noreferrer">key</a>)</sup>: /ˈwɪkʃənrɪ/, /ˈwɪkʃəˌnɛri/</dd></dl></dd> <dd>Just follow the links.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> How do we type those symbols? </p> <dl><dd><strong>A:</strong> When you are in the edit page you will see below the save buttons a box with many accented letters and a pull-down menu that reads “Latin/Roman”. Select “IPA and enPR” from the pull-down menu. (There isn’t an option for SAMPA as all SAMPA characters can be typed on an ordinary keyboard.) Position the text cursor where you want the symbol to be inserted, then click on the desired character.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> The IPA symbols are showing up as blocks in Internet Explorer, is there a way to fix this? </p> <dl><dd><strong>A.</strong> The easiest way for Windows/Internet Explorer users is to make sure the font “Arial Unicode MS” is installed on your computer. Then, in Internet Explorer go to Tools/Internet Options.../General tab. Select the “Fonts...” button at the bottom. Make sure the “Language script” displays “Latin based”, then set the “Web Page Font” to “Arial Unicode MS”. Click OK twice to exit.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> I’ve tried the above, and it still doesn’t work. Any other ideas? </p> <dl><dd><strong>A:</strong> Works fine when setting Skin to Classic, Nostalgica or MySkin on your Preferences side, but not with Skins Cologne Blue, MonoBook. Would be nice if somebody could fix this. Alternatively, try a different browser, such as Firefox, which displays these characters correctly.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Are there any articles with sound pronunciation for the word? Is it possible for myself to record and submit a word pronunciation? </p> <dl><dd><strong>A:</strong> Yes; any article on <a href="https://en.wiktionary.org/wiki/Special:WhatLinksHere/Template:audio" target="_blank" rel="noopener noreferrer">this list</a> (of articles that reference Template:audio) has a pronunciation; you can make requests at <a href="https://en.wiktionary.org/wiki/Wiktionary:Pronunciation_file_requests" target="_blank" rel="noopener noreferrer">Wiktionary:Pronunciation file requests</a>. It\'s possible for anyone to record and submit pronunciations of words, but don\'t upload them here: they belong on Commons, so all the Wiktionaries can use them. For details see <a href="https://en.wiktionary.org/wiki/Help:Audio_pronunciations" target="_blank" rel="noopener noreferrer">Help:Audio pronunciations</a> and <a href="https://commons.wikimedia.org/wiki/Commons:Pronunciation_files_requests" target="_blank" rel="noopener noreferrer">c:Commons:Pronunciation files requests</a>.</dd></dl>',
     ],
     [
         'id'    => 'article-format',
         'title' => 'Article format',
-        'items' => [
-            [
-                'q' => 'Is there a standard format for an entry?',
-                'a' => 'Yes: language heading, part of speech, pronunciation, definitions, then the '
-                     . 'related blocks (derived terms, translations, quotations). The layout guide '
-                     . 'describes each block and the order they go in.',
-                'links' => [
-                    ['label' => 'Wiktionary:Entry layout', 'href' => 'https://en.wiktionary.org/wiki/Wiktionary:Entry_layout', 'external' => true],
-                ],
-            ],
-            [
-                'q' => 'Why are only some words in a definition linked?',
-                'a' => 'Links are added where a reader is likely to want the other entry - unusual '
-                     . 'or technical words, and the headwords of related terms. Linking every word '
-                     . 'would turn a definition into a wall of blue, so common words stay plain.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> How do we format articles? Is there a standard format we should use? </p> <dl><dd><strong>A:</strong> Guidelines for this can be seen at <a href="https://en.wiktionary.org/wiki/Wiktionary:Entry_layout" target="_blank" rel="noopener noreferrer">Wiktionary:Entry layout</a>. The concepts on that page have varying levels of acceptability, and continue to evolve as new techniques are developed to deal with a wide array of challenges relating to different languages.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Some people link to other words as they type a definition. Since every English word would eventually be listed on the Wiktionary, maybe someone could add a code (which perhaps could be turned off) that made <a href="https://en.wiktionary.org/wiki/every" target="_blank" rel="noopener noreferrer">every</a> <a href="https://en.wiktionary.org/wiki/word" target="_blank" rel="noopener noreferrer">word</a> <a href="https://en.wiktionary.org/wiki/link" target="_blank" rel="noopener noreferrer">link</a> <a href="https://en.wiktionary.org/wiki/to" target="_blank" rel="noopener noreferrer">to</a> <a href="https://en.wiktionary.org/wiki/its" target="_blank" rel="noopener noreferrer">its</a> <a href="https://en.wiktionary.org/wiki/corresponding" target="_blank" rel="noopener noreferrer">corresponding</a> <a href="https://en.wiktionary.org/wiki/entry" target="_blank" rel="noopener noreferrer">entry</a>. </p> <dl><dd><strong>A:</strong> When an article is loaded the software checks each linking word to see if the article for the word exists, and it is marked in blue if it exists, red if it does not. It only takes a fraction of a second to check each word, but if more words are checked this time is cumulative. If <b>every</b> word is checked, it could cause serious slowdowns. This already happens in link-rich articles. How often does one really need a link to “<a href="https://en.wiktionary.org/wiki/the" target="_blank" rel="noopener noreferrer">the</a>”?</dd> <dd>Also, it’s often clearer to link a compound word, or the root of a word, depending on the meaning.</dd></dl>',
     ],
     [
         'id'    => 'real-words',
         'title' => 'Real words',
-        'items' => [
-            [
-                'q' => 'That is not a real word, is it?',
-                'a' => 'Wiktionary does not judge whether a word feels real. It applies written '
-                     . 'criteria for inclusion: a word is kept when it can be shown to be in use, '
-                     . 'for example in several independent published works over a period of time.',
-                'links' => [
-                    ['label' => 'Criteria for inclusion', 'href' => 'https://en.wiktionary.org/wiki/Wiktionary:Criteria_for_inclusion', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> That’s not a real word, is it? </p> <dl><dd><strong>A:</strong> In general, Wiktionary does not concern itself with metaphysical abstractions like “realness”. Instead, we use a set of objective criteria for inclusion (<a href="https://en.wiktionary.org/wiki/Wiktionary:CFI" target="_blank" rel="noopener noreferrer">WT:CFI</a>), and a word may meet those requirements in a number of ways, such as through its use in multiple publications over an extended period of time.</dd></dl>',
     ],
     [
         'id'    => 'writing-definitions',
         'title' => 'Writing definitions',
-        'items' => [
-            [
-                'q' => 'How should a definition be written?',
-                'a' => 'Start from real examples of the word in use and distil a wording that is '
-                     . 'true for all of them; a word with several distinct senses gets one numbered '
-                     . 'definition per sense, and the examples can be quoted underneath.',
-                'links' => [
-                    ['label' => 'Help:Writing definitions', 'href' => 'https://en.wiktionary.org/wiki/Help:Writing_definitions', 'external' => true],
-                ],
-            ],
-            [
-                'q' => 'How should a definition not be written?',
-                'a' => 'Not by copying another dictionary, and not by defining a word with itself '
-                     . '(a circular definition such as "music: something musical"). Both fail the '
-                     . 'reader who came to learn what the word means.',
-            ],
-            [
-                'q' => 'Can I use what I find in other dictionaries?',
-                'a' => 'Only as a starting point, and only within what copyright allows: a definition '
-                     . 'must be written in your own words, with the source credited. Wording copied '
-                     . 'verbatim is a copyright problem, not a style choice.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> How should we go about writing definitions? </p> <dl><dd><strong>A:</strong> In some respects writing a definition is an art. Begin by finding examples where the word is used, and distill a definition that would be accurate for <b>all</b> of the examples. It may very well be that a word can have more than one definition. You can then add the quotations as examples. See also <a href="https://en.wiktionary.org/wiki/Help:Writing_definitions" target="_blank" rel="noopener noreferrer">Help:Writing definitions</a> &amp; <a href="https://www.wikihow.com/Write-a-Dictionary-Definition" target="_blank" rel="noopener noreferrer">How to Write a Dictionary Definition</a>.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> How shouldn’t we go about writing definitions? </p> <dl><dd><strong>A:</strong> One should not simply copy without crediting the definitions from other dictionaries and glossaries.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Can I use what I find in <a href="https://en.wiktionary.org/wiki/Wiktionary:Other_dictionaries_on_the_Web" target="_blank" rel="noopener noreferrer">other dictionaries</a> and glossaries? How? How much? </p> <dl><dd><strong>A:</strong> Yes and no! Wiktionary should represent the language as it is used in practice, and that is best done through evidence of usage. Not all dictionaries provide this kind of evidence and may only reflect usages current at the time that the dictionary was published. For example, the 1913 edition of <i>Webster’s Dictionary</i> is a popular freely available source, but it must be supplemented to show how some words have changed since 1913.</dd></dl> <dl><dd>There are <a href="https://en.wiktionary.org/wiki/Wiktionary:Copyrights" target="_blank" rel="noopener noreferrer">copyright issues</a> associated with more recent dictionaries. Also, specialized glossaries and other books may have the <b>only</b> accurate definition of a technical term, but they may be protected by copyright. <a href="https://en.wiktionary.org/wiki/fair_use" target="_blank" rel="noopener noreferrer">Fair use</a> (or fair dealing) is important here, and can apply as long as we don’t use too much from one source. Whenever we use a source in that way, it must be credited. The legal issues about this are very complex, and it is wise to find other ways of expressing yourself so that fair use will not need to be a factor.</dd></dl>',
     ],
     [
-        'id'    => 'ordering-definitions',
+        'id'    => 'limiting-and-or-ordering-definitions',
         'title' => 'Limiting and/or ordering definitions',
-        'items' => [
-            [
-                'q' => 'Should the definitions be ordered, so that a rare sense does not look as '
-                     . 'common as it really is?',
-                'a' => 'Ideally the oldest sense is listed first, but without historical data that '
-                     . 'order is hard to establish, and senses that are closely related are kept next '
-                     . 'to each other instead. Deciding which sense is "most common" would mean taking '
-                     . 'a point of view, so the page points at references rather than ranking senses.',
-            ],
-            [
-                'q' => 'Is there a version that keeps only the meanings a learner of English needs?',
-                'a' => 'Not on the reference site: it keeps one entry per word with every sense. A '
-                     . 'simplified dictionary for learners is a separate project built on the same idea, '
-                     . 'not an entry cut down to its basic meanings.',
-                'links' => [
-                    ['label' => 'Simple English Wiktionary', 'href' => 'https://simple.wiktionary.org/wiki/Main_Page', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> To avoid bias, should we sometimes limit or order the definitions so as to avoid giving the impression that rare or difficult uses of a word are more common than they are? </p> <dl><dd><strong>A:</strong> Yes, in theory, the oldest uses of a word should be listed first, but in the absence of historical data this is difficult to do. Furthermore, definitions are sometimes related, and should be close to each other in such circumstances. Determining which usage is most common or popular requires expressing a Point of View, and should be avoided. Links to Wikipedia or references to the Oxford English Dictionary are better ways to ensure that the definitions are complete.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Is there a subset of the Wiktionary that would include only meanings that are known to be necessary for learning English as a second language, or for learning common English idioms? </p> <dl><dd><strong>A:</strong> There is provision for this idea. If you have the time, you could consider participating in the separate project at <a href="https://simple.wiktionary.org/wiki/Main_Page" target="_blank" rel="noopener noreferrer">simple:Main Page</a> that aims to do just that! This kind of simplification is not a simple undertaking, and it has not attracted a lot of interest.</dd></dl>',
     ],
     [
-        'id'    => 'copyright',
+        'id'    => 'copyright-infringement',
         'title' => 'Copyright infringement',
-        'items' => [
-            [
-                'q' => 'What counts as copyright infringement here?',
-                'a' => 'Copying a definition, or a long passage, word for word from a dictionary or '
-                     . 'glossary that does not allow it. Short quotations used as evidence of how a '
-                     . 'word is used are a different thing, and are what the quotations sections are '
-                     . 'for.',
-            ],
-            [
-                'q' => 'What licence do the contributions fall under?',
-                'a' => 'Text on the reference site is published under the Creative Commons '
-                     . 'Attribution-ShareAlike licence, which allows reuse as long as the source is '
-                     . 'credited and the result carries the same licence. The footer of this site '
-                     . 'links to that licence, as the reference footer does.',
-                'links' => [
-                    ['label' => 'Creative Commons Attribution-ShareAlike 4.0', 'href' => 'https://creativecommons.org/licenses/by-sa/4.0/', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> I saw some copyrighted material in a certain article, submitted by user XYZ. What should I do? </p> <dl><dd><strong>A:</strong> In a publication like ours it is never easy to determine when a copyright infringement has taken place. Fair use <i>(see below)</i> is not an infringement. If you suspect that an article contains copyrighted material, use the following steps: <ol><li>Don’t panic, and do your homework.</li> <li>On the talk page for the article show why you think it is a copyright violation. In particular show exactly where you think the text in question was originally published.</li> <li>As a matter of courtesy, if the material was placed by a registered user, politely let them know about this on their talk page.</li> <li>Add <code>{{<a href="https://en.wiktionary.org/wiki/Template:rfc#top" target="_blank" rel="noopener noreferrer">rfc</a>}}</code> to the article and make a note at <a href="https://en.wiktionary.org/wiki/Wiktionary:RFC" target="_blank" rel="noopener noreferrer">WT:RFC</a>. There is no need to immediately remove the suspected material.</li></ol></dd></dl> <p class="wk-faq__question"><strong>Q:</strong> What is copyright? </p> <dl><dd><strong>A:</strong> Copyright is a person’s exclusive economic right to use and exploit their own creative and artistic productions. Its duration depends primarily on the laws of the country in which that person lives. It may be accompanied by moral rights such as the right to be properly credited for one’s works. A work whose copyright has expired is said to be in the public domain.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> What is fair use? </p> <dl><dd><strong>A:</strong> In simple terms, “<a href="https://en.wiktionary.org/wiki/fair_use" target="_blank" rel="noopener noreferrer">fair use</a>” (also known as “fair dealing” or “fair practice”) is the allowable quotation of the copyrighted works of others. The concept is not relevant to works that are already in the public domain. Any such quotation <b>must</b> be properly credited. Whether any particular quotation constitutes fair use can often be a very difficult matter to resolve. In most cases, quoting a single definition or a brief illustrative passage from any author’s work will fall within the definition of fair use.</dd></dl>',
     ],
     [
         'id'    => 'namespaces',
         'title' => 'Namespaces',
-        'items' => [
-            [
-                'q' => 'What is a namespace?',
-                'a' => 'The prefix in front of a page title. Main namespace pages are the dictionary '
-                     . 'entries themselves; "Wiktionary:" holds project pages such as policies; '
-                     . '"Help:" holds the help pages, this one included; "Special:" pages are '
-                     . 'generated by the software rather than written.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Occasionally in a discussion I see a reference to a “namespace”. What is that? </p> <dl><dd><strong>A:</strong> A namespace is a group of pages designed to fulfill a special purpose. Namespaces are denoted by a prefix followed by a colon, as <a href="https://en.wiktionary.org/wiki/Talk:color" target="_blank" rel="noopener noreferrer">Talk:color</a>. The one exception to that is the “article” namespace, which contains the substantive articles for the Wiktionary; it has no prefix. See <a href="https://en.wiktionary.org/wiki/Help:Namespace" target="_blank" rel="noopener noreferrer">Help:Namespace</a> for more information. Articles in a namespace are also sorted and searched separately from those in other namespaces. Articles in different namespaces may have identical names after the prefix.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Where can I see a list of active namespaces? </p> <dl><dd><strong>A:</strong> See <a href="https://en.wiktionary.org/wiki/Wiktionary:Namespace" target="_blank" rel="noopener noreferrer">Wiktionary:Namespace</a> or <a href="https://en.wiktionary.org/wiki/Special:AllPages" target="_blank" rel="noopener noreferrer">Special:AllPages</a>. Currently, they are “(articles)”, “Talk”, “User”, “User talk”, “Wiktionary”, “Wiktionary talk”, “Image”, “Image talk”, “MediaWiki”, “MediaWiki talk”, “Template”, “Template talk”, “Help”, “Help talk”, “Category”, “Category talk”, “Appendix”, “Appendix talk”, “Thesaurus”, “Thesaurus talk”, “Rhymes”, “Rhymes talk”, “Transwiki”, “Transwiki talk”, “Citations”, “Citations talk”, “Module”, “Module talk”.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Is it possible to restrict a search to a given namespace? </p> <dl><dd><strong>A:</strong> Yes, <a href="https://en.wiktionary.org/wiki/Special:AllPages" target="_blank" rel="noopener noreferrer">Special:AllPages</a> allows you to search individual namespaces.</dd></dl>',
     ],
     [
-        'id'    => 'your-language',
+        'id'    => 'wiktionary-in-your-language',
         'title' => 'Wiktionary in your language',
-        'items' => [
-            [
-                'q' => 'How do I start a Wiktionary in my own language?',
-                'a' => 'By requesting a new language edition on Meta, where the conditions for a new '
-                     . 'wiki are listed. Words in your language do not have to wait for that: an '
-                     . 'English entry can describe a word in any language, with the headword in its own '
-                     . 'script and the definition in English.',
-                'links' => [
-                    ['label' => 'Requests for new languages', 'href' => 'https://meta.wikimedia.org/wiki/Requests_for_new_languages', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> What should I do if I want to start a Wiktionary in my own language? </p> <dl><dd><strong>A:</strong> You should go to the <a href="https://meta.wikimedia.org/wiki/requests_for_new_languages" target="_blank" rel="noopener noreferrer">requests for new languages</a> page on Meta.</dd> <dd>Note that for words in your language, you can create its entry in English Wiktionary. English Wiktionary aims to have entries for all words in all languages. The entry title should be in the language\'s script and the definitions and explanations should be in English.</dd></dl>',
     ],
     [
-        'id'    => 'referencing',
+        'id'    => 'referencing-wiktionaries-from-other-wikipedias',
         'title' => 'Referencing Wiktionaries from other Wikipedias',
-        'items' => [
-            [
-                'q' => 'How does a Wikipedia article link to a dictionary entry?',
-                'a' => 'With the interwiki prefix "wikt:" (or the longer "wiktionary:"), which points '
-                     . 'at the Wiktionary of the same language as the Wikipedia. On Wiktionary itself '
-                     . 'the same prefix means something else - a page in the project namespace - so it '
-                     . 'is only used across projects.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Are [[wiktionary:dog]] and [[wiktionary:eo:Konduto]] suitable references from other Wikipedias to Wiktionaries? </p> <dl><dd><strong>A:</strong> From a Wikipedia, [[wiktionary:dog]] or the shorter [[wikt:dog]] should link to the Wiktionary in the same language.</dd></dl> <dl><dd>From Wiktionary, a link beginning with the word <i>Wiktionary</i> is treated as a link to the page in the <i>Wiktionary namespace</i> with the title [[wiktionary:dog]]. Upper or lower case of the first letter of the article title may give different results in this Wiktionary (see <a href="https://meta.wikimedia.org/wiki/Help:Page_name#Case-sensitivity_of_the_first_character" target="_blank" rel="noopener noreferrer">here</a> for the status of this on other Wiktionaries). In the same way, here the link [[wikipedia:Dog]] will link to Wikipedia.</dd></dl>',
     ],
     [
-        'id'    => 'templates',
+        'id'    => 'what-is-a-template',
         'title' => 'What is a template?',
-        'items' => [
-            [
-                'q' => 'What is a template?',
-                'a' => 'A block of text or markup stored on one page and reused on others by writing '
-                     . 'its name in double braces, so a change to the template updates every page '
-                     . 'that uses it. Headings, pronunciation lines and inflection tables are all '
-                     . 'produced this way on the reference site.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> What is a Wiktionary template? </p> <dl><dd><strong>A:</strong> The word <b>template</b> in Wiktionary jargon means an entry in the Template: namespace which substitutes the content of the template whenever it is addressed in an article.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> How does it work? </p> <dl><dd><strong>A:</strong> Someone devises a template such as <a href="https://en.wiktionary.org/wiki/Template:wikipedia" target="_blank" rel="noopener noreferrer">Template:wikipedia</a>. Then, others use it by adding the text <code>{{<a href="https://en.wiktionary.org/wiki/Template:wikipedia#top" target="_blank" rel="noopener noreferrer">wikipedia</a>}}</code> into their articles. When anyone displays that article, the text from <a href="https://en.wiktionary.org/wiki/Template:wikipedia" target="_blank" rel="noopener noreferrer">Template:wikipedia</a> is <i>included in that page</i>. In this example the template produces a box that includes a link to the article with the same name in Wikipedia.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Where can I find a list of these templates? </p> <dl><dd><strong>A:</strong> See <a href="https://en.wiktionary.org/wiki/Wiktionary:Templates" target="_blank" rel="noopener noreferrer">Wiktionary:Templates</a>.</dd></dl>',
     ],
     [
         'id'    => 'examples',
         'title' => 'Examples',
-        'items' => [
-            [
-                'q' => 'Should every definition carry an example?',
-                'a' => 'An example helps, but a quotation helps more: a dated quotation from a '
-                     . 'published work also shows that the sense is real, that it was in use at that '
-                     . 'time, and that the word was not invented for the dictionary.',
-                'links' => [
-                    ['label' => 'Wiktionary:Quotations', 'href' => 'https://en.wiktionary.org/wiki/Wiktionary:Quotations', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Should I add examples to each definition? </p> <dl><dd><strong>A:</strong> Examples are good, but <a href="https://en.wiktionary.org/wiki/Wiktionary:Quotations" target="_blank" rel="noopener noreferrer">quotations</a> are much better. A well-chosen quotation can do everything that an example can, and additionally show evidence <ul><li>of the age of a word,</li> <li>that the meaning given reflects actual use, and</li> <li>that the word isn’t just made up for Wiktionary.</li></ul></dd></dl>',
     ],
     [
         'id'    => 'log-in',
         'title' => 'Log in',
-        'items' => [
-            [
-                'q' => 'Do I need an account?',
-                'a' => 'To read the reference site, no: every entry is public. An account is needed '
-                     . 'to edit under your own name. On this coursework site an account is only used '
-                     . 'for the log-in demonstration, and reading the dictionary never requires one.',
-            ],
-            [
-                'q' => 'What happens if I forget my password?',
-                'a' => 'Nothing is lost, because nobody can read the password back - it is stored as '
-                     . 'a hash. The reset page sends a six-digit code to the registered email '
-                     . 'address, and that code lets you set a new password.',
-                'links' => [
-                    ['label' => 'Reset your password', 'href' => 'forgot-password.php'],
-                    ['label' => 'Log in', 'href' => 'login.php'],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> If I have an account with Wikipedia, do I still have to create a new account with Wiktionary? </p> <dl><dd><strong>A:</strong> No, because of the Single log-in, you can keep the same username throughout all Wikimedia projects. See <a href="https://meta.wikimedia.org/wiki/Help:Unified_login" target="_blank" rel="noopener noreferrer">meta:Help:Unified login</a></dd></dl>',
     ],
     [
         'id'    => 'wikifying',
         'title' => 'Wikifying',
-        'items' => [
-            [
-                'q' => 'What does "wikifying" mean?',
-                'a' => 'Bringing a page into the house style: adding the headings for each part of '
-                     . 'speech, linking the headwords of related terms, laying definitions out as a '
-                     . 'numbered list, and turning raw notes into the blocks the layout guide asks '
-                     . 'for.',
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> What is wikifying/wikification? </p> <dl><dd><strong>A:</strong> Putting two square brackets before and after a term will auto-generate a hypertext markup language link to that word’s page, here on Wiktionary. Thus, entering [[link]] will give <a href="https://en.wiktionary.org/wiki/link" target="_blank" rel="noopener noreferrer">link</a>.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> <a href="https://en.wiktionary.org/wiki/why" target="_blank" rel="noopener noreferrer">Why</a> <a href="https://en.wiktionary.org/wiki/don%27t" target="_blank" rel="noopener noreferrer">don’t</a> <a href="https://en.wiktionary.org/wiki/we" target="_blank" rel="noopener noreferrer">we</a> <a href="https://en.wiktionary.org/wiki/wikify" target="_blank" rel="noopener noreferrer">wikify</a> <a href="https://en.wiktionary.org/wiki/every" target="_blank" rel="noopener noreferrer">every</a> <a href="https://en.wiktionary.org/wiki/word" target="_blank" rel="noopener noreferrer">word</a>? <a href="https://en.wiktionary.org/wiki/that" target="_blank" rel="noopener noreferrer">That</a> <a href="https://en.wiktionary.org/wiki/would" target="_blank" rel="noopener noreferrer">would</a> <a href="https://en.wiktionary.org/wiki/be" target="_blank" rel="noopener noreferrer">be</a> <a href="https://en.wiktionary.org/wiki/so" target="_blank" rel="noopener noreferrer">so</a> <a href="https://en.wiktionary.org/wiki/cool" target="_blank" rel="noopener noreferrer">cool</a>! </p> <dl><dd><strong>A:</strong> We don’t for several reasons: <ul><li>Logical continuity. The wikilinks are meant to help clarify aspects of a meaning; it’s good to have the important words stand out.</li> <li>Server performance. The computers must check every word that’s linked like that. It’s no big deal on a short article, but it really slows down the downloading of longer articles.</li> <li>If you really, really want something like this, you should add Wiktionary to the list of search engines in your browser. This way you will be able to select a word, right-click it and look it up on Wiktionary. Also, this will work on any website—not just Wiktionary!</li></ul></dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Fine then. <a href="https://en.wiktionary.org/w/index.php?title=Hey,_look&action=edit&redlink=1" target="_blank" rel="noopener noreferrer">Hey, look</a>—a red link! Should I dewikify it? </p> <dl><dd><strong>A:</strong> Maybe, but usually, <b>no!</b> Red links let you know where there is work yet to be done. They also help new users understand that they can help out here too.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Any other guidelines on what to wikify? </p> <dl><dd><strong>A:</strong> The following are but a few. <ul><li>On the inflection line, (the line following the part-of-speech header) you should wikify <b>all</b> component words of idioms and phrases.</li> <li>You should wikify all translated words.</li> <li>You should wikify the expansion of abbreviations. Usually the main article should go with the short form’s <i>expansion entry</i>, not the abbreviation itself.</li> <li>All foreign language words in the etymology section should be wikified.</li> <li>All foreign languages in the etymology section should be wikified.</li> <li>All inflections of a word should be wikified (plurals, comparatives, superlatives, third person, participles and past tenses.)</li> <li>None of the words in example sentences or quotations should be wikified. The headword of the entry should be bolded, within example sentences and quotations.</li></ul></dd></dl>',
     ],
     [
-        'id'    => 'download',
+        'id'    => 'downloading-wiktionary',
         'title' => 'Downloading Wiktionary',
-        'items' => [
-            [
-                'q' => 'Can I download the whole dictionary?',
-                'a' => 'Yes - the Wikimedia download site publishes regular dumps of every project, '
-                     . 'in formats meant for reuse and for offline readers, and they carry the same '
-                     . 'licence as the site itself.',
-                'links' => [
-                    ['label' => 'dumps.wikimedia.org', 'href' => 'https://dumps.wikimedia.org/', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Is it possible to download Wiktionary? </p> <dl><dd><strong>A:</strong> Yes. <a href="https://dumps.wikimedia.org/enwiktionary/" target="_blank" rel="noopener noreferrer">https://dumps.wikimedia.org/enwiktionary/</a> should have the latest copy of the main namespace. The cleanest navigation page is <a href="https://dumps.wikimedia.org/" target="_blank" rel="noopener noreferrer">https://dumps.wikimedia.org/</a>. Just download a *-articles.xml.bz2 file and some software to read it (<a href="https://meta.wikimedia.org/wiki/Data_dumps#Wikipedia_Dump_Reader" target="_blank" rel="noopener noreferrer">for *nix</a>, <a href="https://meta.wikimedia.org/wiki/Data_dumps/Other_tools#BzReader_(Windows_offline_reader)" target="_blank" rel="noopener noreferrer">for Windows</a>).</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> The XML dumps are very hard to use. Is the data available in a more structured and machine readable format? </p> <dl><dd><strong>A:</strong> Yes, you can use the JSON dumps created by the <a href="https://github.com/tatuylonen/wiktextract" target="_blank" rel="noopener noreferrer">Wiktextract</a> project, downloadable from <a href="https://kaikki.org/dictionary/rawdata.html" target="_blank" rel="noopener noreferrer">here</a>. These are much easier to process if you are an end user.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> Can I use data from Wiktionary in my program? </p> <dl><dd><strong>A:</strong> As long as you meet the conditions of the <a href="https://en.wikipedia.org/wiki/GFDL" target="_blank" rel="noopener noreferrer">GNU Free Documentation License</a> or <a href="https://en.wiktionary.org/wiki/Wiktionary:Text_of_Creative_Commons_Attribution-ShareAlike_4.0_International_License" target="_blank" rel="noopener noreferrer">Creative Commons Attribution/Share-Alike License</a>, certainly.</dd></dl>',
     ],
     [
-        'id'    => 'batch-upload',
+        'id'    => 'how-do-i-batch-upload',
         'title' => 'How do I batch upload?',
-        'items' => [
-            [
-                'q' => 'Can I upload many entries at once instead of typing them one by one?',
-                'a' => 'Yes, with a bot: a script reads a plain text file holding several entries and '
-                     . 'saves them one after another, so a list of words with their part of speech and '
-                     . 'translation becomes pages without retyping. This coursework site does the same '
-                     . 'job from data/items.xml: one file holds every entry, and the pages render it.',
-                'links' => [
-                    ['label' => 'Using the Python Wikipediabot', 'href' => 'https://meta.wikimedia.org/wiki/Using_the_python_wikipediabot', 'external' => true],
-                ],
-            ],
-        ],
+        'html'  => '<p class="wk-faq__question"><strong>Q:</strong> Hi, I have a bunch of words in <i>language</i> that I can upload, already containing the word, grammatical tags and basic English translation. However, how would I do a batch upload, since I don’t have the kind of time to enter each one separately? </p> <dl><dd><strong>A:</strong> The robot code in question is from the <a href="https://meta.wikimedia.org/wiki/Using_the_python_wikipediabot" target="_blank" rel="noopener noreferrer">Using the Python Wikipediabot</a>’s pagefromfile.py.</dd></dl> <dl><dd>Example: dict.txt</dd></dl> \'\'\'Mangaung\'\'\' {{-start-}} ==Sotho== ===Proper noun=== {{head|st|proper noun}} # [[Bloemfontein]] {{-stop-}} \'\'\'kgòtsò\'\'\' {{-start-}} ==Sotho== ===Noun=== {{head|st|noun}} # [[peace]] {{-stop-}} <dl><dd>Remember to learn the Wiktionary format of entries before starting. It will correctly run “throttled” by default. Start with ten entries. When you get ten to load correctly, try running one hundred <i>then stop</i> and check the results; make sure you haven’t been blocked for flooding and none of your entries have been edited already. If any have been edited, you don’t have the format correct and need to fix the problem before testing again.</dd></dl> <dl><dd>Request bot status in the <a href="https://en.wiktionary.org/wiki/Wiktionary:BP" target="_blank" rel="noopener noreferrer">Beer parlour</a> if you get complaints. If entries are not marked minor by default, go to <a href="https://en.wiktionary.org/wiki/Special:Preferences" target="_blank" rel="noopener noreferrer">Special:Preferences</a>, [Editing] and check off “Mark all edits minor by default”.</dd></dl> <p class="wk-faq__question"><strong>Q:</strong> What if someone keeps posting messages on my talk page, saying I’m uploading them wrong? </p> <dl><dd><strong>A:</strong> Stop what you are doing. Ask for help on <a href="https://en.wiktionary.org/wiki/Wiktionary:ID" target="_blank" rel="noopener noreferrer">Wiktionary’s information desk</a>.</dd></dl>',
     ],
     [
-        'id'    => 'wikipedia-link',
+        'id'    => 'how-do-i-link-to-wikipedia',
         'title' => 'How do I link to Wikipedia?',
-        'items' => [
-            [
-                'q' => 'How do I link from an entry to a Wikipedia article?',
-                'a' => 'With an interwiki link: the prefix "w:" in front of the article title '
-                     . 'points at the English Wikipedia instead of this wiki, and the part after the '
-                     . 'pipe is the text the reader sees.',
-            ],
-        ],
+        'html'  => 'English <a href="https://en.wiktionary.org/wiki/Wikipedia" target="_blank" rel="noopener noreferrer">Wikipedia</a> has an article on:<b><a href="https://en.wikipedia.org/wiki/Wikipedia:How_to_edit_a_page#Links_and_URLs" target="_blank" rel="noopener noreferrer">Wikipedia:How to edit a page § Links and URLs</a></b><a href="https://en.wikipedia.org/wiki/Wikipedia:How_to_edit_a_page" target="_blank" rel="noopener noreferrer">Wikipedia </a> <p>In general, we should have terms defined locally here. But in a definition, if you need to refer to the corresponding Wikipedia entry there are three common methods: </p> <ul><li>When referencing Wikipedia <i>outside</i> of a definition, you can simply use the inter-project prefix <code>w:</code>, e.g. <code>[[w:WP:FAQ|]]</code> = <a href="https://en.wikipedia.org/wiki/WP:FAQ" target="_blank" rel="noopener noreferrer">WP:FAQ</a>, or the template <code>{{<a href="https://en.wiktionary.org/wiki/Template:w#top" target="_blank" rel="noopener noreferrer">w</a>|WP:FAQ}}</code>. Other useful interproject links to know are <code>s:</code> for linking to <a href="https://en.wikisource.org/wiki/" target="_blank" rel="noopener noreferrer">Wikisource</a> documents used for quotations, and of course you may use <code>wikt:</code> to link to Wiktionary from other sister projects. Note that interproject links do not work in redirects.</li> <li>When Wikipedia has one or more articles about a word or phrase, you can add <code>{{<a href="https://en.wiktionary.org/wiki/Template:wikipedia_inline#top" target="_blank" rel="noopener noreferrer">pedia</a>}}</code> in a “Further reading” section at the end of the entry, just before the categories:</li></ul> ===Further reading=== * {{pedia}} <dl><dd>This produces: <dl><dd><ul><li><a href="https://en.wikipedia.org/wiki/Help:FAQ" target="_blank" rel="noopener noreferrer"></a> <b><a href="https://en.wikipedia.org/wiki/Help:FAQ" target="_blank" rel="noopener noreferrer">Help:FAQ</a></b> on Wikipedia.<a href="https://en.wikipedia.org/wiki/Help:FAQ" target="_blank" rel="noopener noreferrer">Wikipedia </a></li></ul></dd></dl></dd> <dd>See <a href="https://en.wiktionary.org/wiki/Template_talk:pedia" target="_blank" rel="noopener noreferrer">Template talk:pedia</a> for more information.</dd></dl> <ul><li>You can also add the template <code>{{<a href="https://en.wiktionary.org/wiki/Template:wikipedia#top" target="_blank" rel="noopener noreferrer">wikipedia</a>}}</code> at the top of the language section, which adds a “fancy” sister project link box.</li></ul>',
     ],
     [
-        'id'    => 'blocking',
+        'id'    => 'why-do-you-block-new-editors-so-readily',
         'title' => 'Why do you block new editors so readily?',
-        'items' => [
-            [
-                'q' => 'Why do you block new editors so readily?',
-                'a' => 'Because most vandalism comes from new or anonymous accounts, so a short '
-                     . 'block is the cheapest way to stop it. Blocks are aimed at a specific '
-                     . 'pattern of edits, are usually temporary, and are not a judgement on the '
-                     . 'person; asking on the blocked user talk page is how a mistaken block is '
-                     . 'reviewed.',
-            ],
-        ],
+        'html'  => '<p>As said at the top of <a href="https://en.wiktionary.org/wiki/Help:Interacting_with_other_users" target="_blank" rel="noopener noreferrer">Help:Interacting with other users</a>, “Actions that appear destructive are either a result of someone not caring, not understanding, or not concentrating. Those who don’t care should be blocked lest they cause damage, those who don’t understand should be educated, and accidental damage should be undone.” Allowing someone who doesn’t care about Wiktionary to edit it is a waste of everyone’s time, as is giving warnings to people who will not take them on board. </p>',
     ],
     [
-        'id'    => 'prevented',
+        'id'    => 'how-and-why-was-i-prevented-from-publishing-my-changes-to-a-page',
         'title' => 'How and why was I prevented from publishing my changes to a page?',
-        'items' => [
-            [
-                'q' => 'My edit was refused - what happened?',
-                'a' => 'An abuse filter stopped it: the software matches an edit against patterns '
-                     . 'that usually mean vandalism and blocks the save before it happens. The text is '
-                     . 'kept in a log that administrators can read, so a refusal is not a verdict, and '
-                     . 'asking on the project page is how a wrong one is lifted.',
-            ],
-        ],
+        'html'  => '<p>Wiktionary uses <a href="https://www.mediawiki.org/wiki/Extension:AbuseFilter" target="_blank" rel="noopener noreferrer">abuse filters</a> (<a href="https://en.wiktionary.org/wiki/Special:AbuseFilter" target="_blank" rel="noopener noreferrer">Special:AbuseFilter</a>) to automatically identify certain edits as being probably vandalism, and prevent them from being made. Any text you try to add is saved in a log (<a href="https://en.wiktionary.org/wiki/Special:AbuseLog" target="_blank" rel="noopener noreferrer">Special:AbuseLog</a>) which administrators can access, so if you believe your edit was not vandalism, you can request at the <a href="https://en.wiktionary.org/wiki/Wiktionary:Information_desk" target="_blank" rel="noopener noreferrer">Wiktionary:Information desk</a> that an administrator look into it. </p>',
     ],
     [
-        'id'    => 'adblock',
+        'id'    => 'why-cant-i-see-words-like-ads-facebook-or-twitter-in-some-entries',
         'title' => 'Why can’t I see words like “ads”, “Facebook” or “Twitter” in some entries?',
-        'items' => [
-            [
-                'q' => 'A word is missing from an entry I am reading. Is the page broken?',
-                'a' => 'Probably not: some ad-blockers hide those words on any page, so a definition '
-                     . 'seems to stop mid-sentence. Allowlisting the site, or turning the blocker off '
-                     . 'for that page, brings the text back.',
-            ],
-        ],
+        'html'  => '<p>Some ad-blockers censor these words. For instance, with an ad-blocker turned on, you may not be able to see the word “twitter” in the first definition for the word <i><a href="https://en.wiktionary.org/wiki/%E5%91%A2%E5%96%83#Chinese" target="_blank" rel="noopener noreferrer">呢喃</a></i> (nínán)—the first definition will end with the word “to”. Or, you may not be able to see the content of the entry “<a href="https://en.wiktionary.org/wiki/ads" target="_blank" rel="noopener noreferrer">ads</a>” or “<a href="https://en.wiktionary.org/wiki/advert" target="_blank" rel="noopener noreferrer">advert</a>”. In most cases allowlisting “wiktionary.org” or temporarily disabling any ad-blockers you use will fix this but following an issue in April 2019, Wiktionary was allowlisted on a system used by major ad-blockers.<sup><a href="#cite_note-1">[1]</a></sup> If the issue persists, make a post in the <a href="https://en.wiktionary.org/wiki/Wiktionary:Grease_pit" target="_blank" rel="noopener noreferrer">Wiktionary:Grease pit</a>. </p> <ol> <li><a href="#cite_ref-1"> ^ </a> <a href="https://meta.wikimedia.org/wiki/Tech/20190404-Adblock-issue" target="_blank" rel="noopener noreferrer">meta:Tech/20190404-Adblock-issue</a> </li> </ol>',
     ],
 ];
 
@@ -468,30 +223,10 @@ require __DIR__ . '/includes/header.php';
   <section id="<?php echo $section['id']; ?>">
     <h2 class="wk-faq__topic"><?php echo wk_escape($section['title']); ?></h2>
 
-    <?php foreach ($section['items'] as $item) { ?>
-      <p class="wk-faq__question">Q: <?php echo wk_escape($item['q']); ?></p>
-      <p class="wk-faq__answer">A: <?php echo wk_escape($item['a']); ?></p>
-
-      <?php if (!empty($item['links'])) { ?>
-        <p class="wk-faq__answer">
-          See also:
-          <?php
-          /* More than one answer links to two pages (the reset flow), so the
-             labels are separated by a middot instead of running together. */
-          $linkTotal = count($item['links']);
-          foreach ($item['links'] as $n => $link) {
-          ?>
-            <?php if (!empty($link['external'])) { ?>
-              <a href="<?php echo wk_escape($link['href']); ?>"
-                 target="_blank" rel="noopener noreferrer"><?php echo wk_escape($link['label']); ?></a>
-            <?php } else { ?>
-              <a href="<?php echo wk_escape($link['href']); ?>"><?php echo wk_escape($link['label']); ?></a>
-            <?php } ?>
-            <?php if ($n < $linkTotal - 1) { ?> &middot; <?php } ?>
-          <?php } ?>
-        </p>
-      <?php } ?>
-    <?php } ?>
+    <?php /* The body is the reference page's own text, cleaned when it was
+             copied: questions are tagged so they can be styled, answers keep
+             their definition-list indent and their inline links. */ ?>
+    <?php echo $section['html']; ?>
   </section>
   <!-- ==================== /topic: <?php echo $section['title']; ?> =================== -->
 <?php } ?>
