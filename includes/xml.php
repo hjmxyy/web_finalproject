@@ -82,6 +82,20 @@ function wk_faq_sections(): array
 }
 
 /**
+ * wk_faq_language_count() - the number on the FAQ page's "N languages" button.
+ *
+ * Input : none.
+ * Output: int, the value stored in data/faq.xml as /faq/language_count.
+ *
+ * The count is page content like the questions are, so it lives in the data
+ * file rather than in faq.php.
+ */
+function wk_faq_language_count(): int
+{
+    return (int) wk_xml_load('faq.xml')->language_count;
+}
+
+/**
  * wk_item() - read one entry of data/items.xml.
  *
  * Input : $id - the item's @id, for example 'absolute_music'.
@@ -89,12 +103,12 @@ function wk_faq_sections(): array
  *         'categories', or null when no item carries that id.
  *
  * Sections keep the order of the file, which is also reading order and the
- * order of the contents box. Each one carries its heading level and number
- * because both are printed.
+ * order of the contents box. Each one carries its heading level, because the
+ * level decides whether the section prints as an h3 or as an h4.
  *
  * Nodes used: /items/item (@id), item/headword, item/language,
- *             item/language_count, item/sections/section (@id, @level, @number,
- *             @edit), section/title, section/html, item/categories/category.
+ *             item/language_count, item/sections/section (@id, @level, @edit),
+ *             section/title, section/html, item/categories/category.
  */
 function wk_item(string $id): ?array
 {
@@ -110,7 +124,6 @@ function wk_item(string $id): ?array
                 'id'     => (string) $section['id'],
                 'title'  => (string) $section->title,
                 'level'  => (int) $section['level'],
-                'number' => (string) $section['number'],
                 'edit'   => (string) $section['edit'],
                 'html'   => (string) $section->html,
             ];

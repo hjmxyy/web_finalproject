@@ -14,7 +14,6 @@
   Every section carries:
     @id     - the anchor the contents box links to,
     @level  - the heading level it is printed at (3 = h3, 4 = h4),
-    @number - the section number the reference shows in its contents box,
     @edit   - the "edit" link's section number on the live site,
     <title> - the heading text,
     <html>  - the section body, as markup inside CDATA.
@@ -35,7 +34,7 @@
     <sections>
 
       <!-- 1.1 Pronunciation: one bullet, qualifier then two IPA readings. -->
-      <section id="Pronunciation" level="3" number="1.1" edit="2">
+      <section id="Pronunciation" level="3" edit="2">
         <title>Pronunciation</title>
         <html><![CDATA[
           <ul class="wk-entry__pron">
@@ -48,7 +47,7 @@
       </section>
 
       <!-- 1.2 Noun: headword line, one sense, and the antonym under it. -->
-      <section id="Noun" level="3" number="1.2" edit="3">
+      <section id="Noun" level="3" edit="3">
         <title>Noun</title>
         <html><![CDATA[
           <p class="wk-entry__headword-line">
@@ -81,7 +80,7 @@
       </section>
 
       <!-- 1.2.1 Translations: one gloss bar, then the languages in one list. -->
-      <section id="Translations" level="4" number="1.2.1" edit="4">
+      <section id="Translations" level="4" edit="4">
         <title>Translations</title>
         <html><![CDATA[
           <details class="wk-entry__translations">
@@ -122,7 +121,7 @@
       </section>
 
       <!-- 1.3 References: the one source the sense cites. -->
-      <section id="References" level="3" number="1.3" edit="5">
+      <section id="References" level="3" edit="5">
         <title>References</title>
         <html><![CDATA[
           <ol class="wk-entry__references">

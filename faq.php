@@ -65,7 +65,7 @@ require __DIR__ . '/includes/header.php';
         <!-- The glyph lives in img/ and style.css paints it in the link colour,
              so no vector data sits in this file. -->
         <span class="wk-page-languages__icon" aria-hidden="true"></span>
-        31 languages
+        <?php echo wk_faq_language_count(); ?> languages
         <span class="wk-page-languages__chevron" aria-hidden="true"></span>
       </button>
     </div>
