@@ -1343,7 +1343,7 @@ a:focus {
    the body holds the term list only, so the add row under it stays white. */
 .wk-entry__tt-body {
     margin-top: 2px;
-    padding: 3px 3px 2px 0;
+    padding: 5px 3px 6px 0;
     background-color: var(--wk-lightyellow);
 }
 
@@ -1360,6 +1360,18 @@ a:focus {
     margin: 0;
 }
 
+/* A language that lists its own varieties hangs them under it, hollow-marked. */
+.wk-entry__tt-sub {
+    margin: 0;
+    padding-left: 1.15rem;
+    list-style: circle;
+}
+
+/* The code of the language's own wiki follows the term at four fifths size. */
+.wk-entry__tt-pos {
+    font-size: 0.8em;
+}
+
 /* "Add translation" follows the same bullet indent as the terms above it. */
 .wk-entry__tt-addlist {
     margin: 0 0 0 1.6em;
@@ -1370,6 +1382,13 @@ a:focus {
 .wk-entry__translations .wk-entry__tt-add p {
     margin: 0;
     padding: 0.05rem 0;
+}
+
+/* The fields print at the page size, so they stand as tall as the reference's. */
+.wk-entry__translations .wk-entry__tt-add input {
+    font-size: 1rem;
+    height: 1.375rem;
+    padding: 0 0.125rem;
 }
 
 /* The reference prints "More" in pure blue next to the submit button. */
