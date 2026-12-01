@@ -858,6 +858,33 @@ a:focus {
     padding-left: 0;
 }
 
+/* Derived terms prints as a term cloud: four columns across the 916px pane,
+   one column's worth of gutter between them. */
+.wk-entry__terms {
+    column-count: 4;
+    column-gap: 1em;
+    margin-top: 0.2rem;
+}
+
+/* A term stays whole, so no entry is cut in half at the foot of a column. */
+.wk-entry__terms li {
+    break-inside: avoid;
+}
+
+/* Narrower panes carry fewer columns, so the terms never crush together. */
+@media (max-width: 991.98px) {
+    .wk-entry__terms {
+        column-count: 3;
+    }
+}
+
+/* A phone gets a single column, which is what the reference falls back to. */
+@media (max-width: 575.98px) {
+    .wk-entry__terms {
+        column-count: 1;
+    }
+}
+
 /* "[ edit ]" at 13px: the brackets keep the ink, the word keeps the link blue. */
 .wk-entry__editsection {
     color: var(--wk-ink-strong);
@@ -898,6 +925,12 @@ a:focus {
 /* The headword prints bold on its line. */
 .wk-entry__headword {
     font-weight: 700;
+}
+
+/* The headword is a self-reference, so it keeps the page ink instead of the
+   link blue the reference reserves for terms that lead elsewhere. */
+.wk-entry__headword a {
+    color: var(--wk-ink-strong);
 }
 
 /* The antonym chip rides at the end of the sense line, so the fold is inline. */
