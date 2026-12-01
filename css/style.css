@@ -730,12 +730,109 @@ a:focus {
     margin-bottom: 0.15rem;
 }
 
-/* Wiki markup such as {{rfc}} keeps its code look, as on the reference. */
+/* Wiki markup such as {{rfc}} keeps its code look, as on the reference: a pale
+   box with a hairline border, not just a grey patch of background. */
 .wk-faq__body code {
     padding: 0.1rem 0.25rem;
-    background-color: #eaecf0;
+    background-color: #f8f9fa;
+    border: 1px solid #dbdde2;
     border-radius: 2px;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
     font-size: 0.875em;
+    white-space: pre-wrap;
+}
+
+/* Indented markup examples are printed as code blocks: pale panel, hairline
+   border, and the same five colours the reference's syntax highlighter uses. */
+.wk-faq__body pre {
+    margin: 0.75rem 0;
+    padding: 0.8rem 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid #dbdde2;
+    font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: #111418;
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+/* Bold markup, punctuation, template names, headings and list marks each get
+   their own ink, taken from the reference block. */
+.wk-faq__body pre .gs {
+    font-weight: 700;
+}
+
+.wk-faq__body pre .p {
+    color: #111418;
+}
+
+.wk-faq__body pre .nt {
+    color: #377e22;
+}
+
+.wk-faq__body pre .gu {
+    color: #75147c;
+    font-weight: 700;
+}
+
+.wk-faq__body pre .k {
+    color: #377e22;
+}
+
+/* Links to pages that do not exist yet are red on the reference, not blue. */
+.wk-faq__body a.new {
+    color: #bf3c2c;
+}
+
+.wk-faq__body a.new:hover {
+    color: #bf3c2c;
+}
+
+/* The sister project box the reference floats beside the Wikipedia answer. */
+.wk-faq__ipbox {
+    display: flex;
+    align-items: center;
+    float: right;
+    gap: 0.55rem;
+    width: 250px;
+    margin: 0 0 0.75rem 1rem;
+    padding: 5px;
+    background-color: #f9f9f9;
+    border: 1px solid #a2a9b1;
+    font-size: 90%;
+}
+
+.wk-faq__ipbox-logo {
+    display: flex;
+    flex: none;
+    width: 44px;
+    justify-content: center;
+}
+
+.wk-faq__ipbox-text strong {
+    font-weight: 700;
+}
+
+/* Category line under the last section, a grey box like the reference's. */
+.wk-catlinks {
+    margin-top: 1.5rem;
+    padding: 0.35rem 0.75rem;
+    background-color: #f8f9fa;
+    border: 1px solid #a2a9b1;
+    font-size: 0.875rem;
+    clear: both;
+}
+
+.wk-catlinks ul {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.wk-catlinks li {
+    display: inline;
 }
 
 /* On the reference page only the "Q:" label is bold - the question itself is
@@ -980,8 +1077,11 @@ html:has(#wk-color-dark:checked) .wk-header__menu-button {
 
 /* The article column and the contents box are white surfaces of their own, so
    they need the dark fill too - otherwise the light body text lands on white. */
-html:has(#wk-color-dark:checked) .wk-faq__body code {
+html:has(#wk-color-dark:checked) .wk-faq__body code,
+html:has(#wk-color-dark:checked) .wk-faq__body pre,
+html:has(#wk-color-dark:checked) .wk-catlinks {
     background-color: #2a2f35;
+    border-color: #54595d;
 }
 
 html:has(#wk-color-dark:checked) .wk-main {
