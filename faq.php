@@ -214,28 +214,11 @@ require __DIR__ . '/includes/header.php';
            target="_blank" rel="noopener noreferrer">View history</a>
       </span>
 
-      <!-- The short "more" menu at the end of the tab strip. It opens and closes
-           in place and its entries are inert: the menu is here to show the
-           control, so picking an entry never leaves this page. -->
-      <details class="wk-page-tabs__more">
-        <summary aria-label="More">&#8942;</summary>
-        <ul>
-          <li><button type="button">Page information</button></li>
-          <li><button type="button">What links here</button></li>
-          <li><button type="button">Permanent link</button></li>
-        </ul>
-      </details>
+      <!-- The three dots that close the tab strip. Decorative only: this clone
+           has no page information, backlink or permanent-link screen behind the
+           control, so pressing it opens nothing and goes nowhere. -->
+      <span class="wk-page-tabs__more" aria-hidden="true">&#8942;</span>
     </nav>
-
-    <script>
-      /* The "more" menu is demonstrative: an entry closes the menu and goes
-         nowhere, so the page never navigates away from the clone. */
-      document.querySelectorAll('.wk-page-tabs__more button').forEach(function (button) {
-        button.addEventListener('click', function () {
-          button.closest('details').open = false;
-        });
-      });
-    </script>
 
     <!-- The reference page carries a small bordered "Shortcut" box at the top
          right of the article, so the same box (and the same shortcut) is

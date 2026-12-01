@@ -1170,7 +1170,6 @@ html:has(#wk-color-dark:checked) body {
 html:has(#wk-color-dark:checked) .wk-header,
 html:has(#wk-color-dark:checked) .wk-header__menu-list,
 html:has(#wk-color-dark:checked) .wk-faq__shortcut,
-html:has(#wk-color-dark:checked) .wk-page-tabs__more ul,
 html:has(#wk-color-dark:checked) .wk-footer {
     background-color: #101418;
 }
@@ -1216,7 +1215,6 @@ html:has(#wk-color-dark:checked) .wk-appearance__summary {
 }
 
 html:has(#wk-color-dark:checked) .wk-header__menu-list,
-html:has(#wk-color-dark:checked) .wk-page-tabs__more ul,
 html:has(#wk-color-dark:checked) .wk-faq__shortcut {
     border-color: #54595d;
 }
@@ -1241,56 +1239,12 @@ html:has(#wk-color-dark:checked) .wk-appearance__group input:checked {
 /* =============================================================================
  * TAB STRIP: the "more" menu at the end of it
  * ========================================================================== */
+/* The three dots that close the tab strip. They are decoration only, so the
+   icon is a plain span: pressing it opens no menu and navigates nowhere. */
 .wk-page-tabs__more {
-    position: relative;
-}
-
-/* The three dots that close the tab strip: the reference sets them a touch
-   larger than the tab labels. */
-.wk-page-tabs__more summary {
-    list-style: none;
-    cursor: pointer;
     padding: 0 0.25rem;
     color: var(--wk-footer-text);
     font-size: 1.15rem;
     line-height: 1.2;
-}
-
-.wk-page-tabs__more summary::-webkit-details-marker {
-    display: none;
-}
-
-.wk-page-tabs__more ul {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    z-index: 20;
-    min-width: 11rem;
-    margin: 0;
-    padding: 0.35rem 0;
-    list-style: none;
-    background-color: #ffffff;
-    border: 1px solid #a2a9b1;
-    border-radius: 2px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-
-/* Items are buttons rather than links: the menu demonstrates the control and
-   must not navigate anywhere, so it is styled to look like the reference list. */
-.wk-page-tabs__more button {
-    display: block;
-    width: 100%;
-    padding: 0.3rem 0.75rem;
-    color: var(--wk-link);
-    background: none;
-    border: 0;
-    font-family: inherit;
-    font-size: 0.8125rem;
-    text-align: left;
-    cursor: pointer;
-}
-
-.wk-page-tabs__more button:hover {
-    background-color: #eaecf0;
-    text-decoration: underline;
+    cursor: default;
 }
