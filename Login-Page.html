@@ -4,7 +4,11 @@
 
 Group 4
 
-Members: SHI Hau Yan (25532012), HUI Ka Tung (25553258),
+Members:
+
+SHI Hau Yan (25532012)
+
+HUI Ka Tung (25553258)
 
 HUANG Kin Ming (25531056)
 
@@ -24,10 +28,14 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
     <title>Log in - Wiktionary</title>
 
-    <!-- Bootstrap Template -->
+    <!-- Bootstrap CSS Template Import -->
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous" />
+
+    <!-- Login.css linkage -->
+
+    <link rel="stylesheet" href="css/login.css" />
 
 </head>
 
@@ -35,106 +43,86 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
     <!-- Login page navigation: Different from Standard Navigaton Bar (without Search Bar and Right-nav's Preference) -->
 
-    <header class="site-header">
+    <nav class="navbar">
 
-        <nav class="site-nav d-flex flex-wrap align-items-center justify-content-between gap-3"
-            aria-label="Main navigation" \>
+        <div class="container-fluid">
 
-            <div class="nav-bar-left d-flex align-items-center gap-3">
+            <div class="nav-bar-left hstack gap-2">
 
-                <!-- Mini Sidebar with dropdown menu  -->
+                <!-- Bootstrap Menu component opens Sidebar Menu -->
 
-                <details class="nav-minisidebar">
+                <div class="nav-minisidebar">
 
-                    <summary aria-label="Open main menu">
+                    <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false"
+                        aria-label="Main menu" \>
+
+                        <!-- Logo of Minibar -->
 
                         <img src="img/menu-burger.svg" alt="" width="24" height="24" />
 
-                    </summary>
+                    </button>
 
-                    <ul class="nav-menu-links list-unstyled">
+                    <!-- Minibar Content -->
 
-                        <li><a href="index.html">Main page</a></li>
+                    <div class="menu">
 
-                        <li>
+                        <a class="menu-item" href="index.html">Main page</a>
 
-                            <a href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal">
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal" \>
 
-                                Community portal
+                            Community portal
 
-                            </a>
+                        </a>
 
-                        </li>
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Requested_entries" \>
 
-                        <li>
+                            Requested entries
 
-                            <a href="https://en.wiktionary.org/wiki/Wiktionary:Requested_entries">
+                        </a>
 
-                                Requested entries
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:RecentChanges" \>
 
-                            </a>
+                            Recent changes
 
-                        </li>
+                        </a>
 
-                        <li>
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:Random" \>
 
-                            <a href="https://en.wiktionary.org/wiki/Special:RecentChanges">
+                            Random entry
 
-                                Recent changes
+                        </a>
 
-                            </a>
+                        <a class="menu-item" href="FAQ-Page.html">Help</a>
 
-                        </li>
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Glossary" \>
 
-                        <li>
+                            Glossary
 
-                            <a href="https://en.wiktionary.org/wiki/Special:Random">
+                        </a>
 
-                                Random entry
+                        <a class="menu-item" href="Contact-Page.html">Contact us</a>
 
-                            </a>
+                        <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:SpecialPages" \>
 
-                        </li>
+                            Special pages
 
-                        <li><a href="FAQ-Page.html">Help</a></li>
+                        </a>
 
-                        <li>
+                    </div>
 
-                            <a href="https://en.wiktionary.org/wiki/Wiktionary:Glossary">
+                </div>
 
-                                Glossary
+                <!-- Logo links to Homepage -->
 
-                            </a>
+                <a class="navbar-brand nav-logo" href="index.html">
 
-                        </li>
+                    <img class="nav-logo-icon" src="img/nav_enwiktionaryIcon.svg" alt="" />
 
-                        <li><a href="Contact-Page.html">Contact us</a></li>
+                    <span class="nav-logo-words">
 
-                        <li>
+                        <img class="nav-logo-wordmark" src="img/nav_wiktionary-wordmark-en.svg" alt="Wiktionary" />
 
-                            <a href="https://en.wiktionary.org/wiki/Special:SpecialPages">
-
-                                Special pages
-
-                            </a>
-
-                        </li>
-
-                    </ul>
-
-                </details>
-
-                <!-- Logo Direct to Homepage (Index.html) -->
-
-                <a class="nav-logo d-flex align-items-center gap-2" href="index.html">
-
-                    <img src="img/nav_enwiktionaryIcon.svg" alt="" />
-
-                    <span class="nav-logo-text">
-
-                        <img src="img/nav_wiktionary-wordmark-en.svg" alt="Wiktionary" />
-
-                        <img src="img/nav_Thefreedictionary.svg" alt="The free dictionary" />
+                        <img class="nav-logo-tagline" src="img/nav_Thefreedictionary.svg" alt="The free dictionary" />
 
                     </span>
 
@@ -142,7 +130,9 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
             </div>
 
-            <div class="nav-bar-right d-flex flex-wrap align-items-center gap-3">
+            <!-- Right-Navigation -->
+
+            <div class="nav-bar-right hstack gap-2">
 
                 <a href="https://donate.wikimedia.org/">Donations</a>
 
@@ -152,113 +142,144 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
             </div>
 
-        </nav>
+        </div>
 
-    </header>
+    </nav>
 
-    <!-- Navigation End -->
+    <!-- End of navigation -->
 
     <!-- Grid: login content and Appearance area -->
 
     <div class="container-fluid">
 
-        <div class="row g-0">
+        <div class="row">
 
-            <main class="col-12 lg:col-9">
+            <div class="col-12 lg:col-9">
 
                 <div class="login-content">
 
-                    <!-- Separate Lines -->
+                    <!-- Page title -->
 
                     <h1>Log in</h1>
+
+                    <!-- Separate Lines -->
 
                     <hr />
 
                     <div class="page-tools">
 
-                        <span aria-hidden="true">⋮</span>
+                        <button class="page-tools-button" type="button" data-bs-toggle="menu"
+                            data-bs-placement="bottom-end" aria-expanded="false" aria-label="Tools menu" \>
+
+                            <img src="img/menu-dots-vertical.png" alt="" width="24" height="24" />
+
+                        </button>
+
+                        <div class="menu">
+
+                            <span class="menu-header">Tools</span>
+
+                            <hr class="menu-divider" />
+
+                            <span class="menu-text">General</span>
+
+                            <hr class="menu-divider" />
+
+                            <button class="menu-item" type="button">Upload file</button>
+
+                            <button class="menu-item" type="button">Printable version</button>
+
+                            <button class="menu-item" type="button">Get shortened URL</button>
+
+                        </div>
 
                     </div>
 
                     <hr />
 
-                    <!-- Heading End -->
+                    <!-- Language -->
 
-                    <!-- Language  -->
-
-                    <div class="login-languages">
+                    <div class="Language">
 
                         <!-- Links to corresponding Language -->
 
                         <span>Language:</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=de"
-                            \>Deutsch</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=de">Deutsch</a>
 
                         <span>| English |</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=fr"
-                            \>Français</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=fr">Français</a>
 
                         <span>|</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=es"
-                            \>Español</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=es">Español</a>
 
                         <span>|</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=it"
-                            \>Italiano</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=it">Italiano</a>
 
                         <span>|</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=nl"
-                            \>Nederlands</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=nl">Nederlands</a>
 
                         <span>|</span>
 
-                        <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=ru"
-                            \>Русский</a>
+                        <a
+                            href="https://auth.wikimedia.org/enwiktionary/wiki/Special:UserLogin?useformat=desktop&uselang=ru">Русский</a>
 
                     </div>
-
-                    <!-- Language End -->
 
                     <!-- Login form -->
 
                     <form class="login-form">
 
-                        <div class="form-field mb-3">
+                        <div class="form-field">
 
-                            <label class="form-label" for="login-username">Username</label>
+                            <!-- Username Row -->
 
-                            <input class="form-control" type="text" id="login-username" name="username"
-                                placeholder="Enter your username" autocomplete="username" required />
+                            <label class="form-label" for="loginUsername">
 
-                        </div>
+                                Username
 
-                        <div class="form-field mb-3">
+                            </label>
 
-                            <label class="form-label" for="login-password">Password</label>
-
-                            <input class="form-control" type="password" id="login-password" name="password"
-                                placeholder="Enter your password" autocomplete="current-password" required />
+                            <input class="form-control" type="text" id="loginUsername" name="username"
+                                placeholder="Enter your username" />
 
                         </div>
 
-                        <!-- Checkbox on Keep Logging -->
+                        <!-- Password Row -->
 
-                        <div class="form-field mb-3">
+                        <div class="form-field">
 
-                            <input class="check" type="checkbox" id="keep-logged-in" name="remember" />
+                            <label class="form-label" for="loginPassword">
 
-                            <label for="keep-logged-in">Keep me logged in</label>
+                                Password
+
+                            </label>
+
+                            <input class="form-control" type="password" id="loginPassword" name="password"
+                                placeholder="Enter your password" />
 
                         </div>
 
-                        <!-- Login Button -->
+                        <div class="form-field checkbox-row">
 
-                        <button class="btn-solid theme-primary w-100" type="button" \>
+                            <input class="check" type="checkbox" id="keepLoggedIn" name="remember" />
+
+                            <label for="keepLoggedIn">Keep me logged in</label>
+
+                        </div>
+
+                        <!-- Login button -->
+
+                        <button class="btn-solid theme-primary" type="button">
 
                             Log in
 
@@ -266,9 +287,9 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
                     </form>
 
-                    <!-- Login Form End -->
+                    <!-- End of login form -->
 
-                    <div class="login-links">
+                    <div class="login-wordings">
 
                         <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Logging_in">
 
@@ -276,40 +297,45 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
                         </a>
 
-                        <a href="Forget-Password.html">Forgot your password?</a>
+                        <a href="Forget-Password.html">
+
+                            Forgot your password?
+
+                        </a>
 
                     </div>
 
                     <!-- Join-Wiktionary Section after Login Form -->
 
-                    <section class="join-wiktionary">
+                    <div class="join-wiktionary">
 
-                        <h2>Don't have an account?</h2>
+                        <p>Don't have an account?</p>
 
-                        <a class="btn-outline theme-primary" href="Register-Page.html" \>
+                        <a href="Register-Page.html">Join Wiktionary</a>
 
-                            Join Wiktionary
-
-                        </a>
-
-                    </section>
-
-                    <!-- Login Section End -->
+                    </div>
 
                 </div>
 
-            </main>
+            </div>
 
             <!-- Appearance Section -->
 
-            <aside class="col-12 lg:col-3" aria-label="Appearance"></aside>
-            
+            <div class="col-12 lg:col-3"></div>
+
         </div>
-        <!-- Appearance End -->
 
     </div>
 
+    <!-- End of main layout -->
+
     <!-- Footer.php -->
+
+    <!-- Bootstrap JS bundle activates the Menu component. -->
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"
+        \></script>
 
 </body>
 
