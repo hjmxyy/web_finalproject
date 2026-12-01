@@ -444,12 +444,15 @@ a:focus {
         top: 1rem;
         /* The list starts level with the first heading, below the tab strip. */
         margin-top: 2.5rem;
-        /* Taller than a short window, so the column scrolls on its own. */
-        max-height: calc(100vh - 2rem);
+        /* Taller than a short window, so the column scrolls on its own; the 3rem
+           is the room the reference keeps under its own contents rail. */
+        max-height: calc(100vh - 3rem);
         overflow-y: auto;
         margin-bottom: 0;
-        /* 12px indent inside the 176px track: labels start at x=60. */
-        padding: 0 0 0 0.75rem;
+        /* 12px indent inside the 176px track: labels start at x=60; the 24px
+           below the last row is the room the reference leaves before the
+           scrollbar's end. */
+        padding: 0 0 1.5rem 0.75rem;
         background-color: transparent;
         border: 0;
     }
@@ -462,19 +465,15 @@ a:focus {
         /* An entry's contents keeps its own scrollbar, as the reference does, so a
        long list never runs past the window. */
     .wk-page--entry .wk-toc-panel {
-        max-height: calc(100vh - 2rem);
+        max-height: calc(100vh - 3rem);
         overflow-y: auto;
     }
 }
 
 /* The panel's own scrollbar: a thin grey thumb on the pale track the reference
    shows, rather than the platform's overlay bar that only appears while
-   scrolling. */
-.wk-page--entry .wk-toc-panel {
-    scrollbar-width: thin;
-    scrollbar-color: var(--wk-footer-rule) var(--wk-paper);
-}
-
+   scrolling. scrollbar-width is left alone on purpose, since setting it hands
+   the bar back to the platform and the pseudo-elements below stop applying. */
 .wk-page--entry .wk-toc-panel::-webkit-scrollbar {
     width: 10px;
 }
