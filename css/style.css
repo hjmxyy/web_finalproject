@@ -15,20 +15,14 @@
  * typographically identical instead of mixing two sans-serif faces.
  * -------------------------------------------------------------------------- */
 body {
-    /* The reference declares only the generic family, so it renders in the
-       system sans face; naming Arial here would set every line a few percent
-       narrower and wrap the paragraphs at different words. */
+    /* The reference names no face, so sans-serif here gives the same wrap. */
     font-family: sans-serif;
-    /* Bootstrap paints body text #212529; the reference uses #202122, which is
-       a shade darker and is the ink every other rule below inherits. */
+    /* Reference ink #202122, a shade darker than Bootstrap's #212529. */
     color: #202122;
     background-color: #ffffff;
 }
 
-/* Bootstrap underlines every link by default. The reference does the opposite -
-   link text keeps the plain blue and only gains an underline on hover - so the
-   underline is reset here for the whole site; each component below only has to
-   set its own colour and hover colour. */
+/* Links stay plain until hover, so Bootstrap's underline is reset here. */
 a {
     text-decoration: none;
 }
@@ -92,8 +86,7 @@ a:focus {
     background-color: var(--wk-footer-bg);
     border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
-    /* Arial, as on the reference footer: the local default sans-serif
-       (PingFang SC here) renders Latin text about 6% wider. */
+    /* Arial, as in the reference footer; the local sans is ~6% wider. */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
     font-size: 0.75rem;     /* 12px */
     line-height: 1.66;      /* 20px, same rhythm as the reference */
@@ -153,8 +146,7 @@ a:focus {
     text-decoration: underline;
 }
 
-/* Keyboard focus ring for every footer link, kept subtle so it does not change
-   the look; applies to the licence links and the badges as well. */
+/* Focus ring for footer links and badges, subtle so the look is unchanged. */
 .wk-footer a:focus-visible {
     outline: 1px dotted var(--wk-footer-text);
     outline-offset: 2px;
@@ -173,15 +165,13 @@ a:focus {
     margin-top: 0.6rem;
 }
 
-/* flex-basis + min-width:0 lets the legal row shrink and wrap instead of
-   pushing the buttons off the edge. */
+/* flex-basis + min-width:0 let the row shrink instead of pushing the buttons out. */
 .wk-footer__places {
     flex: 1 1 22rem;
     min-width: 0;
 }
 
-/* Button group: the <nav> is the flex item of the bottom row, and the list
-   inside it holds the two buttons side by side. */
+/* Button group: the nav sits on the bottom row, its list holds both buttons. */
 .wk-footer__icons {
     flex: 0 0 auto;
 }
@@ -193,9 +183,7 @@ a:focus {
     margin: 0;
 }
 
-/* Grey bordered "button" boxes (MediaWiki "Codex" buttons) around the two logos:
-   44px tall with 6px side padding, which is what the reference footer renders.
-   The box itself is a plain list item; the clickable part is the link inside. */
+/* Codex-style boxes: 44px tall, 6px side padding, as in the reference footer. */
 .wk-footer__icons-list > li {
     display: flex;
     align-items: center;
@@ -207,9 +195,7 @@ a:focus {
     border-radius: 2px;
 }
 
-/* Both badges are wrapped in a link: block + zero line-height keeps the image
-   off the text baseline, and the text settings below stop an image that fails
-   to load from showing as blue underlined alt text. */
+/* Badges sit in a link; block + zero line-height keeps them off the baseline. */
 .wk-footer__icons a {
     display: block;
     line-height: 0;
@@ -227,17 +213,13 @@ a:focus {
  * PAGE CONTENT (shared by the eight pages)
  * ========================================================================== */
 
-/* Page body. The <main> element carries .wk-content, so the column width and
-   the gutter live here instead of in a second wrapper element: the shared
-   footer closes </main> itself, and a page must not open extra containers. */
+/* Column width and gutter live here; the shared footer closes </main> for us. */
 .wk-main {
     background-color: #ffffff;
     padding-block: 1.5rem 2.5rem;
 }
 
-/* The reference article column is about 60rem wide on a large screen; keeping
-   the same measure stops long lines from stretching across the whole window.
-   The gutter is added outside that measure, so the text itself keeps 60rem. */
+/* 60rem measure, the reference's article width; the gutter sits outside it. */
 .wk-content {
     box-sizing: border-box;
     max-width: calc(60rem + 2 * var(--wk-gutter));
@@ -246,32 +228,23 @@ a:focus {
     min-height: 16rem;
 }
 
-/* The FAQ keeps the frame the reference uses: 48px from the window edge, a
-   176px contents column, 40px between columns, then the article, which stops at
-   916px instead of stretching. The other pages stay in the centred 60rem
-   column. */
+/* FAQ frame: 48px edge, 176px contents, 40px gap, 916px article. */
 .wk-page--faq .wk-content {
     max-width: none;
     margin-inline: 0;
 }
 
-/* Title row: the title on the left, the language count on its baseline at the
-   right, as on the reference. */
+/* Title row: title left, language count on its baseline at the right. */
 .wk-page-title-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    /* The reference rules off the title from the tab strip below it with the
-       same grey hairline it uses under the footer; the heading text itself
-       carries no border. */
+    /* Hairline under the title row, the same grey as the footer rule. */
     border-bottom: 1px solid var(--wk-footer-rule);
 }
 
-/* The translation glyph is the SVG in img/, masked rather than placed as an
-   <img>: the mask keeps the shape and lets background-color fill it with
-   currentColor, so the icon follows the link colour exactly as the reference
-   does. 20px square, the size the reference draws it at. */
+/* Glyph masked from img/ so background-color fills it with currentColor. */
 .wk-page-languages__icon {
     display: block;
     flex: none;
@@ -284,8 +257,7 @@ a:focus {
     mask: url("../img/translate-icon.svg") center / 20px 20px no-repeat;
 }
 
-/* The dropdown arrow after the label, drawn with borders so it keeps the link
-   colour and the reference's thin stroke. */
+/* Caret drawn with borders, so it takes the link colour. */
 .wk-page-languages__chevron {
     width: 7px;
     height: 7px;
@@ -295,8 +267,7 @@ a:focus {
     transform: rotate(45deg);
 }
 
-/* The language pill at the top right: bold 14px link text in a 32px tall
-   button, as the reference renders its language selector. */
+/* Language pill: 14px bold, 32px tall, as the reference renders it. */
 .wk-page-languages {
     display: inline-flex;
     flex: none;
@@ -304,8 +275,7 @@ a:focus {
     gap: 6px;
     height: 2rem;
     padding: 0 11px;
-    /* The reference lets this pill's padding hang past the text column so its
-       label ends flush with the right edge of the page. */
+    /* Padding hangs past the column so the label ends flush with the page edge. */
     margin-right: -11px;
     border-radius: 2px;
     color: var(--wk-link);
@@ -325,8 +295,7 @@ a:focus {
     text-decoration: none;
 }
 
-/* Page title: the reference sets it at 1.8rem (28.8px) in its serif face and
-   puts no rule under it - the rule belongs to the tab strip below. */
+/* Title at 1.8rem serif; the rule belongs to the tab strip, not the heading. */
 .wk-page-title {
     margin: 0;
     color: #101418;
@@ -336,8 +305,7 @@ a:focus {
     line-height: 1.375;         /* 39.6px, the reference title's line box */
 }
 
-/* Content links take the reference blue used by the footer links, not the
-   brighter blue Bootstrap sets on every anchor by default. */
+/* Reference link blue, not the brighter blue Bootstrap sets on anchors. */
 .wk-main a {
     color: var(--wk-link);
 }
@@ -347,9 +315,7 @@ a:focus {
     color: var(--wk-link-hover);
 }
 
-/* Tab strip under the page title: page tabs on the left, view tabs pushed to
-   the right by margin-left:auto on the second group. The current tab loses its
-   blue and gets a dark underline, as on the reference page. */
+/* Tab strip: page tabs left, view tabs right; the current tab loses its blue. */
 .wk-page-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -365,16 +331,14 @@ a:focus {
     gap: 1.25rem;
 }
 
-/* margin-left:auto is what separates the two groups: the view tabs sit at the
-   right end of the rule, exactly as on the reference. */
+/* margin-left:auto separates the two groups, as on the reference. */
 .wk-page-tabs__group + .wk-page-tabs__group {
     margin-left: auto;
 }
 
 .wk-page-tabs a {
     display: block;
-    /* -1px pulls the tab underline onto the rule of the strip itself, and the
-       0.4rem padding plus the 1.4 line box add up to the reference's 33px. */
+    /* -1px lands the underline on the strip rule; padding + line box give 33px. */
     margin-bottom: -1px;
     padding: 0.4rem 0 0.35rem;
     border-bottom: 2px solid transparent;
@@ -397,9 +361,7 @@ a:focus {
  * of a bold question followed by its answer; on a wide screen the contents sit
  * in a column of their own on the left, as they do on the reference.
  * -------------------------------------------------------------------------- */
-/* Narrow screens first: one column, contents as a box above the article.
-   The list goes into two columns there, so twenty topics take half the height
-   instead of pushing the article a screen and a half down. */
+/* Narrow screens: contents as a box above the article, in two columns. */
 .wk-faq__toc-panel {
     margin-bottom: 1.5rem;
     padding: 0.75rem 1rem;
@@ -412,14 +374,10 @@ a:focus {
     column-gap: 1.25rem;
 }
 
-/* Heading row of the contents box: the label, the grey fold pill beside it, and
-   the 1px hairline the reference rules the row off with. The row is the click
-   target for folding the list, so it carries the pointer cursor. */
+/* Heading row: label, fold pill, and the 1px hairline under it. */
 .wk-faq__toc-summary {
     display: block;
-    /* The rule under the row starts where the panel starts, not where the
-       label does: the row borrows the panel's 12px indent, so the label sits
-       a few pixels inside the rule the way it does on the reference. */
+    /* The rule starts at the panel edge; the label sits a few px inside it. */
     margin-left: -0.75rem;
     padding: 0 0 6px 0.3rem;
     border-bottom: 1px solid var(--wk-wash);
@@ -427,14 +385,12 @@ a:focus {
     cursor: pointer;
 }
 
-/* Chrome and Safari draw their own triangle on a <summary>; the reference has
-   no marker at all, so it is removed instead of being hidden by colour. */
+/* No triangle: the reference draws no marker at all. */
 .wk-faq__toc-summary::-webkit-details-marker {
     display: none;
 }
 
-/* The contents heading is a label, not a section title: no serif, weight 700,
-   and the 8px right margin that keeps the fold pill off the text. */
+/* A label, not a section title: 14px, weight 700, 8px before the pill. */
 .wk-faq__toc-title {
     display: inline-block;
     margin-right: 8px;
@@ -445,10 +401,7 @@ a:focus {
     line-height: 1.6;
 }
 
-/* The fold control: the 12px grey pill the reference puts after the label. It
-   reads "hide" while the list is open and "show" once it is folded; both the
-   wording and the fill come from CSS, so clicking the pill only toggles the
-   <details> and never follows a link. */
+/* The pill reads hide/show from CSS and only toggles the <details>. */
 .wk-faq__toc-toggle {
     display: inline-block;
     padding: 4px 8px;
@@ -468,24 +421,17 @@ a:focus {
     content: "show";
 }
 
-/* The summary row is the heading plus the small grey hide/show button that the
-   reference puts beside it; style.css writes that label, so the control needs
-   no script of its own. */
-/* Two columns from 992px up, the width at which the sidebar still leaves the
-   article a readable measure. The sidebar stays in view while the article
-   scrolls, which is what the reference does. */
+/* Two columns from 992px; the sidebar stays in view while the article scrolls. */
 @media (min-width: 992px) {
     .wk-faq {
         display: grid;
-        /* 176px + 40px + a 916px article = the reference frame, measured at
-           1444px wide. */
+        /* 176px + 40px + 916px article, measured on the reference at 1444px. */
         grid-template-columns: 11rem minmax(0, 57.25rem);
         column-gap: 2.5rem;
         align-items: start;
     }
 
-        /* The reference sets its 48px page gutter at this width; the clamp used by
-       the other pages would give 43px here. */
+    /* The reference uses a 48px gutter here; the clamp would give 43px. */
     .wk-page--faq .wk-content {
         padding-inline: 3rem;
     }
@@ -493,44 +439,33 @@ a:focus {
     .wk-faq__toc-panel {
         position: sticky;
         top: 1rem;
-        /* The reference indents the contents column by 12px inside its 176px
-           track: the labels start at x=60, not on the panel edge. */
-        /* The reference starts the contents list level with the first section
-           heading, i.e. below the title and the tab strip, not beside the title. */
+        /* The list starts level with the first heading, below the tab strip. */
         margin-top: 2.5rem;
-        /* Twenty topics are taller than a short window, so the column scrolls
-           on its own instead of running off the bottom of the screen. */
+        /* Taller than a short window, so the column scrolls on its own. */
         max-height: calc(100vh - 2rem);
         overflow-y: auto;
         margin-bottom: 0;
+        /* 12px indent inside the 176px track: labels start at x=60. */
         padding: 0 0 0 0.75rem;
         background-color: transparent;
         border: 0;
     }
 
-    /* One column again in the sidebar: it is narrow, and the two-column trick
-       above is only there to shorten the box on a phone. */
+    /* One column again: the split above only shortens the box on a phone. */
     .wk-faq__toc {
         columns: 1;
     }
 }
 
-/* From 1200px the layout gains a third, empty track: the reference puts its
-   appearance panel there, which is being built by another member, so the track
-   is kept empty and the article closes on the reference's right edge. */
+/* A third, empty track from 1200px, where the reference puts its panel. */
 @media (min-width: 1200px) {
     .wk-faq {
-        /* The article takes whatever the left column leaves, so it ends on the
-           same right edge as the reference (x=1165) instead of stopping early
-           inside a fixed track. */
+        /* The article fills the rest and ends on the reference's right edge. */
         grid-template-columns: 11rem minmax(0, 1fr) 11rem;
         column-gap: 2.5rem 2.25rem;
     }
 }
-/* The reference puts the shortcut in a small bordered box at the top right,
-   so it can be read before the first answer scrolls into view. */
-/* The shortcut plate the reference floats at the top right: bold 13.33px text
-   on a pale fill, centred, with the shortcut itself in a small code frame. */
+/* Shortcut plate: a bordered box at the top right, 13.33px bold on a pale fill. */
 .wk-faq__shortcut {
     float: right;
     clear: both;
@@ -545,8 +480,7 @@ a:focus {
     text-align: center;
 }
 
-/* Scoped through the body wrapper so it outranks the general inline-code rule,
-   which would otherwise print the chip at the body size with 0.1em padding. */
+/* Scoped to outrank the general inline-code rule. */
 .wk-faq__body .wk-faq__shortcut code {
     padding: 1px 4px;
     background-color: #f8f9fa;
@@ -563,8 +497,7 @@ a:focus {
     font-weight: 700;
 }
 
-/* Its label is a link, as on the reference; it keeps the dark ink and the
-   weight of a heading rather than turning link blue. */
+/* The group label is a link but keeps the ink and the weight. */
 .wk-faq__toc-group a {
     color: inherit;
     text-decoration: none;
@@ -584,21 +517,18 @@ a:focus {
 
 .wk-faq__toc a {
     display: block;
-    /* 20px line box plus 6px above and below is the 32px row the reference
-       measures for a contents link. */
+    /* 20px line box + 6px each side = the reference's 32px row. */
     padding: 0.375rem 0;
 }
 
-/* The article sets its own base size; keeping it on the wrapper means every
-   line inside inherits it instead of Bootstrap's 14px body copy. */
+/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. */
 .wk-faq__body {
     font-size: 1rem;
-    /* 16px on a 26px line, the reference's body rhythm; blocks that hold the
-       text (dl, ul, div) inherit it instead of Bootstrap's 24px. */
+    /* 16px on a 26px line; dl, ul and div inherit it, not Bootstrap's 24px. */
     line-height: 1.625;
 }
 
-/* Body copy matches the reference: 16px on a 26px line, not 14px. */
+/* Body copy at 16px on a 26px line, not 14px. */
 .wk-faq__question,
 .wk-faq__answer,
 .wk-faq__body p,
@@ -609,10 +539,7 @@ a:focus {
     line-height: 1.625;
 }
 
-/* Paragraph and list rhythm copied from the reference, which gives a
-   paragraph 8px above and 16px below, pulls the following definition list up
-   by 8px, and keeps list items almost touching. Bootstrap's reboot zeroes all
-   of this, so the numbers are set back here. */
+/* Paragraph 8px/16px rhythm and tight list items; Bootstrap zeroes these. */
 .wk-faq__body p {
     margin: 0.5rem 0 1rem;
 }
@@ -635,40 +562,36 @@ a:focus {
     margin-bottom: 0.1rem;
 }
 
-/* Wiki markup such as {{rfc}} keeps its code look, as on the reference: a pale
-   box with a hairline border, not just a grey patch of background. */
+/* Wiki markup keeps its code box, as on the reference. */
 .wk-faq__body code {
     padding: 0.1rem 0.25rem;
     background-color: #f8f9fa;
     border: 1px solid #dbdde2;
     border-radius: 2px;
-    /* Bootstrap tints inline code pink and italicises it; the reference prints
-       it in the darker heading ink on the same pale panel. */
+    /* Reference prints inline code in the heading ink on a pale panel. */
     color: #101418;
     font-family: monospace;
-    /* The reference keeps inline code at the body size and only swaps the
-       face, so the line box stays 26px. */
+    /* Body size and a 26px line box; only the face changes. */
     font-size: 1em;
     font-style: normal;
     font-weight: inherit;
     white-space: pre-wrap;
 }
 
-/* A term quoted in Han script (呢喃) prints 20% larger on the reference. */
+/* Han-script terms (呢喃) print 20% larger. */
 .wk-faq__body .wk-hani {
     font-size: 1.2em;
     font-style: normal;
     line-height: 1;
 }
 
-/* Indented markup examples are printed as code blocks: pale panel, hairline
-   border, and the same five colours the reference's syntax highlighter uses. */
+/* Code blocks: pale panel, hairline border, the same five inks. */
 .wk-faq__body pre {
     margin: 0.75rem 0;
     padding: 0.8rem 1rem;
     background-color: #f8f9fa;
     border: 1px solid #dbdde2;
-    /* The reference prints code blocks at the body size, not smaller. */
+    /* Code blocks at body size, not smaller. */
     font-family: monospace;
     font-size: 1em;
     line-height: 1.3;       /* 20.8px, the line box the reference blocks use */
@@ -677,21 +600,19 @@ a:focus {
     tab-size: 4;
 }
 
-/* The footnote marker is 13.33px on the reference on a single line box. */
+/* Footnote marker: 13.33px on a single line box. */
 .wk-faq__body sup {
     font-size: 0.8333em;
     line-height: 1;
 }
 
-/* <b> inside already-bold text (the shortcut chip, the sister-project box)
-   stays at 700 instead of climbing to 900. */
+/* <b> inside bold text stays 700 instead of 900. */
 .wk-faq__body b,
 .wk-faq__body strong {
     font-weight: 700;
 }
 
-/* Bold markup, punctuation, template names, headings and list marks each get
-   their own ink, taken from the reference block. */
+/* Each token type takes its own ink from the reference block. */
 .wk-faq__body pre .gs {
     font-weight: 700;
 }
@@ -714,8 +635,7 @@ a:focus {
     color: #008000;
 }
 
-/* A link that leaves the wiki carries the small arrow the reference appends
-   to external links. */
+/* External links carry the reference's small arrow. */
 .wk-faq__body a.external::after {
     content: "\2197";
     margin-left: 0.15em;
@@ -723,7 +643,7 @@ a:focus {
     vertical-align: 0.35em;
 }
 
-/* Links to pages that do not exist yet are red on the reference, not blue. */
+/* Red links: pages that do not exist yet. */
 .wk-faq__body a.new {
     color: #bf3c2c;
 }
@@ -732,9 +652,7 @@ a:focus {
     color: #bf3c2c;
 }
 
-/* The sister project box the reference floats beside the Wikipedia answer. */
-/* The sister-project box the reference floats in the Wikipedia answer: a
-   250px column of 90% text with the logo on the left, centred vertically. */
+/* Sister box: 250px column, 90% text, logo centred on the left. */
 .wk-faq__ipbox {
     display: flex;
     align-items: center;
@@ -767,21 +685,20 @@ a:focus {
     margin-left: 0.55em;
 }
 
-/* The article name sits indented under the sentence and is set bold. */
+/* Article name indented under the sentence and set bold. */
 .wk-faq__ipbox-article {
     margin-left: 10px;
     font-weight: 700;
 }
 
-/* The small project logo the reference puts inline before a sister-project
-   link, aligned to the middle of the line. */
+/* Project logo before a sister link, aligned to the middle of the line. */
 .wk-inline-icon {
     width: 15px;
     height: 14px;
     vertical-align: middle;
 }
 
-/* Category line under the last section, a grey box like the reference's. */
+/* Category box, grey like the reference's. */
 .wk-catlinks {
     margin-top: 1rem;
     padding: 5px;
@@ -802,8 +719,7 @@ a:focus {
     display: inline;
 }
 
-/* On the reference page only the "Q:" label is bold - the question itself is
-   ordinary body text - so the weight lives on the <strong> inside the line. */
+/* Only the Q: label is bold; the question stays body text. */
 .wk-faq__question {
     margin: 0.5rem 0 0.5rem;
     font-weight: normal;
@@ -819,14 +735,9 @@ a:focus {
     margin: 0 0 0.5rem 1.6em;
 }
 
-/* Topic heading: 24px serif with the 1px rule and 4px gap under it that the
-   reference draws under every section heading. */
+/* Topic heading: 24px serif, 1px rule and 4px gap under it. */
 .wk-faq__topic {
-    /* 26px above.  The reference shows 23px, but its heading box is 27px tall
-       against our 33px, and a few of its sections run a line longer than ours
-       through line wrapping we do not control.  26 is the value that keeps
-       every heading within 40px of the reference down a 9000px page; 20 and 28
-       were both measured and drift further. */
+    /* 26px above; measured so every heading stays within 40px of the reference. */
     margin: 1.625rem 0 0.375rem;
     padding-bottom: 0.25rem;
     border-bottom: 1px solid var(--wk-footer-rule);
@@ -843,21 +754,13 @@ a:focus {
  * so our layout and the CDN build change at the same widths.
  * ========================================================================== */
 @media (max-width: 767.98px) {
-    /* On tablets the search field drops to its own line and takes the full
-       width, because side by side it would squeeze the account links.
-       flex-basis:auto plus min-width:0 lets it shrink with the row instead of
-       forcing the header wider than the viewport (that caused a horizontal
-       scrollbar on a phone). */
-                /* Smaller wordmark and menu glyph: with the full-size ones the logo row ran
-       out of room and pushed the account links onto a row of their own. */
-                    /* A 12px gap instead of 20px: menu, logo and the account links measure 339px
-       with it, which is what a 375px phone leaves inside the page gutter. */
-        /* Tighter gaps so logo, account links and search all fit on one phone row. */
-        /* A floated box would squeeze the answers on a narrow screen, so the
-       shortcut becomes an ordinary block above the text. */
+    /* On tablets the search takes its own row; min-width:0 keeps it from overflowing. */
+                /* Smaller wordmark and menu glyph, so the row keeps its room. */
+                    /* 12px gap: the row measures 339px, what a 375px phone leaves. */
+        /* Tighter gaps so logo, links and search fit one phone row. */
+        /* A floated box would squeeze the answers, so it becomes a block. */
     .wk-faq__shortcut {
-        /* inline-block keeps the box as wide as its text on a phone, instead of
-           stretching a full-width panel down the page. */
+        /* inline-block keeps the box as wide as its text on a phone. */
         float: none;
         display: inline-block;
         max-width: 100%;
@@ -886,7 +789,7 @@ a:focus {
         margin-top: 0.6rem;
     }
 
-    /* Page title one step smaller, so "Help:FAQ" stays on one line. */
+    /* One step smaller so Help:FAQ stays on one line. */
     .wk-page-title {
         font-size: 1.5em;
     }
@@ -895,10 +798,7 @@ a:focus {
 /* =============================================================================
  * TAB STRIP: the "more" menu at the end of it
  * ========================================================================== */
-/* The three dots that close the tab strip: a button that reacts to the pointer
-   but opens no menu and navigates nowhere.  The dots are drawn rather than set
-   as the ⋮ character: the reference prints them 3x3px on a 6px pitch, which no
-   font renders at this size. */
+/* A button with no menu; the dots are drawn because no font sets 3x3px. */
 .wk-page-tabs__more {
     display: flex;
     align-items: center;
@@ -916,7 +816,7 @@ a:focus {
     cursor: pointer;
 }
 
-/* Three stacked squares: 3px each on a 6px pitch, so the icon is 15px tall. */
+/* Three 3px squares on a 6px pitch, 15px tall. */
 .wk-page-tabs__more::before {
     content: "";
     width: 3px;
