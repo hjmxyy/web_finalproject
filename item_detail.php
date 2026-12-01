@@ -83,8 +83,10 @@ require __DIR__ . '/includes/header.php';
       <p class="wk-toc-group"><a href="#top">Beginning</a></p>
       <ul class="wk-toc-list">
         <li>
-          <a href="#<?php echo wk_escape($entry['language']); ?>"><span
-            class="wk-toc-caret" aria-hidden="true"></span><?php
+          <a href="#<?php echo wk_escape($entry['language']); ?>"><svg
+            class="wk-toc-caret" viewBox="0 0 8 8" width="8" height="8"
+            aria-hidden="true" focusable="false"><path d="M1 2.5 4 5.5 7 2.5"
+            fill="none" stroke="currentColor" stroke-width="1.5" /></svg><?php
             echo wk_escape($entry['language']);
           ?></a>
           <ul class="wk-toc-list">

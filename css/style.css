@@ -410,9 +410,9 @@ a:focus {
 /* Heading row: label, fold pill, and the 1px hairline under it. */
 .wk-toc-summary {
     display: block;
-    /* The rule starts at the panel edge; the label sits a few px inside it. */
-    margin-left: -0.75rem;
-    padding: 0 0 6px 0.3rem;
+    /* The rule runs from the label's left edge to the panel edge, as on the
+       reference; the padding below leaves the same 6px gap before it. */
+    padding: 0 0 6px;
     border-bottom: 1px solid var(--wk-wash);
     list-style: none;
     cursor: pointer;
@@ -489,6 +489,14 @@ a:focus {
     /* One column again: the split above only shortens the box on a phone. */
     .wk-toc-box > .wk-toc-list {
         columns: 1;
+    }
+
+    /* An entry's contents is a handful of rows, so it never needs a scrollbar
+       of its own; without one the parent row's caret may hang in the left
+       margin, level with the label, as the reference draws it. */
+    .wk-page--entry .wk-toc-panel {
+        max-height: none;
+        overflow: visible;
     }
 }
 
@@ -1186,20 +1194,20 @@ a:focus {
     margin-right: 0.25rem;
 }
 
-/* Contents box: a subsection indents one step under its parent heading. */
+/* Contents box: a subsection indents one step, 12px, under its parent row. */
 .wk-toc-list .wk-toc-list {
-    padding-left: 0.6875rem;
+    padding-left: 0.75rem;
 }
 
-/* Caret before a contents entry that has subsections, drawn with borders. */
+/* Caret before a contents entry that has subsections: a chevron drawn inline
+   in the page, hung in the left margin so the label stays flush with the rows
+   above it, and inked like the body text the reference paints it with. */
 .wk-toc-caret {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 0.35rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: rotate(45deg) translateY(-1px);
+    width: 8px;
+    height: 8px;
+    margin: 0 8px 0 -16px;
+    color: var(--wk-ink);
+    vertical-align: -0.5px;
 }
 
 /* =============================================================================
