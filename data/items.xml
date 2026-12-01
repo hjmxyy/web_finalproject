@@ -39,7 +39,7 @@
         <title>Pronunciation</title>
         <html><![CDATA[
           <ul class="wk-entry__pron">
-            <li><span class="wk-entry__qualifier">(US)</span>
+            <li><span class="wk-entry__qualifier">(<a href="https://en.wiktionary.org/wiki/American_English">US</a>)</span>
               <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
               <span class="wk-entry__ipa">/ˈæb.səˌlut ˈmju.sɪk/</span>,
               <span class="wk-entry__ipa">/ˌæb.səˈljut ˈmju.sɪk/</span></li>
@@ -58,13 +58,13 @@
           </p>
 
           <ol class="wk-entry__senses">
-            <li><a href="https://en.wiktionary.org/wiki/instrumental">Instrumental</a>
-              <a href="https://en.wiktionary.org/wiki/music">music</a> having an
-              <a href="https://en.wiktionary.org/wiki/intellectual">intellectual</a> and
-              <a href="https://en.wiktionary.org/wiki/affective">affective</a> content, which
-              depends solely on its <a href="https://en.wiktionary.org/wiki/rhythmic">rhythmic</a>,
-              <a href="https://en.wiktionary.org/wiki/melodic">melodic</a>, and
-              <a href="https://en.wiktionary.org/wiki/contrapuntal">contrapuntal</a>
+            <li><a href="https://en.wiktionary.org/wiki/instrumental#English">Instrumental</a>
+              <a href="https://en.wiktionary.org/wiki/music#English">music</a> having an
+              <a href="https://en.wiktionary.org/wiki/intellectual#English">intellectual</a> and
+              <a href="https://en.wiktionary.org/wiki/affective#English">affective</a> content, which
+              depends solely on its <a href="https://en.wiktionary.org/wiki/rhythmic#English">rhythmic</a>,
+              <a href="https://en.wiktionary.org/wiki/melodic#English">melodic</a>, and
+              <a href="https://en.wiktionary.org/wiki/contrapuntal#English">contrapuntal</a>
               structure.<sup class="wk-entry__refmark" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
 
               <!-- The reference folds the antonym line behind a small chip that
@@ -96,9 +96,9 @@
                   <a href="https://en.wiktionary.org/wiki/absolute_musiek#Afrikaans">absolute musiek</a>,
                   <a href="https://en.wiktionary.org/wiki/abstrakte_musiek#Afrikaans">abstrakte musiek</a></li>
                 <li>Dutch:
-                  <a class="new" href="https://en.wiktionary.org/wiki/abstracte_muziek">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
+                  <a class="new" href="https://en.wiktionary.org/w/index.php?title=abstracte_muziek&amp;action=edit&amp;redlink=1">abstracte muziek</a><abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
                 <li>German:
-                  <a class="new" href="https://en.wiktionary.org/wiki/absolute_Musik">absolute Musik</a>
+                  <a class="new" href="https://en.wiktionary.org/w/index.php?title=absolute_Musik&amp;action=edit&amp;redlink=1">absolute Musik</a>
                   <a class="external" href="https://de.wiktionary.org/wiki/absolute_Musik">(de)</a><abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
                 <li>Portuguese:
                   <a href="https://en.wiktionary.org/wiki/m%C3%BAsica_absoluta#Portuguese">música absoluta</a>

@@ -131,10 +131,10 @@ require __DIR__ . '/includes/header.php';
         <a class="is-active" href="item_detail.php?id=<?php echo wk_escape($entry['id']); ?>"
            aria-current="page">Entry</a>
         <!-- class="new": the reference has no talk page for this entry either. -->
-        <a class="new" href="https://en.wiktionary.org/wiki/Talk:<?php echo $entryPath; ?>"
-           target="_blank" rel="noopener noreferrer">Discussion</a>
-        <a class="new" href="https://en.wiktionary.org/wiki/Citations:<?php echo $entryPath; ?>"
-           target="_blank" rel="noopener noreferrer">Citations</a>
+        <a class="new" target="_blank" rel="noopener noreferrer"
+           href="https://en.wiktionary.org/w/index.php?title=Talk:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Discussion</a>
+        <a class="new" target="_blank" rel="noopener noreferrer"
+           href="https://en.wiktionary.org/w/index.php?title=Citations:<?php echo $entryPath; ?>&amp;action=edit&amp;redlink=1">Citations</a>
       </span>
       <span class="wk-page-tabs__group">
         <a class="is-active" href="item_detail.php?id=<?php echo wk_escape($entry['id']); ?>"

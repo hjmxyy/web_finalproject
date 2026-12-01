@@ -824,11 +824,12 @@ a:focus {
 /* "[ edit ]" at 13px: the brackets keep the ink, the word keeps the link blue. */
 .wk-entry__editsection {
     color: var(--wk-ink-strong);
-    font-size: 0.8125rem;
+    font-size: 13px;
 }
 
 .wk-entry__editsection a {
     margin: 0 0.15rem;
+    font-size: 1em;
 }
 
 /* Pronunciation: the qualifier and the region are plainer than the terms. */
@@ -836,8 +837,11 @@ a:focus {
     color: var(--wk-footer-text);
 }
 
-/* IPA is set as printed, so it must not wrap inside a reading. */
+/* IPA is set as printed, so it must not wrap inside a reading. The reference
+   prints it 1.1x in Gentium, falling back to the sans stack. */
 .wk-entry__ipa {
+    font-family: Gentium, "Charis SIL", "Doulos SIL", sans-serif;
+    font-size: 1.1em;
     white-space: nowrap;
 }
 
@@ -862,7 +866,7 @@ a:focus {
     /* 8px after the citation marker, as the reference spaces it. */
     margin-left: 0.5rem;
     color: var(--wk-footer-text);
-    font-size: 0.8125rem;
+    font-size: 0.8333em;
     list-style: none;
     cursor: pointer;
 }
@@ -944,7 +948,7 @@ a:focus {
 /* The reference prints a small "±" before the gloss: the fold mark of the box. */
 .wk-entry__gloss-mark {
     margin-right: 0.1rem;
-    font-weight: 400;
+    color: var(--wk-accent);
 }
 
 /* "[show]"/"[hide]" with a caret, the pair the reference prints on the right. */
@@ -953,7 +957,7 @@ a:focus {
     flex: none;
     align-items: center;
     margin-left: 1rem;
-    font-size: 0.8125rem;
+    font-size: 0.8333em;
     font-weight: 400;
 }
 
@@ -993,7 +997,12 @@ a:focus {
     text-align: center;
 }
 
-/* The reference prints the sister-project links bare, without the arrow. */
+/* The reference prints the sister-project links bare and one shade darker. */
+.wk-entry__tt-list a.external {
+    color: #2f445c;
+    font-size: 0.8em;
+}
+
 .wk-entry__tt-list a.external::after {
     content: none;
 }
