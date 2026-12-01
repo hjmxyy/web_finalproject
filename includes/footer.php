@@ -19,7 +19,7 @@ $footerLegalLinks = [
     ['label' => 'Privacy policy',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Privacy_policy'],
     ['label' => 'About Wiktionary',
-     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:Welcome,_newcomers'],
+     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:About'],
     ['label' => 'Disclaimers',
      'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:General_disclaimer'],
     ['label' => 'Legal & safety contacts',
@@ -33,8 +33,12 @@ $footerLegalLinks = [
      'href'  => 'https://stats.wikimedia.org/#/en.wiktionary.org'],
     ['label' => 'Cookie statement',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Cookie_statement'],
+    /* The reference's "Mobile view" flips the same page to its mobile skin
+       rather than opening another article, so this points at the same toggle
+       for the page the clone was built from. */
     ['label' => 'Mobile view',
-     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:Main_Page'],
+     'href'  => 'https://en.wiktionary.org/w/index.php?title=Help:FAQ'
+              . '&mobileaction=toggle_view_mobile'],
 ];
 ?>
 

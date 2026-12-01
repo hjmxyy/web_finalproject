@@ -20,7 +20,8 @@ require_once __DIR__ . '/helpers.php';
 /* Defaults, so a page that forgets to set them still renders sensibly. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
-/* Optional class on <body class="<?php echo wk_escape($bodyClass); ?>">, used by a page that needs its own frame (the FAQ
+/* Optional class on <!-- The body carries the page-top id the contents panel points back to. -->
+<body id="top" class="<?php echo wk_escape($bodyClass); ?>">, used by a page that needs its own frame (the FAQ
    widens the column to fit its contents sidebar). */
 $bodyClass  = $bodyClass  ?? '';
 
@@ -52,7 +53,8 @@ $siteNav = [
   <!-- Our own stylesheet, loaded after Bootstrap so it can override it. -->
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="<?php echo wk_escape($bodyClass); ?>">
+<!-- The body carries the page-top id the contents panel points back to. -->
+<body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
 <!-- ============================ SITE HEADER ============================= -->
 <header class="wk-header">
