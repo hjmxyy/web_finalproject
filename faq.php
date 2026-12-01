@@ -214,10 +214,11 @@ require __DIR__ . '/includes/header.php';
            target="_blank" rel="noopener noreferrer">View history</a>
       </span>
 
-      <!-- The three dots that close the tab strip. Decorative only: this clone
-           has no page information, backlink or permanent-link screen behind the
-           control, so pressing it opens nothing and goes nowhere. -->
-      <span class="wk-page-tabs__more" aria-hidden="true">&#8942;</span>
+      <!-- The three dots that close the tab strip. A real button, so it takes
+           focus and shows its hover state, but this clone has no page
+           information, backlink or permanent-link screen behind it: pressing it
+           opens no menu and goes nowhere. -->
+      <button class="wk-page-tabs__more" type="button" aria-label="More">&#8942;</button>
     </nav>
 
     <!-- The reference page carries a small bordered "Shortcut" box at the top
