@@ -892,6 +892,37 @@ a:focus {
     padding-left: 0;
 }
 
+/* The literature references print as a bulleted list inset one step, 25.6px,
+   and the footnotes below it keep the numbered inset of 51.2px. */
+.wk-page--entry .wk-article .wk-entry__refs {
+    margin: 0.3rem 0 0 1.6em;
+    padding-left: 0;
+    list-style: disc outside;
+}
+
+/* Each literature line keeps a hair of space under it. */
+.wk-page--entry .wk-article .wk-entry__refs li {
+    margin-bottom: 0.1rem;
+}
+
+/* The footnote list lines its number up under the bullets' text, not the dot. */
+.wk-page--entry .wk-article .wk-entry__refnotes {
+    margin: 0.3rem 0 0 3.2em;
+}
+
+/* The paywall mark sits after the dictionary name at 8 by 13px, centred on
+   the line, the size the reference gives it. */
+.wk-entry__lock img {
+    width: 8px;
+    height: 13px;
+    vertical-align: middle;
+}
+
+/* Brackets around an elided subtitle stand upright inside the italic title. */
+.wk-entry__bracket {
+    font-style: normal;
+}
+
 /* A form-of sense ("alternative form of …") reads as one italic phrase, except
    the linked word it points at, which the reference keeps upright and blue. */
 .wk-entry__formof {

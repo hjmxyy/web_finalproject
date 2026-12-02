@@ -967,16 +967,22 @@
           <section id="References" level="3" edit="12">
             <title>References</title>
             <html><![CDATA[
-              <ol class="wk-entry__references">
+              <ul class="wk-entry__refs">
                 <li><a class="extiw" href="https://en.wikipedia.org/wiki/William_Dwight_Whitney">William Dwight Whitney</a>,
                   <a class="extiw" href="https://en.wikipedia.org/wiki/Benjamin_Eli_Smith">Benjamin Eli Smith</a>, editors (1895–1910),
-                  “music”, in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Century_Dictionary">The Century Dictionary</a></cite>, New York, N.Y.:
-                  <a class="extiw" href="https://en.wikipedia.org/wiki/The_Century_Company">The Century Co.</a></li>
+                  “<a class="external" href="https://server-66-113-234-189.da.direct/century-dictionary.com/html/wnph-chw.php?query=music&type=dicts">music</a>”,
+                  in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Century_Dictionary">The Century Dictionary</a>
+                    <span class="wk-entry__bracket">[</span><span title="An Encyclopedic Lexicon of the English Language">…</span><span class="wk-entry__bracket">]</span></cite>,
+                  New York, N.Y.: <a class="extiw" href="https://en.wikipedia.org/wiki/The_Century_Company">The Century Co.</a>,
+                  <small><a class="external" href="https://search.worldcat.org/title/222373761">→OCLC</a></small>.</li>
                 <li>“<a href="https://www.onelook.com/?w=music">music</a>”, in
                   <cite>OneLook Dictionary Search</cite>.</li>
+              </ul>
+
+              <ol class="wk-entry__refnotes">
                 <li id="cite_note-1"><a class="wk-entry__backlink" href="#cite_ref-1">^</a>
                   “<a class="external" href="https://doi.org/10.1093/OED/7569208909">music, <i>n.</i> and <i>adj.</i></a>”,
-                  in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Oxford_English_Dictionary#Electronic_versions">OED Online</a></cite>,
+                  in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Oxford_English_Dictionary#Electronic_versions">OED Online</a> <span class="wk-entry__lock"><img src="img/lock-red.svg" alt="Paid subscription required" width="8" height="13"></span></cite>,
                   Oxford: <a class="extiw" href="https://en.wikipedia.org/wiki/Oxford_University_Press">Oxford University Press</a>,
                   launched 2000.</li>
               </ol>
