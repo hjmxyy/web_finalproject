@@ -1231,13 +1231,22 @@ a:focus {
     background-color: #ffffe0;
 }
 
-/* The language picker the reference prints over the list: 12.92px, centred,
-   nine pixels under the bar, with the list starting straight after it. */
-.wk-page--entry .wk-article p.wk-entry__tbc-pref {
-    margin: 9px 0 0;
+/* The language picker row the reference prints over every panel: 12.92px,
+   centred, on plain white so it reads as a band above the washed body. The
+   brackets stay ink, only the words carry the link blue. */
+.wk-page--entry .wk-article p.wk-entry__tt-pref {
+    margin: 0;
+    padding: 3px 0;
+    background-color: #fff;
     text-align: center;
     font-size: 0.85em;
+    line-height: 1.5;
+    color: var(--wk-ink);
+}
+
+.wk-page--entry .wk-article .wk-entry__tt-pref-button {
     color: var(--wk-accent);
+    cursor: pointer;
 }
 
 /* The list the last row folds away: two balanced columns 380px wide with a
