@@ -1208,9 +1208,15 @@ a:focus {
     background-color: var(--wk-check-bg);
 }
 
+/* Every entry waiting for a check sits on the pale green the reference gives
+   the whole phrase, so the list reads as a run of marked chips. */
+.wk-entry__ttbc {
+    background-color: var(--wk-check-bg);
+}
+
 /* The "(please verify)" mark and the citation mark ride above the line at
    12.67px, the way the reference sets them, rather than on the baseline. */
-.wk-entry__ttbc,
+.wk-entry__ttbc-mark,
 .wk-entry__reference {
     position: static;
     top: 0;
@@ -1219,10 +1225,71 @@ a:focus {
     vertical-align: super;
 }
 
-/* The list the last row folds away: one language a line. */
-.wk-entry__tbc {
-    margin: 0.25rem 0 0;
-    padding: 0 0 0.5rem 1.6rem;
+/* The last box prints its list on the pale yellow the reference washes the
+   panel with, under the same grey bar as its neighbours. */
+.wk-entry__translations--tbc {
+    background-color: #ffffe0;
+}
+
+/* The language picker the reference prints over the list: 12.92px, centred,
+   nine pixels under the bar, with the list starting straight after it. */
+.wk-page--entry .wk-article p.wk-entry__tbc-pref {
+    margin: 9px 0 0;
+    text-align: center;
+    font-size: 0.85em;
+    color: var(--wk-accent);
+}
+
+/* The list the last row folds away: two balanced columns 380px wide with a
+   20px gutter, each language a bullet, as the reference flows it. The page
+   prefix outranks the generic article-list indent above. */
+.wk-page--entry .wk-article ul.wk-entry__tbc {
+    margin: 4.56px 3px 0 27px;
+    padding: 0;
+    column-width: 380px;
+    column-gap: 20px;
+    list-style: disc outside;
+}
+
+/* Rows clear each other by the reference's 1.52px only, and a row with a
+   second script under it stays whole: it never splits across the gutter. */
+.wk-page--entry .wk-article .wk-entry__tbc > li {
+    margin: 0 0 1.52px;
+    break-inside: avoid;
+}
+
+/* The deeper rows (a language with two scripts) step in 40px, unbulleted. */
+.wk-page--entry .wk-article .wk-entry__tbc-sub {
+    margin: 0 0 0 40px;
+}
+
+.wk-page--entry .wk-article .wk-entry__tbc-sub dd {
+    margin: 0;
+}
+
+/* A term with no entry of its own prints the reference's red. */
+.wk-entry__tbc a.new {
+    color: var(--wk-red-link);
+}
+
+/* Genders and noun classes print italic, their abbrs carrying the dotted
+   underline that spells out the title; the source already prints a space
+   before them, so the shared left margin stands down here. */
+.wk-entry__tbc .wk-entry__gender {
+    margin-left: 0;
+}
+
+.wk-entry__gender abbr {
+    font-style: italic;
+}
+
+/* The language code after a term is one size down and takes the darker blue. */
+.wk-entry__tpos {
+    font-size: 0.8em;
+}
+
+.wk-entry__tpos a {
+    color: var(--wk-sister-link);
 }
 
 /* The mark sits in the 44px column the reference gives its logo. */
