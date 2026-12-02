@@ -42,8 +42,9 @@ if (session_status() === PHP_SESSION_NONE) {
         crossorigin="anonymous">
   <!-- Our stylesheet, loaded after Bootstrap so it overrides it. The version
        stamp is the file's own timestamp, so an edited rule is never served from
-       a browser's cache. -->
-  <link rel="stylesheet" href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
+       a browser's cache; the @ hides the warning if the file is ever missing. -->
+  <link rel="stylesheet"
+        href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
   <!-- The site's own dictionary mark, so the tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 </head>

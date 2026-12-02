@@ -118,7 +118,8 @@ function wk_entry_article(array $entry, string $selfUrl): void
           </div>
 
           <?php if ($languageIndex === 0 && $entry['sisters'] !== []) { ?>
-            <!-- Sister plates: the entry's word on the other projects. -->
+            <!-- Sister plates: the entry's word on the other projects. They
+                 print once, above the first language, as on the reference. -->
             <div class="wk-entry__sisters">
               <?php foreach ($entry['sisters'] as $sister) { ?>
                 <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?><?php echo $sister['style'] === 'italic' ? ' is-italic' : ''; ?>">

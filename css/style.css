@@ -340,6 +340,8 @@ a:focus {
 
 /* ===== SHARED ARTICLE FRAME (faq.php and both entry pages) ===== */
 
+/* Phone layout: the contents box sits above the article; the 992px query
+   below turns it into the left rail. */
 .wk-toc-panel {
     margin-bottom: 1.5rem;
     padding: 0.75rem 1rem;
@@ -727,6 +729,7 @@ a:focus {
     vertical-align: middle;
 }
 
+/* The category bar under the article: a grey plate holding one inline list. */
 .wk-catlinks {
     margin-top: 1rem;
     padding: 5px;
@@ -761,6 +764,7 @@ a:focus {
     border-left: 0;
 }
 
+/* Only the Q: label is bold; the question itself stays body text. */
 .wk-faq__question {
     margin: 0.5rem 0 0.5rem;
     font-weight: normal;
@@ -903,6 +907,8 @@ a:focus {
     white-space: nowrap;
 }
 
+/* The linked target word stays upright and bold inside the italic phrase,
+   as the reference prints it. */
 .wk-entry__formof a {
     font-style: normal;
     font-weight: 700;
@@ -985,6 +991,7 @@ a:focus {
     opacity: 0;
 }
 
+/* The 13.33px "quotations" link that closes the sense line. */
 .wk-entry__quotes-toggle {
     margin-left: 5px;
     font-size: 0.8333em;
@@ -1139,6 +1146,7 @@ a:focus {
     margin-top: 3.2px;
 }
 
+/* A quoted use of the word: italic, one 25.6px step in under its sense. */
 .wk-entry__example dd {
     margin: 0 0 0.1rem 1.6rem;
     font-style: italic;
@@ -1231,8 +1239,9 @@ a:focus {
 }
 
 /* The list the last row folds away: two balanced columns 380px wide with a
-   20px gutter, each language a bullet, as the reference flows it. The page
-   prefix outranks the generic article-list indent above. */
+   20px gutter, each language a bullet, as the reference flows it. Its 4.56px
+   top and 27px left insets are the reference's too, and the page prefix
+   outranks the generic article-list indent above. */
 .wk-page--entry .wk-article ul.wk-entry__tbc {
     margin: 4.56px 3px 0 27px;
     padding: 0;
@@ -1276,6 +1285,7 @@ a:focus {
     cursor: help;
 }
 
+/* The wiki language code after a term: 0.8em in the sister-link blue. */
 .wk-entry__tpos {
     font-size: 0.8em;
 }
@@ -1322,6 +1332,8 @@ a:focus {
     font-weight: 700;
 }
 
+/* An inline <details>, so the antonym chip stays in the sense line rather
+   than starting a block of its own. */
 .wk-entry__nyms-fold {
     display: inline;
 }
@@ -1351,10 +1363,10 @@ a:focus {
     content: "]";
 }
 
+/* The reference's "▲" set as text; the closed chip rotates the same glyph. */
 .wk-nym-caret {
     display: inline-block;
     margin: 0 0.1rem;
-
     font-size: 1em;
 }
 
@@ -1472,6 +1484,7 @@ a:focus {
     background-color: var(--wk-lightyellow);
 }
 
+/* Terms flow in 420px columns, the width the reference's list balances at. */
 .wk-entry__tt-list {
     margin: 0 0 0 1.6em;
     padding: 0;
@@ -1506,11 +1519,13 @@ a:focus {
     vertical-align: 20%;
 }
 
+/* The add row keeps the term indent, with room for the field and button. */
 .wk-entry__tt-addlist {
     margin: 0 0 0 1.6em;
     padding: 4px 0 14px;
 }
 
+/* The input row keeps 0.05rem of padding instead of a paragraph gap. */
 .wk-entry__translations .wk-entry__tt-add p {
     margin: 0;
     padding: 0.05rem 0;
@@ -1518,7 +1533,7 @@ a:focus {
 
 .wk-entry__translations .wk-entry__tt-add input {
     font-size: 1rem;
-    height: 1.375rem;
+    height: 1.375rem;      /* 22px, the reference's field height */
     padding: 0 0.125rem;
 }
 
@@ -1562,6 +1577,7 @@ a:focus {
     font-style: italic;
 }
 
+/* The 15x14 Wikipedia globe the reference puts before its "See also" links. */
 .wk-entry__see-icon {
     width: 15px;
     height: 14px;
