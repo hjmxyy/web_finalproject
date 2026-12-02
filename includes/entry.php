@@ -158,9 +158,11 @@ function wk_entry_article(array $entry, string $selfUrl): void
 
               <?php echo $section['html']; ?>
             </section>
+            <!-- ==================== /<?php echo wk_escape($section['title']); ?> ==================== -->
           <?php } ?>
 
         </section>
+        <!-- ===================== /language: <?php echo wk_escape($language['name']); ?> ===================== -->
         <?php } ?>
 
         <?php wk_page_frame_close('Categories', $entry['categories']); ?>

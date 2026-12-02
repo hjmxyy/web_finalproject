@@ -78,6 +78,7 @@ wk_page_frame_open('Help:FAQ', (int) wk_faq_language_count(), wk_contents_flat($
     <?php /* Questions are tagged for styling; answers keep their indent and links. */ ?>
     <?php echo $section['html']; ?>
   </section>
+  <!-- ==================== /topic: <?php echo wk_escape($section['title']); ?> ==================== -->
 <?php } ?>
 
 <!-- ============================== /HELP:FAQ ============================ -->

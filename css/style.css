@@ -206,6 +206,8 @@ a:focus {
     margin-inline: 0;
 }
 
+/* Title row: the page title and the language pill share one baseline, with
+   the strip rule running under both. */
 .wk-page-title-row {
     display: flex;
     align-items: baseline;
@@ -292,6 +294,8 @@ a:focus {
     color: var(--wk-visited);
 }
 
+/* Tab strip: 14px page and view tabs; the active tab draws its own underline
+   over the strip rule instead of adding a second line. */
 .wk-page-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -362,6 +366,7 @@ a:focus {
     columns: 1;
 }
 
+/* Contents summary: the 14px label and hide/show pill, closed by a hairline. */
 .wk-toc-summary {
     display: block;
     /* The rule runs from the label's left edge to the panel edge, as on the
@@ -569,6 +574,8 @@ a:focus {
     margin: 0.5rem 0 1rem;
 }
 
+/* A definition list keeps the paragraph rhythm, 8px up instead of 16px down;
+   each definition sits 1.6em in from its term. */
 .wk-article dl {
     margin: -0.5rem 0 0.5rem;
 }
@@ -588,6 +595,7 @@ a:focus {
     margin-bottom: 0.1rem;
 }
 
+/* Inline code: pale panel, 1px frame and the heading ink, at body size. */
 .wk-article code {
     padding: 0.1rem 0.25rem;
     background-color: var(--wk-paper);
@@ -723,6 +731,7 @@ a:focus {
     font-weight: 700;
 }
 
+/* The 15x14 globe that starts an inter-project line inside article prose. */
 .wk-inline-icon {
     width: 15px;
     height: 14px;
@@ -739,6 +748,7 @@ a:focus {
     clear: both;
 }
 
+/* The chip list drops its markers and sits inline inside the plate. */
 .wk-catlinks ul {
     display: inline;
     margin: 0;
@@ -774,6 +784,7 @@ a:focus {
     font-weight: bold;
 }
 
+/* A long external link may break anywhere rather than widen the column. */
 .wk-article a.external {
     overflow-wrap: anywhere;
 }
@@ -1106,6 +1117,7 @@ a:focus {
     font-size: 1em;
 }
 
+/* A usage qualifier such as "transitive": one shade lighter than the body. */
 .wk-entry__qualifier {
     color: var(--wk-footer-text);
 }
@@ -1129,6 +1141,8 @@ a:focus {
     font-size: 1.1em;
 }
 
+/* The word's own line clears the heading above and the IPA line below by
+   6.4px on each side. */
 .wk-entry__headword-line {
     margin: 0.4rem 0 0.4rem;
 }
@@ -1290,6 +1304,7 @@ a:focus {
     color: var(--wk-sister-link);
 }
 
+/* 44px square that centres the project's mark beside the plate text. */
 .wk-entry__sister-icon {
     display: flex;
     align-items: center;
@@ -1324,6 +1339,7 @@ a:focus {
     }
 }
 
+/* The word itself, bold wherever a sense echoes it. */
 .wk-entry__headword {
     font-weight: 700;
 }
@@ -1389,6 +1405,7 @@ a:focus {
     font-size: smaller;
 }
 
+/* Translation panel: one 1px frame around rows that touch, set at 15.2px. */
 .wk-entry__translations {
     /* Rows touch: the reference stacks the four boxes with no gap between. */
     margin: 0;
@@ -1581,6 +1598,7 @@ a:focus {
     vertical-align: middle;
 }
 
+/* The ^ that sends a citation back to its footnote keeps 4px from it. */
 .wk-entry__backlink {
     margin-right: 0.25rem;
 }
