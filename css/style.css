@@ -1195,6 +1195,7 @@ a:focus {
 /* The word the plate points at: its own line, one step in, bold. */
 .wk-entry__sister .wk-entry__sister-label {
     margin: 0 0 0 10px;
+    font-weight: 700;
 }
 
 /* Wikiquote sets that word in italic, as the reference does. */
@@ -1328,10 +1329,8 @@ a:focus {
     height: 41px;
 }
 
-/* The term the box points at keeps the reference's darker link. */
-.wk-entry__sister-text a {
-    color: var(--wk-sister-link);
-}
+/* The project name inside the sentence keeps the ordinary link blue: the
+   reference links it like any other word, and only the term below is bold. */
 
 /* On a phone the plates cannot float beside the text, so they stack above it. */
 @media (max-width: 767.98px) {
