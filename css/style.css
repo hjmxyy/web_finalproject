@@ -1541,7 +1541,7 @@ a:focus {
    the body holds the term list only, so the add row under it stays white. */
 .wk-entry__tt-body {
     margin-top: 2px;
-    padding: 5px 3px 6px 0;
+    padding: 5px 3px 6px 3px;
     background-color: var(--wk-lightyellow);
 }
 
@@ -1549,25 +1549,36 @@ a:focus {
 .wk-entry__tt-list {
     margin: 0 0 0 1.6em;
     padding: 0;
-    columns: 380px;
-    column-gap: 0;
+    columns: 420px;
+    column-gap: 20px;
 }
 
 /* Terms sit on tight single lines. */
 .wk-entry__tt-list li {
-    margin: 0;
+    margin: 0 0 0.1em;
 }
 
-/* A language that lists its own varieties hangs them under it, hollow-marked. */
+/* A language that lists its own varieties hangs them under it, unmarked and
+   indented by one list step, as the reference does. */
 .wk-entry__tt-sub {
     margin: 0;
-    padding-left: 1.15rem;
-    list-style: circle;
+    padding-left: 0;
+    list-style: none;
 }
 
-/* The code of the language's own wiki follows the term at four fifths size. */
-.wk-entry__tt-pos {
+/* A language with no translation yet invites one in italics on the soft green
+   the reference uses for requests. */
+.wk-entry__tt-req {
+    background-color: var(--wk-check-bg);
+    font-style: italic;
+}
+
+/* The code of the language's own wiki follows the term at four fifths size,
+   in the reference's slate blue and lifted a fifth of a line. */
+.wk-article a.wk-entry__tt-pos {
     font-size: 0.8em;
+    color: var(--wk-sister-link);
+    vertical-align: 20%;
 }
 
 /* "Add translation" follows the same bullet indent as the terms above it. */
