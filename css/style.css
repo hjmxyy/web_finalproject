@@ -694,12 +694,16 @@ a:focus {
     color: var(--wk-code-tag);
 }
 
-/* External links carry the reference's small arrow. */
+/* External links carry the reference's small framed arrow, 13.7px square,
+   centred on the line. */
 .wk-article a.external::after {
-    content: "\2197";
-    margin-left: 0.15em;
-    font-size: 0.75em;
-    vertical-align: 0.35em;
+    content: "";
+    display: inline-block;
+    width: 0.857em;
+    height: 0.857em;
+    margin-left: 0.14em;
+    background: url("../img/external-link.svg") no-repeat center / contain;
+    vertical-align: -0.06em;
 }
 
 /* Red links: pages that do not exist yet. */
@@ -1049,11 +1053,6 @@ a:focus {
     display: block;
 }
 
-/* The reference prints the citations' web links bare, with no arrow. */
-.wk-entry__quotes-list a.external::after {
-    content: none;
-}
-
 /* The reference indents them 25.6px behind a disc. */
 .wk-entry__quotes-list {
     margin: 0.3em 0 0 1.6em;
@@ -1065,6 +1064,28 @@ a:focus {
 .wk-entry__quotes-list li {
     font-size: 1em;
     line-height: 1.625;
+}
+
+/* The quoted passage starts its own line, 25.6px in from the citation,
+   with 3.2px above and 8px below it. */
+.wk-article dl.wk-entry__quotation {
+    margin: 3.2px 0 8px;
+}
+
+/* Inside it the definition keeps the step and stays upright; only the word
+   under discussion is bold. */
+.wk-entry__quotation dd {
+    margin: 0 0 0.1rem 1.6em;
+    font-style: normal;
+}
+
+/* A citation's own bracket number rides as a small superscript. */
+.wk-entry__autonum {
+    position: static;
+    top: auto;
+    font-size: 0.8333em;
+    line-height: 1;
+    vertical-align: super;
 }
 
 /* Open, the printed caret steps aside... */
@@ -1159,6 +1180,10 @@ a:focus {
 }
 
 /* A quoted use of the word, indented one step under its sense. */
+.wk-article dl.wk-entry__example {
+    margin-top: 3.2px;
+}
+
 .wk-entry__example dd {
     margin: 0 0 0.1rem 1.6rem;
     font-style: italic;
@@ -1509,6 +1534,7 @@ a:focus {
 /* Sister-project links carry no external arrow. */
 .wk-entry__tt-list a.external::after {
     content: none;
+    background: none;
 }
 
 /* The terms keep the reference's pale tint, inset so the frame stays visible;
