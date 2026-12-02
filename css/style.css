@@ -944,6 +944,7 @@ a:focus {
 
 .wk-entry__formof a {
     font-style: normal;
+    font-weight: 700;
 }
 
 /* Derived terms prints as a term cloud: four balanced columns across the pane,
