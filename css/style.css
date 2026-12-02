@@ -1501,15 +1501,6 @@ a:focus {
     transform: rotate(180deg);
 }
 
-/* The row that offers the language picker sits over the white body, centred;
-   the pair of selectors beats the article's own paragraph rules. */
-.wk-entry__translations .wk-entry__tt-select {
-    margin: 0;
-    padding: 1px;
-    font-size: 85%;
-    text-align: center;
-}
-
 /* The reference prints the sister-project links bare and one shade darker. */
 .wk-entry__tt-list a.external {
     color: var(--wk-sister-link);
@@ -1519,12 +1510,6 @@ a:focus {
 /* Sister-project links carry no external arrow. */
 .wk-entry__tt-list a.external::after {
     content: none;
-}
-
-/* A button upstream, an anchor here, so it takes the link colour and pointer. */
-.wk-entry__tt-btn {
-    color: var(--wk-accent);
-    cursor: pointer;
 }
 
 /* The terms keep the reference's pale tint, inset so the frame stays visible;

@@ -92,7 +92,7 @@
               <details class="wk-entry__translations">
                 <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">music which depends solely on its rhythmic, melodic and contrapuntal structure</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
 
-                <p class="wk-entry__tt-select">[<a class="wk-entry__tt-btn">Select preferred languages</a>]</p>
+                <p class="wk-entry__tt-pref">[<span class="wk-entry__tt-pref-button" role="button">Select preferred languages</span>]</p>
 
                 <div class="wk-entry__tt-body">
                   <ul class="wk-entry__tt-list">
