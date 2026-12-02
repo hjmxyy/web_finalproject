@@ -135,8 +135,9 @@ function wk_item_detail(string $id): ?array
  *
  * Input : $fileName - which file inside data/ to read,
  *         $id       - the @id to look for.
- * Output: array with 'id', 'headword', 'hatnote', 'language_count', 'sisters',
- *         'languages' and 'categories', or null when no entry carries that id.
+ * Output: array with 'id', 'headword', 'hatnote', 'language_count', 'tabs_red',
+ *         'sisters', 'languages' and 'categories', or null when no entry carries
+ *         that id.
  *
  * The two files hold the same kind of entry - an item is the word, a detail is
  * a term built on it - so the shape of an entry is described once, here, and

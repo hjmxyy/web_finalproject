@@ -19,7 +19,7 @@ require_once __DIR__ . '/page-frame.php';
 /**
  * wk_entry_article() - print one entry, contents box and all.
  *
- * Input : $entry   - one item, as wk_item() returns it.
+ * Input : $entry   - one entry, as wk_item() or wk_item_detail() returns it.
  *         $selfUrl - this page's own address, for the Entry and Read tabs.
  * Output: nothing; the markup goes straight into the page's <main>.
  */

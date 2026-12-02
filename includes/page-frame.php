@@ -23,8 +23,9 @@
  *                          when the page has no language picker.
  *         $contentsHtml  - ready-made markup for the contents list (ul.wk-toc-list).
  *         $tabGroups     - one array per tab group, each holding tab arrays:
- *                          label, href, current (the aria-current value, or ''
- *                          for a plain tab) and new (true for a red link).
+ *                          label, href, and optionally current (the aria-current
+ *                          value; leave it out for a plain tab) and new (true for
+ *                          a link the live page has no target for, printed red).
  * Output: nothing; the markup goes straight into the page's <main>.
  */
 function wk_page_frame_open(

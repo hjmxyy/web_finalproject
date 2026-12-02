@@ -605,7 +605,7 @@ a:focus {
     margin: 0 0 0.1rem 1.6em;
 }
 
-/* Lists keep the reference's 26px indent. */
+/* Lists keep the reference's 25.6px indent. */
 .wk-article ul,
 .wk-article ol {
     margin: 0.3rem 0 0 1.6em;
@@ -716,7 +716,8 @@ a:focus {
     color: var(--wk-red-link);
 }
 
-/* Sister box: 250px column, 90% text, logo centred on the left. */
+/* FAQ infobox: the "has an article on" plate, 250px column, 90% text, mark
+   centred on the left. */
 .wk-faq__ipbox {
     display: flex;
     align-items: center;
@@ -830,7 +831,7 @@ a:focus {
     line-height: 1.375;
 }
 
-/* ===== ENTRY PAGE (item_detail.php) ===== */
+/* ===== ENTRY PAGES (items.php, item_detail.php) ===== */
 
 /* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
 .wk-entry__heading {
@@ -967,7 +968,7 @@ a:focus {
 }
 
 /* Three rows of terms show until the reader asks for the rest: 86px is three
-   26px rows plus the 3.2px the list lifts itself by, and the box clips there. */
+   27.6px rows (26px line plus a 1.6px gap) and a 3.2px sliver of the fourth. */
 .wk-entry__termsbox {
     max-height: 5.375rem;
     overflow: hidden;
@@ -1262,7 +1263,8 @@ a:focus {
 /* The "(please verify)" mark and the citation mark ride above the line at
    12.67px, the way the reference sets them, rather than on the baseline. */
 .wk-entry__ttbc-mark,
-.wk-entry__reference {
+.wk-entry__reference,
+.wk-entry__refmark {
     position: static;
     top: 0;
     font-size: 0.8333em;
@@ -1273,7 +1275,7 @@ a:focus {
 /* The last box prints its list on the pale yellow the reference washes the
    panel with, under the same grey bar as its neighbours. */
 .wk-entry__translations--tbc {
-    background-color: #ffffe0;
+    background-color: var(--wk-lightyellow);
 }
 
 /* The language picker row the reference prints over every panel: 12.92px,
@@ -1282,7 +1284,7 @@ a:focus {
 .wk-page--entry .wk-article p.wk-entry__tt-pref {
     margin: 0;
     padding: 3px 0;
-    background-color: #fff;
+    background-color: var(--wk-page-bg);
     text-align: center;
     font-size: 0.85em;
     line-height: 1.5;
@@ -1333,8 +1335,12 @@ a:focus {
     margin-left: 0;
 }
 
+/* A gender mark's abbreviation prints italic and carries the dotted rule that
+   spells its title out, plus the pointer that shows there is a title to read. */
 .wk-entry__gender abbr {
     font-style: italic;
+    text-decoration: underline dotted;
+    cursor: help;
 }
 
 /* The language code after a term is one size down and takes the darker blue. */
@@ -1659,10 +1665,6 @@ a:focus {
     font-style: italic;
 }
 
-.wk-entry__gender abbr {
-    text-decoration: underline dotted;
-    cursor: help;
-}
 
 /* The Wikipedia globe the reference puts before a link to its own article. */
 .wk-entry__see-icon {
