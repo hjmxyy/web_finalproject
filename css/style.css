@@ -1633,12 +1633,24 @@ a:focus {
 }
 
 /* A margin, not a text space, keeps the word and its gender apart; the gender
-   prints italic with a dotted rule, as the reference abbreviates it. */
+   prints italic, and only the abbreviated mark inside it carries the dotted
+   rule, so a spelled-out "class" stays clean. */
 .wk-entry__gender {
     margin-left: 0.3em;
     font-style: italic;
+}
+
+.wk-entry__gender abbr {
     text-decoration: underline dotted;
     cursor: help;
+}
+
+/* The Wikipedia globe the reference puts before a link to its own article. */
+.wk-entry__see-icon {
+    width: 15px;
+    height: 14px;
+    margin-right: 0.25em;
+    vertical-align: middle;
 }
 
 /* The "^" of a footnote points back at the sense that cites it. */
