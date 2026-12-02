@@ -102,7 +102,6 @@ function wk_entry_article(array $entry, string $selfUrl): void
         <?php if ($entry['hatnote'] !== '') { ?>
           <!-- Hatnote: the line above the first heading, the Item page's "See also" pointer. -->
           <div class="wk-entry__hatnote"><?php echo $entry['hatnote']; ?></div>
-          <!-- /Hatnote -->
         <?php } ?>
 
         <?php /* One block per language, in the order the data file lists them. */
@@ -141,7 +140,6 @@ function wk_entry_article(array $entry, string $selfUrl): void
                 </div>
               <?php } ?>
             </div>
-            <!-- /Sister plates -->
           <?php } ?>
 
           <?php foreach ($language['sections'] as $section) {
@@ -159,11 +157,9 @@ function wk_entry_article(array $entry, string $selfUrl): void
 
               <?php echo $section['html']; ?>
             </section>
-            <!-- =================== /<?php echo wk_escape($section['title']); ?> =================== -->
           <?php } ?>
 
         </section>
-        <!-- ===================== /language: <?php echo wk_escape($language['name']); ?> ===================== -->
         <?php } ?>
 
         <?php wk_page_frame_close('Categories', $entry['categories']); ?>
