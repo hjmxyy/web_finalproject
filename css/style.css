@@ -964,6 +964,83 @@ a:focus {
     font-size: 0.9em;
 }
 
+/* Quotations fold: the reference keeps each sense's citations behind a
+   bracketed link, closed until the reader asks for them. */
+.wk-entry__quotes-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+/* The link sits at the end of the sense line, small and in the page's ink. */
+.wk-entry__quotes-toggle {
+    margin-left: 5px;
+    font-size: 0.8333em;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* The brackets are drawn, so the label itself reads "quotations ▼". */
+.wk-entry__quotes-toggle::before {
+    content: "[";
+}
+
+/* ...and the closing bracket follows the caret. */
+.wk-entry__quotes-toggle::after {
+    content: "]";
+}
+
+/* Closed, the citations take no room at all. */
+.wk-entry__quotes-box {
+    display: none;
+}
+
+/* Ticked, they drop below the sense as the reference's bulleted list. */
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-box {
+    display: block;
+}
+
+/* The reference prints the citations' web links bare, with no arrow. */
+.wk-entry__quotes-list a.external::after {
+    content: none;
+}
+
+/* The reference indents them 25.6px behind a disc. */
+.wk-entry__quotes-list {
+    margin: 0.3em 0 0 1.6em;
+    padding-left: 0;
+    list-style: disc outside;
+}
+
+/* A citation reads at body size: 16px on 26px, as printed. */
+.wk-entry__quotes-list li {
+    font-size: 1em;
+    line-height: 1.625;
+}
+
+/* Open, the printed caret steps aside... */
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-toggle .wk-entry__quotes-caret {
+    display: none;
+}
+
+/* ...and an upward one is drawn before the closing bracket instead. */
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-toggle::after {
+    content: "\25B2]";
+}
+
+/* A keyboard reaches the checkbox, so the link has to show where it is. */
+.wk-entry__quotes-state:focus-visible ~ .wk-entry__quotes-toggle {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: 2px;
+}
+
+/* The caret is a printed glyph, as on the reference. */
+.wk-entry__quotes-caret {
+    font-size: 0.9em;
+}
+
 /* On a narrower pane the fold would hand back columns that start halfway
    through the alphabet, so it opens and the bar steps out of the way. */
 @media (max-width: 991.98px) {
