@@ -1144,10 +1144,11 @@ a:focus {
     }
 }
 
-/* "[ edit ]" at 13px: the brackets keep the ink, the word keeps the link blue. */
+/* "[ edit ]" rides at 13.33px in the link blue, brackets included, as the
+   reference prints it. */
 .wk-entry__editsection {
-    color: var(--wk-ink-strong);
-    font-size: 13px;
+    color: var(--wk-link);
+    font-size: 0.8333em;
 }
 
 /* The bracket keeps a hair of space around the word. */
@@ -1168,12 +1169,17 @@ a:focus {
 
 /* IPA is set as printed, so it must not wrap inside a reading. The stack is the
    reference's own, which lands on Lucida Grande here and prints 171px wide. */
-.wk-entry__ipa {
+.wk-entry__ipa,
+.wk-entry__enpr {
     font-family: Gentium, "Gentium Plus", GentiumAlt, "DejaVu Sans", "Segoe UI",
         "Lucida Grande", "Charis SIL", "Doulos SIL", "TITUS Cyberbit Basic",
         Code2000, "Lucida Sans Unicode", sans-serif;
-    font-size: 1.1em;
     white-space: nowrap;
+}
+
+/* Only the IPA readings are set 1.1x; the enPR respelling stays at text size. */
+.wk-entry__ipa {
+    font-size: 1.1em;
 }
 
 /* The headword line: bold term, then the countability in italics. */
@@ -1183,7 +1189,9 @@ a:focus {
 
 /* The line above the first language heading: "See also: ...". */
 .wk-entry__hatnote {
+    /* The line is indented one step, as the reference indents it. */
     margin: 0 0 1.3rem;
+    text-indent: 32px;
     font-size: 1em;
     line-height: 1.625;
 }
