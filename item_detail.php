@@ -21,19 +21,20 @@ require_once __DIR__ . '/includes/helpers.php';
 require_once __DIR__ . '/includes/xml.php';
 require_once __DIR__ . '/includes/entry.php';
 
-/* Only lower-case slugs reach the data file; anything else is a bad request. */
-$itemId = $_GET['id'] ?? '';
-if (!preg_match('/^[a-z_]+$/', is_string($itemId) ? $itemId : '')) {
-    $itemId = '';
-}
+/* Only lower-case slugs reach the data file. No id at all is not an error: the
+   page still has one detail to show, the entry the Item page links to. */
+$hasId     = array_key_exists('id', $_GET);
+$requested = $hasId ? $_GET['id'] : '';
+$isString  = is_string($requested);
+$requested = $isString ? $requested : '';
 
-/* With no id the page still has one detail to show: the entry the Item page
-   links to, which is the multiword term built on that item. */
-if ($itemId === '') {
-    $itemId = 'absolute_music';
-}
+$isSlug     = $requested !== '' && preg_match('/^[a-z_]+$/', $requested);
+$useDefault = $requested === '' && (!$hasId || $isString);
+$itemId     = $isSlug ? $requested : 'absolute_music';
 
-$entry = wk_item_detail($itemId);
+/* An id that cannot name a file entry is a bad request, so it falls through to
+   the 404 below instead of quietly showing a different entry. */
+$entry = ($isSlug || $useDefault) ? wk_item_detail($itemId) : null;
 
 /* The word itself is an item, not a detail, so an address that asks this page
    for one is sent to the item page instead of ending in a 404 - links shared
