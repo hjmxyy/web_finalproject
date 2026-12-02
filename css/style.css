@@ -942,6 +942,11 @@ a:focus {
     font-style: italic;
 }
 
+/* Suffixes such as "-ic" never split across a line break. */
+.wk-entry__nowrap {
+    white-space: nowrap;
+}
+
 .wk-entry__formof a {
     font-style: normal;
     font-weight: 700;
@@ -1198,15 +1203,17 @@ a:focus {
 .wk-entry__sisters {
     float: right;
     width: 262px;
-    margin: 0 0 0.75rem 1.6rem;
+    /* 7.2px of clearance on the left is all the reference gives the float, so
+       the paragraph keeps a wider measure beside it. */
+    margin: 0 0 0 0.45rem;
 }
 
 /* One plate: pale card, hairline frame, mark on the left of the sentence. */
 .wk-entry__sister {
     display: flex;
     align-items: center;
-    /* 44px mark + 16px gap: the sentence starts 60px in, as it does there. */
-    gap: 1rem;
+    /* 44px mark + 8px gap: the sentence starts 58px in, as it does there. */
+    gap: 0.5rem;
     /* 7px, the gap the reference leaves between the two plates. */
     margin-bottom: 0.4375rem;
     padding: 5px;
