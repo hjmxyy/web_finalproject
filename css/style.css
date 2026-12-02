@@ -29,9 +29,9 @@ a:focus {
     text-decoration: underline;
 }
 
-/* Color Hunt palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
+/* Core palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
    Under them sit the shades of the ink and the reference site's own inks and
-   hairlines; both are declared here once, so no rule below writes a raw colour. */
+   hairlines; all are declared here once, so no rule below writes a raw colour. */
 :root {
     --wk-paper: #f8f9fa;
     --wk-wash: #eaecf0;
@@ -168,7 +168,7 @@ a:focus {
     margin: 0;
 }
 
-/* Codex-style boxes: 44px tall, 6px side padding, as in the reference footer. */
+/* Codex-style boxes: 44px tall, 7.2px side padding, as in the reference footer. */
 .wk-footer__icons-list > li {
     display: flex;
     align-items: center;
@@ -195,7 +195,7 @@ a:focus {
     height: auto;
 }
 
-/* ===== PAGE CONTENT (shared by the eight pages) ===== */
+/* ===== PAGE CONTENT (shared by the article pages) ===== */
 
 /* Column width and gutter live here; the shared footer closes </main> for us. */
 .wk-main {
@@ -212,7 +212,7 @@ a:focus {
     min-height: 16rem;
 }
 
-/* Article frame: 48px edge, 176px contents, 40px gap, 916px article. */
+/* Full-width pages drop the 60rem measure; the grid below sets the tracks. */
 .wk-page--wide .wk-content {
     max-width: none;
     margin-inline: 0;
@@ -358,7 +358,7 @@ a:focus {
     border-bottom-color: var(--wk-footer-text);
 }
 
-/* ===== SHARED ARTICLE FRAME (faq.php and item_detail.php) ===== */
+/* ===== SHARED ARTICLE FRAME (faq.php and both entry pages) ===== */
 /* Narrow screens: contents as a box above the article, in two columns. */
 .wk-toc-panel {
     margin-bottom: 1.5rem;
@@ -467,7 +467,7 @@ a:focus {
         columns: 1;
     }
 
-        /* An entry's contents keeps its own scrollbar, as the reference does, so a
+    /* An entry's contents keeps its own scrollbar, as the reference does, so a
        long list never runs past the window. */
     .wk-page--entry .wk-toc-panel {
         max-height: calc(100vh - 3rem);
@@ -557,7 +557,7 @@ a:focus {
     line-height: 1.45;
 }
 
-/* A row fills its 32px line, so the whole row is clickable; it prints in the
+/* A row fills its 32.3px line, so the whole row is clickable; it prints in the
    link blue, followed or not. */
 .wk-toc-list a,
 .wk-toc-list a:visited {
@@ -788,7 +788,7 @@ a:focus {
    so the chip is an inline-block and wraps whole, as the reference's does. */
 .wk-catlinks li {
     display: inline-block;
-    /* 20px text boxes inside the 26px rows, the reference's measure. */
+    /* A 20px line box, the height the reference's chips render at. */
     line-height: 1.25;
     /* 8px of air on both sides; the border sits in the left gap. */
     padding: 0 8px;
@@ -843,8 +843,8 @@ a:focus {
     padding: 10px 0 0;
 }
 
-/* The language heading rules off the whole article: 6px of margin, 12px above
-   the text and 4px of air over the rule, exactly as the reference spaces it. */
+/* The language heading closes off the article: 6px of margin, 12px above the
+   text and 4px of air over the rule, exactly as the reference spaces it. */
 .wk-entry__heading--language {
     margin: 6px 0;
     padding: 12px 0 4px;
@@ -852,15 +852,15 @@ a:focus {
 }
 
 /* A second language opens with a hairline close under the block above and a
-   wider band of air under the rule: 4.8px, the 1px rule, then 24px, which the
-   reference uses to keep 33px from the block to the heading text. */
+   wider band of air under the rule: 4.8px, the 1px rule, then 24px of padding,
+   which puts the heading's line box 29.8px below the block above. */
 .wk-article > section + section > .wk-entry__heading--language {
     margin-top: 4.8px;
     padding-top: 24px;
     border-top: 1px solid var(--wk-footer-rule);
 }
 
-/* Translations sits one level down, so its heading block is a size smaller. */
+/* A level-4 section sits one level down, so its heading block is a size smaller. */
 .wk-entry__heading--sub {
     margin: 4.4px 0;
     padding: 8.8px 0 0;
@@ -876,7 +876,7 @@ a:focus {
     line-height: 1.375;
 }
 
-/* Part-of-speech headings: 20px bold sans, no rule under them. */
+/* Level-3 headings: 20px bold sans, no rule under them. */
 .wk-entry__heading h3 {
     margin: 0;
     color: var(--wk-ink-strong);
@@ -885,7 +885,7 @@ a:focus {
     line-height: 1.6;
 }
 
-/* Translations sits one level down and prints 17.6px, as the reference does. */
+/* A level-4 heading prints 17.6px, as the reference does. */
 .wk-entry__heading h4 {
     margin: 0;
     color: var(--wk-ink-strong);
@@ -1169,7 +1169,7 @@ a:focus {
 }
 
 /* IPA is set as printed, so it must not wrap inside a reading. The stack is the
-   reference's own, which lands on Lucida Grande here and prints 171px wide. */
+   reference's own, from Gentium down to the last fallback. */
 .wk-entry__ipa,
 .wk-entry__enpr {
     font-family: Gentium, "Gentium Plus", GentiumAlt, "DejaVu Sans", "Segoe UI",
@@ -1190,7 +1190,7 @@ a:focus {
 
 /* The line above the first language heading: "See also: ...". */
 .wk-entry__hatnote {
-    /* The line is indented one step, as the reference indents it. */
+    /* Indented 32px, as the reference indents the line. */
     margin: 0 0 1.3rem;
     text-indent: 32px;
     font-size: 1em;
@@ -1237,7 +1237,7 @@ a:focus {
     margin: 0;
 }
 
-/* The word the plate points at: its own line, one step in, bold. */
+/* The word the plate points at: its own line, 10px in, bold. */
 .wk-entry__sister .wk-entry__sister-label {
     margin: 0 0 0 10px;
     font-weight: 700;
@@ -1379,9 +1379,6 @@ a:focus {
     height: 41px;
 }
 
-/* The project name inside the sentence keeps the ordinary link blue: the
-   reference links it like any other word, and only the term below is bold. */
-
 /* On a phone the plates cannot float beside the text, so they stack above it. */
 @media (max-width: 767.98px) {
     .wk-entry__sisters {
@@ -1395,9 +1392,6 @@ a:focus {
 .wk-entry__headword {
     font-weight: 700;
 }
-
-/* A headword built from other words links each of them, as the reference does,
-   so those links keep the ordinary blue. */
 
 /* The antonym chip rides at the end of the sense line, so the fold is inline. */
 .wk-entry__nyms-fold {
@@ -1482,7 +1476,7 @@ a:focus {
     /* Baseline, so the "±" stays on the first line when the gloss wraps. */
     align-items: baseline;
     gap: 0;
-    /* 2px above and below, so the framed bar stands 33px high as it does there. */
+    /* 2px above and below, the margin the reference leaves around the bar. */
     margin: 2px 0;
     padding: 1px 5px 1px 10px;
     background-color: var(--wk-wash);
@@ -1665,7 +1659,6 @@ a:focus {
     font-style: italic;
 }
 
-
 /* The Wikipedia globe the reference puts before a link to its own article. */
 .wk-entry__see-icon {
     width: 15px;
@@ -1737,7 +1730,7 @@ a:focus {
 }
 
 /* ===== TAB STRIP: the "more" menu at the end of it ===== */
-/* A button with no menu; the dots are drawn because no font sets 3x3px. */
+/* A button with no menu; the dots are drawn because no font supplies a 3px square. */
 .wk-page-tabs__more {
     display: flex;
     align-items: center;

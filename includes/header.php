@@ -19,7 +19,7 @@ require_once __DIR__ . '/helpers.php';
 /* Defaults for a page that does not set them. */
 $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
-/* Optional <body> class; the FAQ and the entry page widen their column with it. */
+/* Optional <body> class; the article pages widen their column with it. */
 $bodyClass  = $bodyClass  ?? '';
 
 /* One session per request; starting it twice would raise a notice. */
@@ -44,7 +44,7 @@ if (session_status() === PHP_SESSION_NONE) {
        stamp is the file's own timestamp, so an edited rule is never served from
        a browser's cache. -->
   <link rel="stylesheet" href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
-  <!-- The same dictionary mark the article uses, so a tab is recognisable. -->
+  <!-- The site's own dictionary mark, so the tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 </head>
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">

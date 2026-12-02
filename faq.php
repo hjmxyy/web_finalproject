@@ -22,7 +22,7 @@ $pageTitle  = 'Help:FAQ';
 $activePage = 'faq';
 /* The live page this one stands for; the footer's "Mobile view" opens it. */
 $livePageTitle = 'Help:FAQ';
-/* Both finished pages run the wide frame; style.css keys the two-column
+/* All three article pages run the wide frame; style.css keys the two-column
    layout off this class. */
 $bodyClass  = 'wk-page--wide';
 
