@@ -1262,10 +1262,6 @@ a:focus {
     margin: 0 0 0 40px;
 }
 
-.wk-page--entry .wk-article .wk-entry__tbc-sub dd {
-    margin: 0;
-}
-
 .wk-entry__tbc a.new {
     color: var(--wk-red-link);
 }
