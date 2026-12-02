@@ -892,6 +892,16 @@ a:focus {
     padding-left: 0;
 }
 
+/* A form-of sense ("alternative form of …") reads as one italic phrase, except
+   the linked word it points at, which the reference keeps upright and blue. */
+.wk-entry__formof {
+    font-style: italic;
+}
+
+.wk-entry__formof a {
+    font-style: normal;
+}
+
 /* Derived terms prints as a term cloud: four balanced columns across the pane,
    one column's worth of gutter between them. The list keeps its own height, so
    the browser balances the columns instead of spilling a fifth one. */
