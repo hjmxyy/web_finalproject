@@ -47,9 +47,10 @@ $footerLegalLinks = [
 ];
 ?>
 
-<!-- Close the content wrapper the page opened before printing the band: a
-     <footer> is not part of the page content, it sits after </main>. -->
+<!-- Close the content wrapper the page opened in header.php before printing
+     the band: a <footer> is not part of the page content, it sits after </main>. -->
 </main>
+<!-- ============================= /PAGE BODY ============================= -->
 
 <!-- ============================== SITE FOOTER ============================== -->
 <footer class="wk-footer">

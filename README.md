@@ -13,7 +13,7 @@ files under `data/`; MySQL is not used.
 
 ## What we use from Bootstrap
 
-Bootstrap 5.3 is loaded from the official CDN in `includes/header.php`. The two
+Bootstrap 5.3 is loaded from the official CDN in `includes/header.php`. The
 finished pages build on it rather than fighting it:
 
 - `row` + `g-0` + `col-12 col-lg-auto` carry the contents-and-article layout
@@ -108,7 +108,6 @@ Shared footer is in `includes/footer.php`; every page includes it once:
       (loaded with `LIBXML_NONET`)
 - [ ] Site header and Appearance panel (placeholders in `includes/header.php`,
       waiting for the team's version)
-- [ ] The other six pages (home, login, register, forgot password, contact and
-      the members' pages)
+- [ ] The other five pages (home, login, register, forgot password, contact)
 - [ ] `data/users.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic

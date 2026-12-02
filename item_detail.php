@@ -71,6 +71,7 @@ require __DIR__ . '/includes/header.php';
 
 <!-- ============================ ITEM DETAIL ============================= -->
 <?php wk_entry_article($entry, 'item_detail.php?id=' . wk_escape($entry['id'])); ?>
+<!-- =========================== /ITEM DETAIL ============================= -->
 
 <?php } ?>
 

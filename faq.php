@@ -80,6 +80,8 @@ wk_page_frame_open('Help:FAQ', (int) wk_faq_language_count(), wk_contents_flat($
   </section>
 <?php } ?>
 
+<!-- ============================== /HELP:FAQ ============================ -->
+
 <?php wk_page_frame_close('Category', array(
     array('label' => 'Help', 'href' => 'https://en.wiktionary.org/wiki/Category:Help'),
 )); ?>

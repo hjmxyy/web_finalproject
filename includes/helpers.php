@@ -17,8 +17,11 @@
  */
 
 /**
- * Escape a value for HTML output; ENT_QUOTES also covers single quotes in
- * attributes such as value="...".
+ * Escape a value for HTML output.
+ *
+ * Input : $value - any string, or null for a value the caller left unset.
+ * Output: the same text with &, <, >, " and ' turned into entities, so it can
+ *         sit in text or in an attribute such as value="...".
  */
 function wk_escape(?string $value): string
 {
