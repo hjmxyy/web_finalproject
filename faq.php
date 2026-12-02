@@ -11,6 +11,10 @@
  * Input  : data/faq.xml (read through includes/xml.php).
  * Output : HTML through includes/header.php, includes/page-frame.php and
  *          includes/footer.php.
+ *
+ * This page prints every question and answer stored in the data file, grouped
+ * under the reference's topic headings, inside the same contents box and tab
+ * strip the entry pages use.
  * =============================================================================
  */
 
