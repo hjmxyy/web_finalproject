@@ -1157,8 +1157,19 @@ a:focus {
 
 /* The pale green banner under the translation rows. */
 .wk-entry__checknote {
-    margin: 0.4rem 0 0.6rem;
+    margin: 0.25rem 0 0.4rem;
     background-color: var(--wk-check-bg);
+}
+
+/* The "(please verify)" mark and the citation mark ride above the line at
+   12.67px, the way the reference sets them, rather than on the baseline. */
+.wk-entry__ttbc,
+.wk-entry__reference {
+    position: static;
+    top: 0;
+    font-size: 0.8333em;
+    line-height: 1;
+    vertical-align: super;
 }
 
 /* The list the last row folds away: one language a line. */
@@ -1286,7 +1297,8 @@ a:focus {
 /* Translation panel: gloss bar on the wash, terms on the pale yellow the
    reference uses for them, so the panel reads the same once it is opened. */
 .wk-entry__translations {
-    margin: 0.25rem 0 0.75rem;
+    /* Rows touch: the reference stacks the four boxes with no gap between. */
+    margin: 0;
     border: 1px solid var(--wk-footer-rule);
     /* 15.2px, the size the reference box prints at. */
     font-size: 0.95em;

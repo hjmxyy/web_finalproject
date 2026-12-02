@@ -919,7 +919,7 @@
 
               <ol class="wk-entry__senses">
                 <li>(<a href="https://en.wiktionary.org/wiki/Appendix:Glossary#rare">rare</a>)
-                  <a href="https://en.wiktionary.org/wiki/musical#English">Musical</a>.
+                  <a href="https://en.wiktionary.org/wiki/musical#English">Musical</a>.<sup class="wk-entry__reference" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
                 <input class="wk-entry__quotes-state" type="checkbox" id="quotes-adj">
                 <label class="wk-entry__quotes-toggle" for="quotes-adj">quotations <span
                   class="wk-entry__quotes-caret" aria-hidden="true">&#9660;</span></label>
@@ -959,7 +959,8 @@
                   The Century Co.</li>
                 <li>“<a href="https://www.onelook.com/?w=music">music</a>”, in
                   <cite>OneLook Dictionary Search</cite>.</li>
-                <li>“music, n. and adj.”, in <cite>OED Online</cite>, Oxford: Oxford University Press,
+                <li id="cite_note-1"><a class="wk-entry__backlink" href="#cite_ref-1">^</a>
+                  “music, n. and adj.”, in <cite>OED Online</cite>, Oxford: Oxford University Press,
                   launched 2000.</li>
               </ol>
             ]]></html>
