@@ -67,6 +67,8 @@ project/
 ├── data/                     all XML data files (users.xml, items.xml, item_details.xml, ...)
 ├── includes/                 shared code: page parts, XML helpers, validation
 │   ├── entry.php             the article both entry pages draw
+│   ├── page-frame.php        the contents box, title row and tabs every article page shares
+│   ├── helpers.php           escaping and small shared helpers
 │   ├── xml.php               reads data/*.xml into arrays
 │   ├── header.php            opens the document
 │   └── footer.php            closes the document
