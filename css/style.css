@@ -846,6 +846,12 @@ a:focus {
     border-bottom: 1px solid var(--wk-footer-rule);
 }
 
+/* A second language opens with a wider band of air above it: the reference
+   leaves 33px between the previous block and the heading text, not 18px. */
+.wk-article > section + section > .wk-entry__heading--language {
+    margin-top: 21px;
+}
+
 /* Translations sits one level down, so its heading block is a size smaller. */
 .wk-entry__heading--sub {
     margin: 4.4px 0;
