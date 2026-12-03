@@ -4,8 +4,8 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 29 November 2026
-Assignment: Final Project Part I - Wiktionary Login Page
+Date: 3 December 2026
+Assignment: Final Project Part I - Wiktionary Login Page with PHP
 */
 
 /* Login.css */
@@ -372,6 +372,37 @@ body {
 
 
 /* Login Form Start */
+.login-form .login-warning,
+.login-form .login-success {
+ display: flex;
+ align-items: flex-start;
+ gap: 8px;
+ margin: 0 0 18px;
+ padding: 0;
+ border: 0;
+ border-radius: 0;
+ background: #fff;
+ color: #202122;
+ line-height: 1.4;
+}
+.login-form .login-warning::before {
+ content: "⚠";
+ flex: none;
+ color: #a67c2b;
+}
+.login-form .login-success::before {
+ content: "✓";
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ flex: none;
+ width: 18px;
+ height: 18px;
+ border-radius: 50%;
+ background: #14866d;
+ color: #fff;
+ font-weight: 700;
+}
 .login-form,
 .login-wordings {
  width: 100%;
