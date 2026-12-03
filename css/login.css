@@ -388,7 +388,6 @@ body {
 .login-form .login-warning::before {
  content: "⚠";
  flex: none;
- color: #a67c2b;
 }
 .login-form .login-success::before {
  content: "✓";

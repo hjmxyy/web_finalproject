@@ -568,7 +568,6 @@ body {
     .register-form .field-warning::before {
         content: "⚠";
         flex: none;
-        color: #a67c2b;
     }
 
     .register-form .field-warning[hidden] {
