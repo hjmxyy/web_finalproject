@@ -6,7 +6,7 @@ SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
 Date: 3 December 2026
-Assignment: Final Project Part II - Forget Password Page XML stage
+Assignment: Final Project Part II - Forget Password Page
 */
 /* Reset Password Form Processing Start */
 // Use strict scalar type checks for function calls in this PHP file
@@ -15,38 +15,116 @@ declare(strict_types=1);
 session_start();
 // Load the shared XML user store and form helper functions
 require_once __DIR__ . '/includes/user_store.php';
+// Load the Gmail sender used for reset codes
+require_once __DIR__ . '/includes/mail_sender.php';
 
 // Prepare general errors, notice text and reusable form values
 $errors = [];
 $notice = '';
 $username = '';
 $email = '';
-// Process the form only when the user submits it with POST
+$reset = $_SESSION['reset_flow'] ?? null;
+// Expire the code after ten minutes
+if (is_array($reset) && time() > ($reset['expires'] ?? 0)) {
+    unset($_SESSION['reset_flow']);
+    $reset = null;
+    $notice = 'The code expired. Please request a new one.';
+}
+// Show the form for the current reset step
+$step = is_array($reset) ? (!empty($reset['verified']) ? 'reset' : 'verify') : 'request';
+// Process each form only after its POST action and security token are checked
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    // Read the submitted username and email, removing surrounding spaces
-    $username = isset($_POST['username']) && is_string($_POST['username']) ? trim($_POST['username']) : '';
-    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
-    // Check the security token and require a username or email address
+    $action = isset($_POST['action']) && is_string($_POST['action']) ? $_POST['action'] : '';
     if (!validCsrf()) $errors[] = 'Please refresh the page and try again.';
-    if ($username === '' && $email === '') $errors[] = 'Enter a username or email address.';
-    // Check the email format when an email address was entered
-    if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Enter a valid email address.';
-    // Look up the account only when the submitted fields are valid
-    if (!$errors) {
-        try {
-            // XML lookup only; email code verification and reset are not connected yet
-            $user = $username !== '' ? findUser('username', $username) : findUser('email', $email);
-            // If both fields were entered, make sure they belong to the same account
-            if ($user !== null && $email !== '' && strcasecmp($user['email'], $email) !== 0) {
-                $user = null;
-            }
-            // Testing notice
-            $notice = 'Testing: Not yet connect to gmail verification';
-        } catch (Throwable $exception) {
-            // Keep technical details in the server log, not in the page message
-            error_log($exception->getMessage());
-            $errors[] = 'Account lookup is temporarily unavailable.';
+    elseif ($action === 'restart') {
+        // Clear the old code and return to the first form
+        unset($_SESSION['reset_flow']);
+        $step = 'request';
+    } elseif ($action === 'request' && $step === 'request') {
+        // Read the submitted username and email, removing surrounding spaces
+        $username = isset($_POST['username']) && is_string($_POST['username']) ? trim($_POST['username']) : '';
+        $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+        if ($username === '' && $email === '') $errors[] = 'Enter a username or email address.';
+        // Check the email format when an email address was entered
+        if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Enter a valid email address.';
+        if (!$errors && time() - ($_SESSION['last_reset_request'] ?? 0) < 60) {
+            $errors[] = 'Please wait one minute before requesting another code.';
         }
+        if (!$errors) {
+            try {
+                // Find the XML account and check that both entered fields agree
+                $user = $username !== '' ? findUser('username', $username) : findUser('email', $email);
+                if ($user !== null && $email !== '' && strcasecmp($user['email'], $email) !== 0) {
+                    $user = null;
+                }
+                // Send the code only to the Gmail address stored for this account
+                $code = (string) random_int(100000, 999999);
+                if ($user !== null) {
+                    sendResetCode($user['email'], $code);
+                }
+                $_SESSION['last_reset_request'] = time();
+                // Keep a hash of the code in this browser session for ten minutes
+                $_SESSION['reset_flow'] = [
+                    'username' => $user['username'] ?? null,
+                    'code_hash' => password_hash($code, PASSWORD_DEFAULT),
+                    'expires' => time() + 600,
+                    'attempts' => 0,
+                    'verified' => false,
+                ];
+                $step = 'verify';
+                $notice = 'If the account exists, a verification code was sent to its Gmail address.';
+            } catch (Throwable $exception) {
+                // Keep technical details in the server log, not in the page message
+                error_log($exception->getMessage());
+                $errors[] = 'The verification email could not be sent. Check the mail settings.';
+            }
+        }
+    } elseif ($action === 'verify' && $step === 'verify') {
+        // Check the six digit code and limit incorrect attempts
+        $code = isset($_POST['code']) && is_string($_POST['code']) ? trim($_POST['code']) : '';
+        $reset = $_SESSION['reset_flow'];
+        $reset['attempts']++;
+        if ($reset['attempts'] > 5) {
+            unset($_SESSION['reset_flow']);
+            $step = 'request';
+            $errors[] = 'Too many attempts. Request a new code.';
+        } elseif (preg_match('/^[0-9]{6}$/', $code) && $reset['username'] !== null
+            && password_verify($code, $reset['code_hash'])) {
+            session_regenerate_id(true);
+            $reset['verified'] = true;
+            unset($reset['code_hash']);
+            $_SESSION['reset_flow'] = $reset;
+            $step = 'reset';
+            $notice = 'Code verified. Choose a new password.';
+        } else {
+            $_SESSION['reset_flow'] = $reset;
+            $errors[] = 'The code is incorrect.';
+        }
+    } elseif ($action === 'reset' && $step === 'reset') {
+        // Validate the new password using the Register page rules
+        $password = isset($_POST['new_password']) && is_string($_POST['new_password']) ? $_POST['new_password'] : '';
+        $confirmation = isset($_POST['confirm_password']) && is_string($_POST['confirm_password']) ? $_POST['confirm_password'] : '';
+        if (strlen($password) < 8 || strlen($password) > 128 || !preg_match('/[A-Z]/', $password)
+            || !preg_match('/[a-z]/', $password) || !preg_match('/[0-9]/', $password)) {
+            $errors[] = 'Password must be 8–128 characters with uppercase, lowercase and a number.';
+        }
+        if ($password !== $confirmation) $errors[] = 'Passwords do not match.';
+        if (!$errors) {
+            try {
+                // Save the new password hash in XML and clear the reset session
+                if (!changeUserPassword($_SESSION['reset_flow']['username'], $password)) {
+                    throw new RuntimeException('The account is no longer available.');
+                }
+                unset($_SESSION['reset_flow']);
+                $step = 'request';
+                $notice = 'Password changed. You can now log in.';
+            } catch (Throwable $exception) {
+                error_log($exception->getMessage());
+                $errors[] = 'The password could not be changed. Please try again.';
+            }
+        }
+    } else {
+        $errors[] = 'This request is no longer valid. Please start again.';
     }
 }
 /* Reset Password Form Processing End */
@@ -206,11 +284,19 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
            </div>
            <hr />
            <!-- Heading End -->
-           <p class="reset-intro">Enter your username or email address. Email verification will be added in the next stage.</p>
+           <?php if ($step === 'request'): ?>
+           <p class="reset-intro">Enter your username or email address to receive a verification code by email.</p>
+           <?php elseif ($step === 'verify'): ?>
+           <p class="reset-intro">Enter the six digit code sent to your registered email address.</p>
+           <?php else: ?>
+           <p class="reset-intro">Enter and confirm your new password.</p>
+           <?php endif; ?>
            <!-- Reset password form -->
+           <?php if ($step === 'request'): ?>
            <form class="login-form reset-form" method="post" action="Forget-Password.php">
              <!-- Form Security Token -->
              <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
+             <input type="hidden" name="action" value="request" />
              <!-- Reset Warning and Notice Messages -->
              <?php foreach ($errors as $message): ?><p class="reset-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
              <?php if ($notice !== ''): ?><p class="reset-notice" role="status"><?= escapeHtml($notice) ?></p><?php endif; ?>
@@ -219,8 +305,35 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
              <!-- Email Address Row -->
              <div class="form-field"><label class="form-label" for="resetEmail">Email address:</label><input class="form-control" type="email" id="resetEmail" name="email" autocomplete="email" value="<?= escapeHtml($email) ?>" /></div>
              <!-- Reset password button -->
-             <button class="btn-solid theme-primary" type="submit">Check account</button>
+             <button class="btn-solid theme-primary" type="submit">Send verification code</button>
            </form>
+           <?php elseif ($step === 'verify'): ?>
+           <!-- Verification code form -->
+           <form class="login-form reset-form" method="post" action="Forget-Password.php">
+             <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
+             <input type="hidden" name="action" value="verify" />
+             <?php foreach ($errors as $message): ?><p class="reset-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
+             <?php if ($notice !== ''): ?><p class="reset-notice" role="status"><?= escapeHtml($notice) ?></p><?php endif; ?>
+             <div class="form-field"><label class="form-label" for="resetCode">Verification code</label><input class="form-control" type="text" id="resetCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></div>
+             <button class="btn-solid theme-primary" type="submit">Verify code</button>
+           </form>
+           <form class="reset-restart" method="post" action="Forget-Password.php">
+             <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
+             <input type="hidden" name="action" value="restart" />
+             <button type="submit">Start again</button>
+           </form>
+           <?php else: ?>
+           <!-- New password form -->
+           <form class="login-form reset-form" method="post" action="Forget-Password.php">
+             <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
+             <input type="hidden" name="action" value="reset" />
+             <?php foreach ($errors as $message): ?><p class="reset-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
+             <?php if ($notice !== ''): ?><p class="reset-notice" role="status"><?= escapeHtml($notice) ?></p><?php endif; ?>
+             <div class="form-field"><label class="form-label" for="newPassword">New password</label><input class="form-control" type="password" id="newPassword" name="new_password" minlength="8" maxlength="128" autocomplete="new-password" required /></div>
+             <div class="form-field"><label class="form-label" for="confirmNewPassword">Confirm new password</label><input class="form-control" type="password" id="confirmNewPassword" name="confirm_password" minlength="8" maxlength="128" autocomplete="new-password" required /></div>
+             <button class="btn-solid theme-primary" type="submit">Reset password</button>
+           </form>
+           <?php endif; ?>
            <!-- Reset password Form End -->
          </div>
        </div>
