@@ -472,6 +472,14 @@ a:focus {
     content: "show";
 }
 
+/* Appearance rail: the reference pins the panel in the right column, level with
+   the contents box, so the grid below carries it there on a wide screen and
+   above the article on a narrow one. On a phone the column is full width and the
+   panel folds, so it costs the reader one line. */
+.wk-appearance-rail {
+    padding: 0 1rem;
+}
+
 /* Appearance panel: a label and a hide/show pill closed by a hairline, then one
    fieldset per setting. It reads like the contents box beside it. */
 .wk-appearance {
@@ -581,7 +589,28 @@ a:focus {
         padding-inline: 3rem;
     }
 
+    /* Placement: the panel opens the left column, the contents box follows it,
+       and the article runs beside both; from 1200px the panel moves to the third
+       column. The panel's height varies, so the first row is sized to it and the
+       contents box takes the rest. */
+    .wk-page-grid {
+        grid-template-rows: min-content 1fr;
+    }
+
+    .wk-appearance-rail {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0 0 0 0.75rem;
+    }
+
+    .wk-article {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
     .wk-toc-panel {
+        grid-column: 1;
+        grid-row: 2;
         position: sticky;
         top: 1rem;
         /* The list starts level with the first heading, below the tab strip. */
@@ -630,23 +659,58 @@ a:focus {
     border-radius: 5px;
 }
 
-/* A third, empty track from 1200px, where the reference puts its panel. */
+/* A third track from 1200px, where the reference pins its appearance panel:
+   the panel sits in that column, level with the contents box, and stays in view
+   while the article scrolls. */
 @media (min-width: 1200px) {
     .wk-page-grid {
-
         grid-template-columns: 11rem minmax(0, 1fr) 11rem;
         column-gap: 2.5rem 2.25rem;
     }
+
+    /* Level with the top of the contents box, as the reference has it. */
+    .wk-appearance-rail {
+        grid-column: 3;
+        grid-row: 1;
+        margin-top: 2.5rem;
+        padding: 0;
+        position: sticky;
+        top: 1rem;
+        align-self: start;
+    }
+
+    .wk-toc-panel {
+        grid-row: 1;
+    }
 }
 
-/* Appearance, width: Wide drops the empty right track, so the article takes the
-   room the reference leaves for its panel, but stops at 90rem (1440px) -
-   beyond that a line of dictionary text is too long to read. Standard keeps
-   the measured 916px. */
+/* Appearance, width: Wide drops the right track, so the article takes the room
+   the reference leaves for its panel, but stops at 90rem (1440px) - beyond that
+   a line of dictionary text is too long to read. Standard keeps the measured
+   916px. With the track gone there is no third column, so the panel moves back
+   to the top of the contents rail. */
 @media (min-width: 1200px) {
     :root[data-wk-width="wide"] .wk-page-grid {
         grid-template-columns: 11rem minmax(0, 90rem);
         column-gap: 2.5rem;
+    }
+
+    :root[data-wk-width="wide"] .wk-appearance-rail {
+        grid-column: 1;
+        grid-row: 1;
+        margin-top: 0;
+        position: static;
+    }
+
+    :root[data-wk-width="wide"] .wk-toc-panel {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 0.75rem;
+    }
+
+    :root[data-wk-width="wide"] .wk-article {
+        grid-column: 2;
+        grid-row: 1 / span 2;
     }
 }
 

@@ -63,7 +63,7 @@ function wk_appearance(): void
       </fieldset>
 
       <fieldset class="wk-appearance__group">
-        <legend class="wk-appearance__legend">Color</legend>
+        <legend class="wk-appearance__legend">Color (beta)</legend>
         <label class="wk-appearance__row">
           <input class="wk-appearance__radio" type="radio"
                  name="wk-appearance-color" value="auto" checked> Automatic

@@ -62,8 +62,15 @@
         });
     }
 
+    /* True once the panel has taken the state it starts with, so the fold this
+       file performs itself is not mistaken for a choice of the reader's. */
+    var settled = false;
+
     /* Remember whether the reader folded the panel, so it stays as they left it. */
     function onToggle(event) {
+        if (!settled) {
+            return;
+        }
         save(OPEN_KEY, event.currentTarget.open ? 'open' : 'closed');
     }
 
@@ -91,10 +98,18 @@
             }
         });
 
-        var open = read(OPEN_KEY, '');
-        panel.open = open === '' ? window.innerWidth >= 992 : open === 'open';
+        /* A phone screen always starts folded: the panel sits above the article
+           there, and an open panel would push it a long way down. Above that
+           width the reader's last choice is kept. */
+        panel.open = window.innerWidth >= 992 && read(OPEN_KEY, 'open') !== 'closed';
 
         panel.addEventListener('change', onChange);
         panel.addEventListener('toggle', onToggle);
+
+        /* The toggle this file just caused lands on the next task, so the flag
+           goes up after it. */
+        window.setTimeout(function () {
+            settled = true;
+        }, 0);
     });
 }());

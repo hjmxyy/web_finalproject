@@ -38,15 +38,18 @@ function wk_page_frame_open(
 ): void {
     ?>
 
-    <!-- Two columns: contents on the left, article on the right. The Bootstrap
-         grid stacks them below 992px; the 176px / 916px tracks live in style.css. -->
+    <!-- Three columns on a wide screen: contents, article, appearance. The
+         Bootstrap grid stacks them below 992px; the tracks live in style.css. -->
     <div class="wk-page-grid row g-0">
 
-      <aside class="wk-toc-panel col-12 col-lg-auto" aria-label="Contents and appearance">
-        <!-- The reference keeps its reader settings above the contents box, so
-             the panel prints here and both folds work the same way. -->
+      <!-- The reference pins its reader settings in the right rail, level with
+           the title, beside the contents box; the grid below puts this column
+           there on a wide screen and above the article on a narrow one. -->
+      <aside class="wk-appearance-rail col-12 col-lg-auto" aria-label="Appearance">
         <?php wk_appearance(); ?>
+      </aside>
 
+      <aside class="wk-toc-panel col-12 col-lg-auto" aria-label="Contents">
         <!-- A <details> that starts open, so the list folds away like the reference. -->
         <details class="wk-toc-box" open>
           <summary class="wk-toc-summary">

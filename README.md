@@ -68,7 +68,7 @@ project/
 ├── includes/                 shared code: page parts, XML helpers, validation
 │   ├── entry.php             the article both entry pages draw
 │   ├── page-frame.php        the contents box, title row and tabs every article page shares
-│   ├── appearance.php        the Appearance panel printed above the contents box
+│   ├── appearance.php        the Appearance panel, pinned in the right column
 │   ├── helpers.php           escaping and small shared helpers
 │   ├── xml.php               reads data/*.xml into arrays
 │   ├── header.php            opens the document
@@ -105,12 +105,13 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 - [x] Item detail page (`item_detail.php`) reproduced from the `absolute music`
       entry, same article template, content read from XML, and the two pages
       link to each other
-- [x] Appearance panel on every article page: text size, page width and colour,
+- [x] Appearance panel on every article page, in the right column level with the
+      contents box as the reference has it: text size, page width and colour,
       chosen in the panel, applied by `js/appearance.js` and remembered between pages
 - [x] XML layer: `data/faq.xml`, `data/items.xml`, `data/item_details.xml` + `includes/xml.php`
       (loaded with `LIBXML_NONET`)
-- [ ] Site header and Appearance panel (placeholders in `includes/header.php`,
-      waiting for the team's version)
+- [ ] Site header (placeholder in `includes/header.php`, waiting for the team's
+      version)
 - [ ] The other five pages (home, login, register, forgot password, contact)
 - [ ] `data/users.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic
