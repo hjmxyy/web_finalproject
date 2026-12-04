@@ -9,24 +9,26 @@
 -->
 <mainPage>
     <banner>
-        <entryCount>11,724,586</entryCount>
+        <entryCount>11,711,082</entryCount>
         <languageCount>5,200</languageCount>
     </banner>
 
-    <wordOfTheDay date="2026-12-03">
-        <word>grax</word>
+    <wordOfTheDay date="2026-11-30">
+        <word>clachan</word>
         <pos>n</pos>
-        <labels>often Antarctica, hunting (whaling), historical</labels>
-        <sense>The waste left after boiling whales for oil.</sense>
-        <note>On 1 December 1959, the Antarctic Treaty was signed. The day was declared by Our Spaces as Antarctica Day to build awareness about Antarctica and to emphasize the importance of nations co-operating peacefully through science to make decisions about places beyond the boundaries of sovereign states.</note>
+        <labels>Ireland, Isle of Man, Scotland</labels>
+        <sense>A small hamlet or village.</sense>
+        <note>Today is Saint Andrew's Day, Scotland's national day.</note>
     </wordOfTheDay>
 
-    <foreignWordOfTheDay date="2026-12-03">
-        <language>Old Ruthenian</language>
-        <word>كِتَاب</word>
-        <script>(k'it'ab)</script>
-        <pos>m, noun</pos>
-        <sense>(Middle Belarusian Arabic, Islam) a Muslim religious book</sense>
-        <sense>(Middle Belarusian Arabic, Islam) the Quran</sense>
+    <foreignWordOfTheDay date="2026-11-30">
+        <language>Akkadian</language>
+        <word>libbum</word>
+        <script>𒊮 / 𒇷𒅁𒁍𒌝</script>
+        <pos>noun</pos>
+        <sense>inner body, internal organs, abdomen, entrails, womb</sense>
+        <sense>heart</sense>
+        <sense>mind, thought, intention, wish, desire, preference</sense>
+        <sense>inside, inner part</sense>
     </foreignWordOfTheDay>
 </mainPage>
