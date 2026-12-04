@@ -1,1111 +1,293 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  =============================================================================
-  items.xml - the dictionary entries shown by items.php
-
-  Group number  : Group 4
-  Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
-  Date          : 1 December 2026
-  Assignment    : Final Project Part II - Technology for Web Development
-
-  One <item> is one word: the broad term a reader starts from. The terms built
-  on it - one step more specific - live in item_details.xml and are shown by
-  item_detail.php. The page reads an item by its @id, so this file can grow
-  without touching items.php.
-
-  Every section carries:
-    @id     - the anchor the contents box links to,
-    @level  - the heading level it is printed at (3 = h3, 4 = h4),
-    @edit   - the "edit" link's section number on the live site,
-    <tabs>  - whether the page tabs print as red links (detail entries: yes),
-    <title> - the heading text,
-    <html>  - the section body, as markup inside CDATA.
-
-  The entry text is the reference article's own wording (CC BY-SA 4.0), which
-  the footer credits.
-  =============================================================================
--->
 <items>
-
   <item id="music">
-
-    <!-- Headword, language and the count on the "N languages" button. -->
     <headword>music</headword>
-    <language_count>81</language_count>
+    <language_count>12,345</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="general" level="2" edit="edit">
+          <title>General</title>
+          <html><![CDATA[<p>Music is an art form and cultural activity whose medium is sound organised in time. General definitions of music include common elements such as pitch, rhythm, dynamics, and timbre.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle English musik, from Old French musique, from Latin mūsica, from Ancient Greek μουσική (mousikḗ).</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The music was so loud that the windows shook.
 
-    <!-- The two page tabs print as ordinary blue links on this entry. -->
-    <tabs red="no" />
-
-    <!-- The line the reference prints above the first language heading. -->
-    <hatnote><![CDATA[
-      <i>See also:</i> <b><a href="https://en.wiktionary.org/wiki/Appendix:Variations_of_%22music%22">Appendix:Variations of "music"</a></b>
-    ]]></hatnote>
-
-    <!-- Sister projects: the two boxes the reference floats at the top. -->
+— 2011, example quotation</p>]]></html>
+        </section>
+      </sections>
+    </language>
     <sisters>
-      <sister project="wikipedia" href="https://en.wikipedia.org/wiki/music" label="music"
-              style="bold">
-        <lead><![CDATA[English <a href="https://en.wiktionary.org/wiki/Wikipedia">Wikipedia</a> has an article on:]]></lead>
-      </sister>
-      <sister project="wikiquote" href="https://en.wikiquote.org/wiki/Music" label="Music"
-              style="italic">
-        <lead><![CDATA[<a href="https://en.wiktionary.org/wiki/Wikiquote">Wikiquote</a> has a collection of quotations related to:]]></lead>
+      <sister project="Wiktionary" href="index.php" label="music" style="self">
+        <lead><![CDATA[<p>Music is an art form and a cultural activity whose medium is sound organised in time.</p>]]></lead>
       </sister>
     </sisters>
-
-  <language anchor="English" name="English" edit="1">
-        <sections>
-
-          <!-- 1.1 Alternative forms: the older spellings the reference lists. -->
-          <section id="Alternative_forms" level="3" edit="1">
-            <title>Alternative forms</title>
-            <html><![CDATA[
-              <ul class="wk-entry__plainlist">
-                <li><a href="https://en.wiktionary.org/wiki/musick#English">musick</a>,
-                  <a href="https://en.wiktionary.org/wiki/musicke#English">musicke</a>,
-                  <a href="https://en.wiktionary.org/wiki/musique#English">musique</a>
-                  (<i>obsolete</i>)</li>
-              </ul>
-            ]]></html>
-          </section>
-
-          <!-- 1.2 Etymology: one paragraph, one link per source language. -->
-          <section id="Etymology" level="3" edit="2">
-            <title>Etymology</title>
-            <html><![CDATA[
-              <p>From <a class="extiw" href="https://en.wikipedia.org/wiki/Middle_English">Middle English</a>
-                <i><a href="https://en.wiktionary.org/wiki/musik#Middle_English">musik</a></i>,
-                <i><a href="https://en.wiktionary.org/wiki/musike#Middle_English">musike</a></i>, borrowed from
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Anglo-Norman_language">Anglo-Norman</a>
-                <i><a href="https://en.wiktionary.org/wiki/musik#Old_French">musik</a></i>,
-                <i><a href="https://en.wiktionary.org/wiki/musike#Old_French">musike</a></i>,
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Old_French">Old French</a>
-                <i><a href="https://en.wiktionary.org/wiki/musique#Old_French">musique</a></i>, and their source
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Latin">Latin</a>
-                <i><a href="https://en.wiktionary.org/wiki/musica#Latin">mūsica</a></i>, from
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Ancient_Greek">Ancient Greek</a>
-                <a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE#Ancient_Greek">μουσική</a> (<i>mousikḗ</i>), from
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Ancient_Greek">Ancient Greek</a>
-                <a href="https://en.wiktionary.org/wiki/%CE%9C%CE%BF%E1%BF%A6%CF%83%CE%B1#Ancient_Greek">Μοῦσα</a> (<i>Moûsa</i>, “Muse”), an Ancient Greek deity of the arts.
-                By <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#surface_analysis">surface analysis</a>, <i><a href="https://en.wiktionary.org/wiki/muse#English">muse</a></i> +&#8206; <i class="wk-entry__nowrap"><a href="https://en.wiktionary.org/wiki/-ic#English">-ic</a></i> (“pertaining to”).
-                In this sense, displaced native <a class="extiw" href="https://en.wikipedia.org/wiki/Old_English">Old English</a>
-                <i><a href="https://en.wiktionary.org/wiki/dream#Old_English">drēam</a></i> (“music”), whence
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Modern_English">Modern English</a>
-                <i><a href="https://en.wiktionary.org/wiki/dream#English">dream</a></i>. Fully displaced
-                <a class="extiw" href="https://en.wikipedia.org/wiki/Old_English">Old English</a>
-                <i><a href="https://en.wiktionary.org/wiki/swegl#Old_English">sweġl</a></i>.</p>
-            ]]></html>
-          </section>
-
-          <!-- 1.3 Pronunciation: enPR, the regional IPA readings, hyphenation, rhymes. -->
-          <section id="Pronunciation" level="3" edit="3">
-            <title>Pronunciation</title>
-            <html><![CDATA[
-              <ul class="wk-entry__pron">
-                <li><a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">enPR</a>:
-                  <span class="wk-entry__enpr">myo͞oʹzĭk</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Received_Pronunciation">Received Pronunciation</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmjuːzɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Standard_Southern_British">Standard Southern British</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmjʉwzɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/General_American">General American</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmju.zɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Australian_English">Australia</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmjʉːzɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/New_Zealand_English">New Zealand</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmjʉːzək/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Scottish_English">Scotland</a>, <a class="extiw" href="https://en.wikipedia.org/wiki/Ulster_English">Northern Ireland</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmjʉ.zɪk/</span></li>
-                <li><span class="wk-entry__qualifier">(<a class="extiw" href="https://en.wikipedia.org/wiki/Welsh_English">Wales</a>)</span>
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a href="https://en.wiktionary.org/wiki/Appendix:English_pronunciation">key</a>)</sup>:
-                  <span class="wk-entry__ipa">/ˈmɪʊ.zɪk/</span></li>
-                <li>Hyphenation: <span class="wk-entry__enpr">mus‧ic</span></li>
-                <li>Rhymes:
-                  <a href="https://en.wiktionary.org/wiki/Rhymes:English/u%CB%90z%C9%AAk"><span class="wk-entry__ipa">-uːzɪk</span></a></li>
-              </ul>
-            ]]></html>
-          </section>
-
-          <!-- 1.4 Noun: headword line and the seven senses; subsections follow. -->
-          <section id="Noun" level="3" edit="4">
-            <title>Noun</title>
-            <html><![CDATA[
-              <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword">music</strong>
-                (<i>usually <a href="https://en.wiktionary.org/wiki/Appendix:Glossary#uncountable">uncountable</a></i>,
-                <i>plural</i> <b><a href="https://en.wiktionary.org/wiki/musics#English">musics</a></b>)
-              </p>
-
-              <ol class="wk-entry__senses">
-                <li>A <a href="https://en.wiktionary.org/wiki/series">series</a> of
-                  <a href="https://en.wiktionary.org/wiki/sound#English">sounds</a>
-                  <a href="https://en.wiktionary.org/wiki/organize">organized</a> in
-                  <a href="https://en.wiktionary.org/wiki/time#English">time</a>, usually <a href="https://en.wiktionary.org/wiki/employ#Verb">employing</a> some
-                  <a href="https://en.wiktionary.org/wiki/combination">combination</a> of
-                  <a href="https://en.wiktionary.org/wiki/harmony#English">harmony</a>,
-                  <a href="https://en.wiktionary.org/wiki/melody#English">melody</a>,
-                  <a href="https://en.wiktionary.org/wiki/rhythm#English">rhythm</a>,
-                  <a href="https://en.wiktionary.org/wiki/tempo#English">tempo</a>,
-                  <a href="https://en.wiktionary.org/wiki/timbre#English">timbre</a>, <a href="https://en.wiktionary.org/wiki/sound_design">sound design</a>,
-                  <a href="https://en.wiktionary.org/wiki/lyrics">lyrics</a>, etc., often to
-                  <a href="https://en.wiktionary.org/wiki/convey">convey</a> a <a href="https://en.wiktionary.org/wiki/mood">mood</a>.
-                <input class="wk-entry__quotes-state" type="checkbox" id="quotes-noun-1">
-                <label class="wk-entry__quotes-toggle" for="quotes-noun-1">quotations <span
-                  class="wk-entry__quotes-caret" aria-hidden="true">&#9660;</span></label>
-                
-              <dl class="wk-entry__example"><dd><i>I keep listening to this
-                <b>music</b> because it&rsquo;s a masterpiece.</i></dd></dl>
-<div class="wk-entry__quotes-box">
-                  <ul class="wk-entry__quotes-list">
-                  <li><b>1697</b>, <a class="extiw" href="https://en.wikipedia.org/wiki/William_Congreve">[William] Congreve</a>, <i><a class="extiw" href="https://en.wikipedia.org/wiki/The_Mourning_Bride">The Mourning Bride, a Tragedy.<span class="wk-entry__bracket"> […]</span></a></i>, London: […] <a class="extiw" href="https://en.wikipedia.org/wiki/Jacob_Tonson">Jacob Tonson</a>, […], <small><a class="external" href="https://search.worldcat.org/title/228728136">→OCLC</a></small>, Act I, <a class="external" href="https://archive.org/details/mourningbridetra00cong/page/n18/mode/1up">page 1</a>:
-<dl class="wk-entry__quotation"><dd><b>Muſick</b> has Charms to ſooth a ſavage Breaſt, / To ſoften Rocks, or bend a knotted Oak.</dd></dl></li>
-                  <li><b>2013</b> November 22, Ian Sample, “Music lessons in early childhood may improve brain's performance”, in <i>The Guardian Weekly</i><sup class="wk-entry__autonum"><a class="external" href="https://www.theguardian.com/science/2013/nov/12/music-lessons-early-childhood-brain-performance">[1]</a></sup>, volume 189, number 24, page 32:
-<dl class="wk-entry__quotation"><dd><b>Music</b> lessons in early childhood lead to changes in the brain that could improve its performance far into adulthood, researchers say.</dd></dl></li>
-                  </ul>
-                </div></li>
-                <li>(<i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#figurative">figuratively</a></i>) Any <a href="https://en.wiktionary.org/wiki/interesting#Adjective">interesting</a> or
-                  <a href="https://en.wiktionary.org/wiki/pleasing#Adjective">pleasing</a> sounds.
-                <input class="wk-entry__quotes-state" type="checkbox" id="quotes-noun-2">
-                <label class="wk-entry__quotes-toggle" for="quotes-noun-2">quotations <span
-                  class="wk-entry__quotes-caret" aria-hidden="true">&#9660;</span></label>
-                <div class="wk-entry__quotes-box">
-                  <ul class="wk-entry__quotes-list">
-                  <li><b>1856</b>, John Esten Cooke, <i>The Virginia Comedians</i><sup class="wk-entry__autonum"><a class="external" href="http://www.worldcat.org/title/virginia-comedians-or-old-days-in-the-old-dominion-edited-from-the-mss-of-c-effingham-esq-or-rather-written-by-john-esten-cooke/oclc/559686172">[2]</a></sup>, page 247:
-<dl class="wk-entry__quotation"><dd>“Oh! this was very kind,” she said, with that simplicity and tenderness, which at times made her voice pure <b>music</b>, “I could not have expected you so soon.”</dd></dl></li>
-                  <li><b>1978</b> August 19, Kevin Warren, “A Flawless Production”, in <i>Gay Community News</i>, volume 6, number 5, page 15:
-<dl class="wk-entry__quotation"><dd>Wilson's definite genius for rapid, witty dialogue which becomes a kind of conversational <b>music</b> at times.</dd></dl></li>
-                  </ul>
-                </div>
-                </li>
-                <li>An <a href="https://en.wiktionary.org/wiki/art_form#English">art form</a>, <a href="https://en.wiktionary.org/wiki/create">created</a> by organizing
-                  <a href="https://en.wiktionary.org/wiki/pitch#English">pitch</a>, rhythm, and sounds made using
-                  <a href="https://en.wiktionary.org/wiki/musical_instrument#English">musical instruments</a> and/or
-                  <a href="https://en.wiktionary.org/wiki/singing#English">singing</a>.</li>
-                <li>A <a href="https://en.wiktionary.org/wiki/guide#English">guide</a> to <a href="https://en.wiktionary.org/wiki/play#Verb">playing</a> or singing a particular
-                  <a href="https://en.wiktionary.org/wiki/tune#English">tune</a>;
-                  <a href="https://en.wiktionary.org/wiki/sheet_music#English">sheet music</a>.</li>
-                <li>(<i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/military#English">military</a></i>, <i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a></i>) <a href="https://en.wiktionary.org/wiki/electronic">Electronic</a>
-                  <a href="https://en.wiktionary.org/wiki/signal#Noun">signal</a>
-                  <a href="https://en.wiktionary.org/wiki/jamming#English">jamming</a>.</li>
-                <li>(<i class="wk-entry__label"><a class="extiw" href="https://en.wikipedia.org/wiki/American_English">US</a></i>, <i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a></i>, <i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#dated">dated</a></i>) <a href="https://en.wiktionary.org/wiki/heated#Adjective">Heated</a>
-                  <a href="https://en.wiktionary.org/wiki/argument#English">argument</a>.</li>
-                <li>(<i class="wk-entry__label"><a class="extiw" href="https://en.wikipedia.org/wiki/American_English">US</a></i>, <i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#slang">slang</a></i>, <i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#dated">dated</a></i>)
-                  <a href="https://en.wiktionary.org/wiki/fun#English">Fun</a>;
-                  <a href="https://en.wiktionary.org/wiki/amusement#English">amusement</a>.</li>
-              </ol>
-            ]]></html>
-          </section>
-
-          <!-- 1.4.1 Synonyms: the two near-synonyms the reference gives. -->
-          <section id="Synonyms" level="4" edit="5">
-            <title>Synonyms</title>
-            <html><![CDATA[
-              <ul class="wk-entry__plainlist">
-                <li><a href="https://en.wiktionary.org/wiki/melody#English">melody</a></li>
-                <li><a href="https://en.wiktionary.org/wiki/vibe#English">vibe</a></li>
-              </ul>
-            ]]></html>
-          </section>
-
-          <!-- 1.4.2 Derived terms: the whole list, behind the reference's "[show more]" fold. -->
-          <section id="Derived_terms" level="4" edit="6">
-            <title>Derived terms</title>
-            <html><![CDATA[
-              <div class="wk-entry__termsfold">
-                <input class="wk-terms__state" type="checkbox" id="derived-terms-more">
-                <div class="wk-entry__termsbox">
-                <ul class="wk-entry__terms">
-    <li><a href="item_detail.php?id=absolute_music">absolute music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/abstract_music#English">abstract music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/alternative_music#English">alternative music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/ambient_music#English">ambient music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/antimusic#English">antimusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/art_music#English">art music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/background_music#English">background music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/ballet_music#English">ballet music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/banku_music#English">banku music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/beautiful_music#English">beautiful music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/biomusic#English">biomusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/bumper_music#English">bumper music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/burger_music#English">burger music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/Caribbean_dance_music#English">Caribbean dance music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/Celtic_music#English">Celtic music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/chamber_music#English">chamber music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/champagne_music#English">champagne music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/chart_music#English">chart music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/chin_music#English">chin music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/chipmusic#English">chipmusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/classical_music#English">classical music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/club_music#English">club music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/cocktail_music#English">cocktail music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/concrete_music#English">concrete music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/country_music#English">country music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/country-western_music#English">country-western music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/coworker_music#English">coworker music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/dance_music#English">dance music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/danger_music#English">danger music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/day_the_music_died#English">day the music died</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/devil_in_music#English">devil in music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/director_of_music#English">director of music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/disco_music#English">disco music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/doujin_music#English">doujin music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/drone_music#English">drone music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/electronic_body_music#English">electronic body music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/electronic_dance_music#English">electronic dance music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/electronic_music#English">electronic music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/elevator_music#English">elevator music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/ethnic_music#English">ethnic music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/ethnomusic#English">ethnomusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/eye_music#English">eye music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/face_the_music#English">face the music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/fast_food_music#English">fast food music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/field_music#English">field music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/fill_music#English">fill music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/folk_music#English">folk music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/found_music#English">found music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/functional_music#English">functional music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/furniture_music#English">furniture music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/gospel_music#English">gospel music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/hate_music#English">hate music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/have_Van_Gogh%27s_ear_for_music#English">have Van Gogh's ear for music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/hillbilly_music#English">hillbilly music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/house_music#English">house music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/incidental_music#English">incidental music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/industrial_music#English">industrial music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/intelligent_dance_music#English">intelligent dance music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/janissary_music#English">janissary music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/jungle_music#English">jungle music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/lift_music#English">lift music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/light_music#English">light music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/lounge_music#English">lounge music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/make_beautiful_music_together#English">make beautiful music together</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/make_music#English">make music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/marching_music#English">marching music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/march_music#English">march music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/micromusic#English">micromusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/mood_music#English">mood music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/mouth_music#English">mouth music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicaholic#English">musicaholic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musical#English">musical</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicality#English">musicality</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musically#English">musically</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicassette#English">musicassette</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicaster#English">musicaster</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_box#English">music box</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_bread#English">music bread</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_cassette#English">music cassette</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_center#English">music center</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_centre#English">music centre</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_chart#English">music chart</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/Music_City#English">Music City</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_demy#English">music demy</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_desk#English">music desk</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicdisk#English">musicdisk</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_frog#English">music frog</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_game#English">music game</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_group#English">music group</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_hall#English">music hall</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_house#English">music house</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musician#English">musician</a>, <a href="https://en.wiktionary.org/wiki/muso#English">muso</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicing#English">musicing</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicker#English">musicker</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicless#English">musicless</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musiclike#English">musiclike</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicmaking#English">musicmaking</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicmonger#English">musicmonger</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicness#English">musicness</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_notation#English">music notation</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_of_the_spheres#English">music of the spheres</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicography#English">musicography</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicologic#English">musicologic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicologist#English">musicologist</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicology#English">musicology</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicon#English">musicon</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicophile#English">musicophile</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_paper#English">music paper</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_pen#English">music pen</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_room#English">music room</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicscape#English">musicscape</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_school#English">music school</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_shell#English">music shell</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_shop#English">music shop</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_stand#English">music stand</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musicstick#English">musicstick</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music-stick#English">music-stick</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_theory#English">music theory</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_therapy#English">music therapy</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_to_someone%27s_ears#English">music to someone's ears</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_video#English">music video</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_video_game#English">music video game</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/music_volute#English">music volute</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musiczine#English">musiczine</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/musivisual#English">musivisual</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/New_Age_music#English">New Age music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/nonmusic#English">nonmusic</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/old-time_music#English">old-time music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/Original_Pilipino_Music#English">Original Pilipino Music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/outsider_music#English">outsider music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/piped_music#English">piped music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/pop_music#English">pop music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/popular_music#English">popular music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/production_music#English">production music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/programme_music#English">programme music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/program_music#English">program music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/punk_music#English">punk music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/race_music#English">race music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/rap_music#English">rap music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/rock_music#English">rock music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/roots_music#English">roots music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/rough_music#English">rough music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/salon_music#English">salon music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/scene_music#English">scene music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/serial_music#English">serial music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/set_to_music#English">set to music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/sewing-machine_music#English">sewing-machine music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/sheet_music#English">sheet music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/snap_music#English">snap music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/soul_music#English">soul music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/studio_music#English">studio music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/techno_music#English">techno music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/theory_of_music#English">theory of music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/township_music#English">township music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/trance_music#English">trance music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/trap_music#English">trap music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/west_gallery_music#English">west gallery music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/what_kind_of_music_do_you_like#English">what kind of music do you like</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/when_the_music_stops#English">when the music stops</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/word_music#English">word music</a></li>
-    <li><a href="https://en.wiktionary.org/wiki/world_music#English">world music</a></li>
-                </ul>
-                </div>
-                <label class="wk-terms__more" for="derived-terms-more"><span
-                  class="wk-terms__more-closed">[show more <span class="wk-terms__caret" aria-hidden="true">▼</span>]</span><span
-                  class="wk-terms__more-open">[show less <span class="wk-terms__caret" aria-hidden="true">▲</span>]</span></label>
-              </div>
-            ]]></html>
-          </section>
-
-          <!-- 1.4.3 Descendants: the languages that borrowed the word. -->
-          <section id="Descendants" level="4" edit="7">
-            <title>Descendants</title>
-            <html><![CDATA[
-              <ul class="wk-entry__plainlist">
-                <li>Jamaican Creole: <a href="https://en.wiktionary.org/wiki/myuuzik#Jamaican_Creole">myuuzik</a></li>
-                <li>Pitcairn-Norfolk: <a href="https://en.wiktionary.org/wiki/myuusik#Pitcairn-Norfolk">myuusik</a></li>
-                <li>Tok Pisin: <a href="https://en.wiktionary.org/wiki/musik#Tok_Pisin">musik</a></li>
-                <li>→ Dhivehi: <a href="https://en.wiktionary.org/wiki/%DE%89%DE%A8%DE%87%DE%AA%DE%92%DE%A8%DE%86%DE%B0">މިއުޒިކް</a> (miuzik̊)</li>
-                <li>→ Japanese: <a href="https://en.wiktionary.org/wiki/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF">ミュージック</a> (myūjikku)</li>
-                <li>→ Malay: <a href="https://en.wiktionary.org/wiki/muzik#Malay">muzik</a></li>
-                <li>→ Swahili: <a href="https://en.wiktionary.org/wiki/muziki#Swahili">muziki</a></li>
-                <li>→ Welsh: <a class="new" href="https://en.wiktionary.org/w/index.php?title=miwsig&amp;action=edit&amp;redlink=1">miwsig</a></li>
-              </ul>
-            ]]></html>
-          </section>
-
-          <!-- 1.4.4 Translations: one fold per sense, the three the reference carries. -->
-          <section id="Translations" level="4" edit="8">
-            <title>Translations</title>
-            <html><![CDATA[
-                        <details class="wk-entry__translations">
-                <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">sound, organized in time in a melodious way</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
-
-                <p class="wk-entry__tt-pref">[<span class="wk-entry__tt-pref-button" role="button">Select preferred languages</span>]</p>
-                <div class="wk-entry__tt-body">
-                  <ul class="wk-entry__tt-list">
-                    <li>Abkhaz: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%B0%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0&amp;action=edit&amp;redlink=1">амузика</a> (amuzikʼa)</li>
-                    <li>Acehnese: <a href="https://en.wiktionary.org/wiki/musik#Acehnese">musik</a></li>
-                    <li>Afrikaans: <a href="https://en.wiktionary.org/wiki/musiek#Afrikaans">musiek</a> <a class="wk-entry__tt-pos" href="https://af.wiktionary.org/wiki/musiek">(af)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Albanian: <a href="https://en.wiktionary.org/wiki/muzik%C3%AB#Albanian">muzikë</a> <a class="wk-entry__tt-pos" href="https://sq.wiktionary.org/wiki/muzik%C3%AB">(sq)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=m%C3%ABzik%C3%AB&amp;action=edit&amp;redlink=1">mëzikë</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Altai:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Southern Altai: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Southern_Altai">музыка</a> (muzïka), <a href="https://en.wiktionary.org/wiki/%D0%BA%D3%B1%D3%B1#Southern_Altai">кӱӱ</a> (küü)</li>
-                      </ul>
-                    </li>
-                    <li>Amharic: <a href="https://en.wiktionary.org/wiki/%E1%88%99%E1%8B%9A%E1%89%83#Amharic">ሙዚቃ</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (muziḳa)</li>
-                    <li>Antillean Creole: <a href="https://en.wiktionary.org/wiki/mizik#Antillean_Creole">mizik</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Arabic: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89#Arabic">مُوسِيقَى</a> <a class="wk-entry__tt-pos" href="https://ar.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89">(ar)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqā) or <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D8%A7#Arabic">مُوسِيقَا</a> <a class="wk-entry__tt-pos" href="https://ar.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D8%A7">(ar)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqā), <a href="https://en.wiktionary.org/wiki/%D8%B7%D8%B1%D8%A8#Arabic">طَرَب</a> <a class="wk-entry__tt-pos" href="https://ar.wiktionary.org/wiki/%D8%B7%D8%B1%D8%A8">(ar)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr> (ṭarab)
-                      <ul class="wk-entry__tt-sub">
-                        <li>Egyptian Arabic: <a href="https://en.wiktionary.org/wiki/%D9%85%D8%B2%D9%8A%D9%83%D8%A7#Egyptian_Arabic">مزّيكا</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mazzīka)</li>
-                        <li>Hijazi Arabic: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%89#Hijazi_Arabic">موسيقى</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (musīga)</li>
-                      </ul>
-                    </li>
-                    <li>Aragonese: <a href="https://en.wiktionary.org/wiki/musica#Aragonese">musica</a> <a class="wk-entry__tt-pos" href="https://an.wiktionary.org/wiki/musica">(an)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=mosica&amp;action=edit&amp;redlink=1">mosica</a> <a class="wk-entry__tt-pos" href="https://an.wiktionary.org/wiki/mosica">(an)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Aramaic:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Assyrian Neo-Aramaic: <a href="https://en.wiktionary.org/wiki/%DC%A1%DC%98%DC%A3%DC%9D%DC%A9%DC%90#Assyrian_Neo-Aramaic">ܡܘܼܣܝܼܩܹܐ</a> (mūsīqē), <a href="https://en.wiktionary.org/wiki/%DC%99%DC%A1%DC%AA%DC%90#Assyrian_Neo-Aramaic">ܙܸܡܪܵܐ</a> (zimrā)</li>
-                        <li>Classical Syriac: <a href="https://en.wiktionary.org/wiki/%DC%99%DC%A1%DC%AA%DC%90#Classical_Syriac">ܙܡܪܐ</a> (zmārā)</li>
-                      </ul>
-                    </li>
-                    <li>Armenian: <a href="https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6#Armenian">երաժշտություն</a> <a class="wk-entry__tt-pos" href="https://hy.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6">(hy)</a> (eražštutʻyun)</li>
-                    <li>Aromanian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=muzic%C3%A3&amp;action=edit&amp;redlink=1">muzicã</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Assamese: <a href="https://en.wiktionary.org/wiki/%E0%A6%B8%E0%A6%82%E0%A6%97%E0%A7%80%E0%A6%A4#Assamese">সংগীত</a> (xoṅgit)</li>
-                    <li>Asturian: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Asturian">música</a> <a class="wk-entry__tt-pos" href="https://ast.wiktionary.org/wiki/m%C3%BAsica">(ast)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Azerbaijani: <a href="https://en.wiktionary.org/wiki/musiqi#Azerbaijani">musiqi</a> <a class="wk-entry__tt-pos" href="https://az.wiktionary.org/wiki/musiqi">(az)</a></li>
-                    <li>Balinese: <a href="https://en.wiktionary.org/wiki/musik#Balinese">musik</a></li>
-                    <li>Bashkir: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Bashkir">музыка</a> (muzïka)</li>
-                    <li>Basque: <a href="https://en.wiktionary.org/wiki/musika#Basque">musika</a></li>
-                    <li>Belarusian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Belarusian">му́зыка</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzyka)</li>
-                    <li>Bengali: <a href="https://en.wiktionary.org/wiki/%E0%A6%B8%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%A4#Bengali">সঙ্গীত</a> <a class="wk-entry__tt-pos" href="https://bn.wiktionary.org/wiki/%E0%A6%B8%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%80%E0%A6%A4">(bn)</a> (śoṅgit), <a href="https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%A8#Bengali">গান</a> <a class="wk-entry__tt-pos" href="https://bn.wiktionary.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%A8">(bn)</a> (gan)</li>
-                    <li>Breton: <a class="new" href="https://en.wiktionary.org/w/index.php?title=sonerezh&amp;action=edit&amp;redlink=1">sonerezh</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Bulgarian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Bulgarian">му́зика</a> <a class="wk-entry__tt-pos" href="https://bg.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0">(bg)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzika)</li>
-                    <li>Burmese: <a href="https://en.wiktionary.org/wiki/%E1%80%82%E1%80%AE%E1%80%90#Burmese">ဂီတ</a> <a class="wk-entry__tt-pos" href="https://my.wiktionary.org/wiki/%E1%80%82%E1%80%AE%E1%80%90">(my)</a> (gita.)</li>
-                    <li>Buryat: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D1%85%D2%AF%D0%B3%D0%B6%D1%8D%D0%BC&amp;action=edit&amp;redlink=1">хүгжэм</a> (xügžem)</li>
-                    <li>Carpathian Rusyn: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Carpathian_Rusyn">музика</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (muzyka)</li>
-                    <li>Catalan: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Catalan">música</a> <a class="wk-entry__tt-pos" href="https://ca.wiktionary.org/wiki/m%C3%BAsica">(ca)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Old Catalan: <a href="https://en.wiktionary.org/wiki/musica#Old_Catalan">musica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Chechen: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Chechen">музыка</a> (muzyka), <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D1%8D%D1%88%D0%B0%D1%80&amp;action=edit&amp;redlink=1">эшар</a> (ešar)</li>
-                    <li>Cherokee: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E1%8F%97%E1%8E%A7%E1%8F%83%E1%8E%A9%E1%8F%9B&amp;action=edit&amp;redlink=1">ᏗᎧᏃᎩᏛ</a> (dikanogidv)</li>
-                    <li>Chinese:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Cantonese: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Cantonese">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Cantonese">音乐</a> (jam1 ngok6)</li>
-                        <li>Dungan: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%B9%D0%B8%D0%BD%D0%B9%D2%AF%D3%99&amp;action=edit&amp;redlink=1">йинйүә</a> (yinyüə)</li>
-                        <li>Eastern Min: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Eastern_Min">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Eastern_Min">音乐</a> (ĭng-ngŏk)</li>
-                        <li>Hakka: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Hakka">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Hakka">音乐</a> (yîm-ngo̍k)</li>
-                        <li>Hokkien: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Hokkien">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Hokkien">音乐</a> <a class="wk-entry__tt-pos" href="https://zh-min-nan.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82">(zh-min-nan)</a> (im-ga̍k)</li>
-                        <li>Mandarin: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Mandarin">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Mandarin">音乐</a> <a class="wk-entry__tt-pos" href="https://zh.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82">(zh)</a> (yīnyuè)</li>
-                        <li>Wu: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Wu">音樂</a> / <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E4%B9%90#Wu">音乐</a></li>
-                      </ul>
-                    </li>
-                    <li>Chuvash: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%BA%D3%97%D0%B2%D3%97&amp;action=edit&amp;redlink=1">кӗвӗ</a> (kĕvĕ), <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D1%81%D3%91%D0%BA#Chuvash">мусӑк</a> (mus̬ăk)</li>
-                    <li>Coptic: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E2%B2%9F%E2%B2%A9%E2%B2%97%E2%B2%97%E2%B2%89&amp;action=edit&amp;redlink=1">ⲟⲩⲗⲗⲉ</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (oulle)</li>
-                    <li>Cornish: <a href="https://en.wiktionary.org/wiki/musik#Cornish">musik</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/ilow#Cornish">ilow</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Corsican: <a href="https://en.wiktionary.org/wiki/musica#Corsican">musica</a> <a class="wk-entry__tt-pos" href="https://co.wiktionary.org/wiki/musica">(co)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Czech: <a href="https://en.wiktionary.org/wiki/hudba#Czech">hudba</a> <a class="wk-entry__tt-pos" href="https://cs.wiktionary.org/wiki/hudba">(cs)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/muzika#Czech">muzika</a> <a class="wk-entry__tt-pos" href="https://cs.wiktionary.org/wiki/muzika">(cs)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Danish: <a href="https://en.wiktionary.org/wiki/musik#Danish">musik</a> <a class="wk-entry__tt-pos" href="https://da.wiktionary.org/wiki/musik">(da)</a> <abbr class="wk-entry__gender" title="common gender">c</abbr></li>
-                    <li>Dhivehi: <a href="https://en.wiktionary.org/wiki/%DE%89%DE%A8%DE%87%DE%AA%DE%92%DE%A8%DE%86%DE%B0#Dhivehi">މިއުޒިކް</a> (miuzik̊)</li>
-                    <li>Dutch: <a href="https://en.wiktionary.org/wiki/muziek#Dutch">muziek</a> <a class="wk-entry__tt-pos" href="https://nl.wiktionary.org/wiki/muziek">(nl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>East Circassian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D1%8D#East_Circassian">музыкэ</a> (muzəkɛ)</li>
-                    <li>Elfdalian: <a href="https://en.wiktionary.org/wiki/musik#Elfdalian">musik</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Erzya: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Erzya">музыка</a> (muzïka), <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D1%81%D0%B5%D0%B4%D1%8F%D0%BC%D0%BE&amp;action=edit&amp;redlink=1">седямо</a> (seďamo)</li>
-                    <li>Esperanto: <a href="https://en.wiktionary.org/wiki/muziko#Esperanto">muziko</a> <a class="wk-entry__tt-pos" href="https://eo.wiktionary.org/wiki/muziko">(eo)</a></li>
-                    <li>Estonian: <a href="https://en.wiktionary.org/wiki/muusika#Estonian">muusika</a> <a class="wk-entry__tt-pos" href="https://et.wiktionary.org/wiki/muusika">(et)</a></li>
-                    <li>Farefare: <a class="new" href="https://en.wiktionary.org/w/index.php?title=y%CA%8B%CA%8Bm%CA%8Bm&amp;action=edit&amp;redlink=1">yʋʋmʋm</a></li>
-                    <li>Faroese: <a href="https://en.wiktionary.org/wiki/t%C3%B3nleikur#Faroese">tónleikur</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Finnish: <a href="https://en.wiktionary.org/wiki/musiikki#Finnish">musiikki</a> <a class="wk-entry__tt-pos" href="https://fi.wiktionary.org/wiki/musiikki">(fi)</a></li>
-                    <li>French: <a href="https://en.wiktionary.org/wiki/musique#French">musique</a> <a class="wk-entry__tt-pos" href="https://fr.wiktionary.org/wiki/musique">(fr)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Middle French: <a href="https://en.wiktionary.org/wiki/musique#Middle_French">musique</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                        <li>Old French: <a href="https://en.wiktionary.org/wiki/musique#Old_French">musique</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/musike#Old_French">musike</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Frisian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>West Frisian: <a href="https://en.wiktionary.org/wiki/muzyk#West_Frisian">muzyk</a> <a class="wk-entry__tt-pos" href="https://fy.wiktionary.org/wiki/muzyk">(fy)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Friulian: <a href="https://en.wiktionary.org/wiki/musiche#Friulian">musiche</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Galician: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Galician">música</a> <a class="wk-entry__tt-pos" href="https://gl.wiktionary.org/wiki/m%C3%BAsica">(gl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Georgian: <a href="https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%A3%E1%83%A1%E1%83%98%E1%83%99%E1%83%90#Georgian">მუსიკა</a> <a class="wk-entry__tt-pos" href="https://ka.wiktionary.org/wiki/%E1%83%9B%E1%83%A3%E1%83%A1%E1%83%98%E1%83%99%E1%83%90">(ka)</a> (musiḳa)</li>
-                    <li>German: (<i class="wk-entry__tt-qual">sound, composition</i>) <a href="https://en.wiktionary.org/wiki/Musikst%C3%BCck#German">Musikstück</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Musikst%C3%BCck">(de)</a>, <a href="https://en.wiktionary.org/wiki/Musik#German">Musik</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Musik">(de)</a>; (<i class="wk-entry__tt-qual">art</i>) <a href="https://en.wiktionary.org/wiki/Musik#German">Musik</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Musik">(de)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/Tonkunst#German">Tonkunst</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Tonkunst">(de)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Bavarian: <a href="https://en.wiktionary.org/wiki/Musi#Bavarian">Musi</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Greek: <a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE#Greek">μουσική</a> <a class="wk-entry__tt-pos" href="https://el.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE">(el)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mousikí)
-                      <ul class="wk-entry__tt-sub">
-                        <li>Ancient Greek: <a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE#Ancient_Greek">μουσική</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mousikḗ)</li>
-                      </ul>
-                    </li>
-                    <li>Greenlandic: <a class="new" href="https://en.wiktionary.org/w/index.php?title=nipilersorneq&amp;action=edit&amp;redlink=1">nipilersorneq</a></li>
-                    <li>Guianese Creole: <a href="https://en.wiktionary.org/wiki/lanmizik#Guianese_Creole">lanmizik</a></li>
-                    <li>Gujarati: <a href="https://en.wiktionary.org/wiki/%E0%AA%B8%E0%AA%82%E0%AA%97%E0%AB%80%E0%AA%A4#Gujarati">સંગીત</a> <abbr class="wk-entry__gender" title="neuter gender">n</abbr> (saṅgīt)</li>
-                    <li>Haitian Creole: <a href="https://en.wiktionary.org/wiki/mizik#Haitian_Creole">mizik</a></li>
-                    <li>Hawaiian: <a href="https://en.wiktionary.org/wiki/mele#Hawaiian">mele</a> (<i class="wk-entry__tt-qual">vocal</i>), <a class="new" href="https://en.wiktionary.org/w/index.php?title=pila_ho%CA%BBokani&amp;action=edit&amp;redlink=1">pila hoʻokani</a> (<i class="wk-entry__tt-qual">instrumental</i>)</li>
-                    <li>Hebrew: <a href="https://en.wiktionary.org/wiki/%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94#Hebrew">מוּזִיקָה</a> <a class="wk-entry__tt-pos" href="https://he.wiktionary.org/wiki/%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94">(he)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzika)</li>
-                    <li>Hiligaynon: <a href="https://en.wiktionary.org/wiki/musika#Hiligaynon">musika</a></li>
-                    <li>Hindi: <a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4#Hindi">संगीत</a> <a class="wk-entry__tt-pos" href="https://hi.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4">(hi)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr> (saṅgīt), <a href="https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A5%82%E0%A4%B8%E0%A5%80%E0%A4%95%E0%A4%BC%E0%A5%80#Hindi">मूसीक़ी</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqī)</li>
-                    <li>Hungarian: <a href="https://en.wiktionary.org/wiki/zene#Hungarian">zene</a> <a class="wk-entry__tt-pos" href="https://hu.wiktionary.org/wiki/zene">(hu)</a>, <a href="https://en.wiktionary.org/wiki/muzsika#Hungarian">muzsika</a> <a class="wk-entry__tt-pos" href="https://hu.wiktionary.org/wiki/muzsika">(hu)</a></li>
-                    <li>Icelandic: <a href="https://en.wiktionary.org/wiki/t%C3%B3nlist#Icelandic">tónlist</a> <a class="wk-entry__tt-pos" href="https://is.wiktionary.org/wiki/t%C3%B3nlist">(is)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/hlj%C3%B3mlist#Icelandic">hljómlist</a> <a class="wk-entry__tt-pos" href="https://is.wiktionary.org/wiki/hlj%C3%B3mlist">(is)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/m%C3%BAs%C3%ADk#Icelandic">músík</a> <a class="wk-entry__tt-pos" href="https://is.wiktionary.org/wiki/m%C3%BAs%C3%ADk">(is)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Ido: <a href="https://en.wiktionary.org/wiki/muziko#Ido">muziko</a> <a class="wk-entry__tt-pos" href="https://io.wiktionary.org/wiki/muziko">(io)</a></li>
-                    <li>Indonesian: <a href="https://en.wiktionary.org/wiki/musik#Indonesian">musik</a> <a class="wk-entry__tt-pos" href="https://id.wiktionary.org/wiki/musik">(id)</a></li>
-                    <li>Ingrian: <a href="https://en.wiktionary.org/wiki/muuz%D1%8Ckka#Ingrian">muuzьkka</a></li>
-                    <li>Irish: <a href="https://en.wiktionary.org/wiki/ceol#Irish">ceol</a> <a class="wk-entry__tt-pos" href="https://ga.wiktionary.org/wiki/ceol">(ga)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Old Irish: <a href="https://en.wiktionary.org/wiki/ce%C3%B3l#Old_Irish">ceól</a> <abbr class="wk-entry__gender" title="neuter gender">n</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Italian: <a href="https://en.wiktionary.org/wiki/musica#Italian">musica</a> <a class="wk-entry__tt-pos" href="https://it.wiktionary.org/wiki/musica">(it)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Jamaican Creole: <a href="https://en.wiktionary.org/wiki/myuuzik#Jamaican_Creole">myuuzik</a></li>
-                    <li>Japanese: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A5%BD#Japanese">音楽</a> <a class="wk-entry__tt-pos" href="https://ja.wiktionary.org/wiki/%E9%9F%B3%E6%A5%BD">(ja)</a> (おんがく, ongaku), <a href="https://en.wiktionary.org/wiki/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF#Japanese">ミュージック</a> <a class="wk-entry__tt-pos" href="https://ja.wiktionary.org/wiki/%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF">(ja)</a> (myūjikku)</li>
-                    <li>Javanese: <a href="https://en.wiktionary.org/wiki/musik#Javanese">musik</a></li>
-                    <li>Kabuverdianu: <a class="new" href="https://en.wiktionary.org/w/index.php?title=m%C3%BAzika&amp;action=edit&amp;redlink=1">múzika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Kalmyk: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%BA%D3%A9%D0%B3%D2%97%D0%BC&amp;action=edit&amp;redlink=1">көгҗм</a> (kögjm)</li>
-                    <li>Kannada: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%B2%B8%E0%B2%82%E0%B2%97%E0%B3%80%E0%B2%A4&amp;action=edit&amp;redlink=1">ಸಂಗೀತ</a> <a class="wk-entry__tt-pos" href="https://kn.wiktionary.org/wiki/%E0%B2%B8%E0%B2%82%E0%B2%97%E0%B3%80%E0%B2%A4">(kn)</a> (saṅgīta)</li>
-                    <li>Kashmiri: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D9%85%D9%88%D8%B3%DB%8C%D9%96%D9%82%DB%8C&amp;action=edit&amp;redlink=1">موسیٖقی</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (mōsīqī)</li>
-                    <li>Kashubian: <a href="https://en.wiktionary.org/wiki/m%C3%B9zyka#Kashubian">mùzyka</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Kazakh: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Kazakh">музыка</a> <a class="wk-entry__tt-pos" href="https://kk.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0">(kk)</a> (muwzıka), <a href="https://en.wiktionary.org/wiki/%D1%81%D0%B0%D0%B7#Kazakh">саз</a> (saz)</li>
-                    <li>Khmer: <a href="https://en.wiktionary.org/wiki/%E1%9E%97%E1%9F%92%E1%9E%9B%E1%9F%81%E1%9E%84#Khmer">ភ្លេង</a> <a class="wk-entry__tt-pos" href="https://km.wiktionary.org/wiki/%E1%9E%97%E1%9F%92%E1%9E%9B%E1%9F%81%E1%9E%84">(km)</a> (phleing), <a href="https://en.wiktionary.org/wiki/%E1%9E%8F%E1%9E%93%E1%9F%92%E1%9E%8F%E1%9F%92%E1%9E%9A%E1%9E%B8#Khmer">តន្ត្រី</a> (dɑntrəy)</li>
-                    <li>Kituba: <a href="https://en.wiktionary.org/wiki/miziki#Kituba">miziki</a></li>
-                    <li>Korean: <a href="https://en.wiktionary.org/wiki/%EC%9D%8C%EC%95%85#Korean">음악(音樂)</a> <a class="wk-entry__tt-pos" href="https://ko.wiktionary.org/wiki/%EC%9D%8C%EC%95%85">(ko)</a> (eumak)</li>
-                    <li>Kurdish:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Central Kurdish: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Central_Kurdish">موسیقی</a> (musîqî), <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D9%85%D9%88%D8%B3%DB%8C%D9%82%D8%A7&amp;action=edit&amp;redlink=1">موسیقا</a> (musîqa), <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D9%88%D8%B2%DB%8C%DA%A9#Central_Kurdish">مووزیک</a> (mûzîk), <a href="https://en.wiktionary.org/wiki/%D9%85%DB%86%D8%B3%DB%8C%D9%82%D8%A7#Central_Kurdish">مۆسیقا</a> <a class="wk-entry__tt-pos" href="https://ckb.wiktionary.org/wiki/%D9%85%DB%86%D8%B3%DB%8C%D9%82%D8%A7">(ckb)</a> (mosîqa)</li>
-                        <li>Northern Kurdish: <a href="https://en.wiktionary.org/wiki/muz%C3%AEk#Northern_Kurdish">muzîk</a> <a class="wk-entry__tt-pos" href="https://ku.wiktionary.org/wiki/muz%C3%AEk">(ku)</a></li>
-                      </ul>
-                    </li>
-                    <li>Kyrgyz: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Kyrgyz">музыка</a> <a class="wk-entry__tt-pos" href="https://ky.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0">(ky)</a> (muzıka)</li>
-                    <li>Ladin: <i class="wk-entry__tt-req">please add this translation if you can</i></li>
-                    <li>Ladino: <a href="https://en.wiktionary.org/wiki/muzika#Ladino">muzika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94#Ladino">מוזיקה</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Lao: <a href="https://en.wiktionary.org/wiki/%E0%BA%94%E0%BA%BB%E0%BA%99%E0%BA%95%E0%BA%B5#Lao">ດົນຕີ</a> <a class="wk-entry__tt-pos" href="https://lo.wiktionary.org/wiki/%E0%BA%94%E0%BA%BB%E0%BA%99%E0%BA%95%E0%BA%B5">(lo)</a> (don tī), <a href="https://en.wiktionary.org/wiki/%E0%BB%80%E0%BA%9E%E0%BA%87#Lao">ເພງ</a> (phēng)</li>
-                    <li>Latin: (<i class="wk-entry__tt-qual">art</i>) <a href="https://en.wiktionary.org/wiki/musica#Latin">mūsica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/musice#Latin">mūsicē</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Latvian: <a href="https://en.wiktionary.org/wiki/m%C5%ABzika#Latvian">mūzika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Ligurian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=m%C3%BBxica&amp;action=edit&amp;redlink=1">mûxica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Lingala: <a href="https://en.wiktionary.org/wiki/miziki#Lingala">miziki</a></li>
-                    <li>Lithuanian: <a href="https://en.wiktionary.org/wiki/muzika#Lithuanian">muzika</a> <a class="wk-entry__tt-pos" href="https://lt.wiktionary.org/wiki/muzika">(lt)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Lombard: <a href="https://en.wiktionary.org/wiki/musica#Lombard">musica</a> <a class="wk-entry__tt-pos" href="https://lmo.wiktionary.org/wiki/musica">(lmo)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Louisiana Creole: <a href="https://en.wiktionary.org/wiki/mizik#Louisiana_Creole">mizik</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Low German:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Dutch Low Saxon: <a href="https://en.wiktionary.org/wiki/meziek#Low_German">meziek</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr></li>
-                        <li>German Low German: <a href="https://en.wiktionary.org/wiki/Musik#Low_German">Musik</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Luxembourgish: <a href="https://en.wiktionary.org/wiki/Musek#Luxembourgish">Musek</a> <a class="wk-entry__tt-pos" href="https://lb.wiktionary.org/wiki/Musek">(lb)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Macedonian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Macedonian">музика</a> <a class="wk-entry__tt-pos" href="https://mk.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0">(mk)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (muzika)</li>
-                    <li>Maguindanao: <a class="new" href="https://en.wiktionary.org/w/index.php?title=gunigunien&amp;action=edit&amp;redlink=1">gunigunien</a></li>
-                    <li>Malay: <a href="https://en.wiktionary.org/wiki/muzik#Malay">muzik</a> <a class="wk-entry__tt-pos" href="https://ms.wiktionary.org/wiki/muzik">(ms)</a>, <a href="https://en.wiktionary.org/wiki/gita#Malay">gita</a> (<i class="wk-entry__tt-qual">archaic, now obsolete</i>), <a href="https://en.wiktionary.org/wiki/bunyi-bunyian#Malay">bunyi-bunyian</a> <a class="wk-entry__tt-pos" href="https://ms.wiktionary.org/wiki/bunyi-bunyian">(ms)</a></li>
-                    <li>Malayalam: <a href="https://en.wiktionary.org/wiki/%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%80%E0%B4%A4%E0%B4%82#Malayalam">സംഗീതം</a> <a class="wk-entry__tt-pos" href="https://ml.wiktionary.org/wiki/%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%80%E0%B4%A4%E0%B4%82">(ml)</a> (saṅgītaṁ)</li>
-                    <li>Maltese: <a href="https://en.wiktionary.org/wiki/mu%C5%BCika#Maltese">mużika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Manchu: <a href="https://en.wiktionary.org/wiki/%E1%A1%B4%E1%A1%A0%E1%A0%AE%E1%A1%A0%E1%A0%A8#Manchu">ᡴᡠᠮᡠᠨ</a> (kumun)</li>
-                    <li>Manx: <a class="new" href="https://en.wiktionary.org/w/index.php?title=bingys&amp;action=edit&amp;redlink=1">bingys</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr>, <a href="https://en.wiktionary.org/wiki/kiaull#Manx">kiaull</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Maranao: <a class="new" href="https://en.wiktionary.org/w/index.php?title=bonibonian&amp;action=edit&amp;redlink=1">bonibonian</a></li>
-                    <li>Marathi: <a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4#Marathi">संगीत</a> <abbr class="wk-entry__gender" title="neuter gender">n</abbr> (saṅgīt)</li>
-                    <li>Mauritian Creole: <a href="https://en.wiktionary.org/wiki/lamizik#Mauritian_Creole">lamizik</a></li>
-                    <li>Middle English: <a href="https://en.wiktionary.org/wiki/musike#Middle_English">musike</a>, <a href="https://en.wiktionary.org/wiki/drem#Middle_English">drem</a>, <a href="https://en.wiktionary.org/wiki/song#Middle_English">song</a></li>
-                    <li>Minangkabau: <a href="https://en.wiktionary.org/wiki/musik#Minangkabau">musik</a> <a class="wk-entry__tt-pos" href="https://min.wiktionary.org/wiki/musik">(min)</a></li>
-                    <li>Mixtec:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Chayuco Mixtec: <a href="https://en.wiktionary.org/wiki/mazica#Chayuco_Mixtec">mazica</a></li>
-                      </ul>
-                    </li>
-                    <li>Mizo: <a href="https://en.wiktionary.org/wiki/rimawi#Mizo">rimawi</a></li>
-                    <li>Mòcheno: <a href="https://en.wiktionary.org/wiki/musik#M%C3%B2cheno">musik</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Mongolian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Cyrillic: <a href="https://en.wiktionary.org/wiki/%D1%85%D3%A9%D0%B3%D0%B6%D0%B8%D0%BC#Mongolian">хөгжим</a> <a class="wk-entry__tt-pos" href="https://mn.wiktionary.org/wiki/%D1%85%D3%A9%D0%B3%D0%B6%D0%B8%D0%BC">(mn)</a> (xögžim)</li>
-                        <li>Mongolian script: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E1%A0%AC%E1%A0%A5%E1%A0%AD%E1%A0%B5%E1%A0%A2%E1%A0%AE&amp;action=edit&amp;redlink=1">ᠬᠥᠭᠵᠢᠮ</a> (kögǰim)</li>
-                      </ul>
-                    </li>
-                    <li>Mwani: <a href="https://en.wiktionary.org/wiki/ngoma#Mwani">ngoma</a></li>
-                    <li>Nahuatl: <a class="new" href="https://en.wiktionary.org/w/index.php?title=tlatzotzontli&amp;action=edit&amp;redlink=1">tlatzotzontli</a></li>
-                    <li>Neapolitan: <a href="https://en.wiktionary.org/wiki/museca#Neapolitan">museca</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Nepali: <a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4#Nepali">संगीत</a> (saṅgīt)</li>
-                    <li>Norman: <a href="https://en.wiktionary.org/wiki/musique#Norman">musique</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (<i class="wk-entry__tt-qual">continental Normandy</i>), <a href="https://en.wiktionary.org/wiki/m%C3%BBsique#Norman">mûsique</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (<i class="wk-entry__tt-qual">Jersey</i>)</li>
-                    <li>Norwegian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Bokmål: <a href="https://en.wiktionary.org/wiki/musikk#Norwegian_Bokm%C3%A5l">musikk</a> <a class="wk-entry__tt-pos" href="https://no.wiktionary.org/wiki/musikk">(no)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Nyole (Uganda): <a href="https://en.wiktionary.org/wiki/ebyembo#Nyole_(Uganda)">ebyembo</a> class <abbr class="wk-entry__gender" title="noun class 8">8</abbr></li>
-                    <li>Occitan: <a href="https://en.wiktionary.org/wiki/musica#Occitan">musica</a> <a class="wk-entry__tt-pos" href="https://oc.wiktionary.org/wiki/musica">(oc)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Old Occitan: <a class="new" href="https://en.wiktionary.org/w/index.php?title=muzica&amp;action=edit&amp;redlink=1">muzica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Odia: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%AC%B8%E0%AC%82%E0%AC%97%E0%AD%80%E0%AC%A4&amp;action=edit&amp;redlink=1">ସଂଗୀତ</a> <a class="wk-entry__tt-pos" href="https://or.wiktionary.org/wiki/%E0%AC%B8%E0%AC%82%E0%AC%97%E0%AD%80%E0%AC%A4">(or)</a> (saṅgita)</li>
-                    <li>Okinawan: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A5%BD#Okinawan">音楽</a> (うんがく, ungaku)</li>
-                    <li>Old English: <a href="https://en.wiktionary.org/wiki/dream#Old_English">drēam</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Old Galician-Portuguese: <a href="https://en.wiktionary.org/wiki/musica#Old_Galician-Portuguese">musica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Ossetian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D3%95&amp;action=edit&amp;redlink=1">музыкӕ</a> (muzykæ)</li>
-                    <li>Pannonian Rusyn: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Pannonian_Rusyn">музика</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (muzika)</li>
-                    <li>Pashto: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%D9%8A%D9%82%D9%8A#Pashto">موسيقي</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (musiqi)</li>
-                    <li>Persian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Classical Persian: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Persian">مُوسِیقِی</a> (mūsīqī)</li>
-                        <li>Dari: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Persian">مُوسِیقِی</a> (mūsīqī)</li>
-                        <li>Iranian Persian: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Persian">موسیقی</a> <a class="wk-entry__tt-pos" href="https://fa.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C">(fa)</a> (musiġi), <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B2%DB%8C%DA%A9#Persian">موزیک</a> <a class="wk-entry__tt-pos" href="https://fa.wiktionary.org/wiki/%D9%85%D9%88%D8%B2%DB%8C%DA%A9">(fa)</a> (muzik)</li>
-                      </ul>
-                    </li>
-                    <li>Picard: <a href="https://en.wiktionary.org/wiki/musique#Picard">musique</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Piedmontese: <a href="https://en.wiktionary.org/wiki/m%C3%B9sica#Piedmontese">mùsica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Polish: <a href="https://en.wiktionary.org/wiki/muzyka#Polish">muzyka</a> <a class="wk-entry__tt-pos" href="https://pl.wiktionary.org/wiki/muzyka">(pl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/g%C4%99d%C5%BAba#Polish">gędźba</a> <a class="wk-entry__tt-pos" href="https://pl.wiktionary.org/wiki/g%C4%99d%C5%BAba">(pl)</a> (<i class="wk-entry__tt-qual">obsolete</i>)
-                      <ul class="wk-entry__tt-sub">
-                        <li>Old Polish: <a href="https://en.wiktionary.org/wiki/g%C4%99d%C5%BAba#Old_Polish">gędźba</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Portuguese: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Portuguese">música</a> <a class="wk-entry__tt-pos" href="https://pt.wiktionary.org/wiki/m%C3%BAsica">(pt)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Punjabi: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A8%B8%E0%A9%B0%E0%A8%97%E0%A9%80%E0%A8%A4&amp;action=edit&amp;redlink=1">ਸੰਗੀਤ</a> <a class="wk-entry__tt-pos" href="https://pa.wiktionary.org/wiki/%E0%A8%B8%E0%A9%B0%E0%A8%97%E0%A9%80%E0%A8%A4">(pa)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr> (saṅgīt)
-                      <ul class="wk-entry__tt-sub">
-                        <li>Western Punjabi: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Punjabi">موسیقی</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (moseqī)</li>
-                      </ul>
-                    </li>
-                    <li>Réunion Creole French: <a href="https://en.wiktionary.org/wiki/mizik#R%C3%A9union_Creole_French">mizik</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Rohingya: <a href="https://en.wiktionary.org/wiki/gan#Rohingya">gan</a>, <a href="https://en.wiktionary.org/wiki/tal#Rohingya">tal</a></li>
-                    <li>Romagnol: <a href="https://en.wiktionary.org/wiki/m%C3%B9%C8%99ica#Romagnol">mùșica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Romanian: <a href="https://en.wiktionary.org/wiki/muzic%C4%83#Romanian">muzică</a> <a class="wk-entry__tt-pos" href="https://ro.wiktionary.org/wiki/muzic%C4%83">(ro)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Romansh: <a href="https://en.wiktionary.org/wiki/musica#Romansh">musica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Russian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Russian">му́зыка</a> <a class="wk-entry__tt-pos" href="https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0">(ru)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzyka)</li>
-                    <li>Sami:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Northern Sami: <a href="https://en.wiktionary.org/wiki/musihkka#Northern_Sami">musihkka</a></li>
-                      </ul>
-                    </li>
-                    <li>Sanskrit: <a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%80%E0%A4%A4#Sanskrit">सङ्गीत</a> <a class="wk-entry__tt-pos" href="https://sa.wiktionary.org/wiki/%E0%A4%B8%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A5%80%E0%A4%A4">(sa)</a> <abbr class="wk-entry__gender" title="neuter gender">n</abbr> (saṅgīta)</li>
-                    <li>Sardinian: <a href="https://en.wiktionary.org/wiki/m%C3%B9sica#Sardinian">mùsica</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=m%C3%B9siga&amp;action=edit&amp;redlink=1">mùsiga</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Scots: <a class="new" href="https://en.wiktionary.org/w/index.php?title=muisic&amp;action=edit&amp;redlink=1">muisic</a></li>
-                    <li>Scottish Gaelic: <a href="https://en.wiktionary.org/wiki/ce%C3%B2l#Scottish_Gaelic">ceòl</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Serbo-Croatian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Cyrillic: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Serbo-Croatian">му̀зика</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/%D0%B3%D0%BB%D0%B0%D0%B7%D0%B1%D0%B0#Serbo-Croatian">гла̀зба</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                        <li>Latin: <a href="https://en.wiktionary.org/wiki/muzika#Serbo-Croatian">mùzika</a> <a class="wk-entry__tt-pos" href="https://sh.wiktionary.org/wiki/muzika">(sh)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/glazba#Serbo-Croatian">glàzba</a> <a class="wk-entry__tt-pos" href="https://sh.wiktionary.org/wiki/glazba">(sh)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Shan: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E1%81%B5%E1%82%82%E1%81%A2%E1%80%99%E1%80%BA%E1%80%B8%E1%82%81%E1%82%86%E1%82%87&amp;action=edit&amp;redlink=1">ၵႂၢမ်းႁႆႇ</a> (kwáam hài)</li>
-                    <li>Sicilian: <a href="https://en.wiktionary.org/wiki/m%C3%B9sica#Sicilian">mùsica</a> <a class="wk-entry__tt-pos" href="https://scn.wiktionary.org/wiki/m%C3%B9sica">(scn)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Sindhi: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D9%85%D9%8A%D9%88%D8%B2%DA%AA&amp;action=edit&amp;redlink=1">ميوزڪ</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (meozk)</li>
-                    <li>Sinhalese: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%B7%83%E0%B6%82%E0%B6%9C%E0%B7%93%E0%B6%AD%E0%B6%BA&amp;action=edit&amp;redlink=1">සංගීතය</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr> (saṁgītaya)</li>
-                    <li>Slovak: <a href="https://en.wiktionary.org/wiki/hudba#Slovak">hudba</a> <a class="wk-entry__tt-pos" href="https://sk.wiktionary.org/wiki/hudba">(sk)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/muzika#Slovak">muzika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Slovene: <a href="https://en.wiktionary.org/wiki/glasba#Slovene">glasba</a> <a class="wk-entry__tt-pos" href="https://sl.wiktionary.org/wiki/glasba">(sl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Sorbian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Lower Sorbian: <a href="https://en.wiktionary.org/wiki/muzika#Lower_Sorbian">muzika</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                        <li>Upper Sorbian: <a href="https://en.wiktionary.org/wiki/hud%C5%BAba#Upper_Sorbian">hudźba</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Sotho: <a href="https://en.wiktionary.org/wiki/mmino#Sotho">mmino</a></li>
-                    <li>Spanish: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Spanish">música</a> <a class="wk-entry__tt-pos" href="https://es.wiktionary.org/wiki/m%C3%BAsica">(es)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Old Spanish: <a href="https://en.wiktionary.org/wiki/musica#Old_Spanish">musica</a></li>
-                      </ul>
-                    </li>
-                    <li>Sranan Tongo: <a href="https://en.wiktionary.org/wiki/poku#Sranan_Tongo">poku</a></li>
-                    <li>Swahili: <a href="https://en.wiktionary.org/wiki/muziki#Swahili">muziki</a> <a class="wk-entry__tt-pos" href="https://sw.wiktionary.org/wiki/muziki">(sw)</a> class <abbr class="wk-entry__gender" title="noun class 3">3</abbr></li>
-                    <li>Swedish: <a href="https://en.wiktionary.org/wiki/musik#Swedish">musik</a> <a class="wk-entry__tt-pos" href="https://sv.wiktionary.org/wiki/musik">(sv)</a> <abbr class="wk-entry__gender" title="common gender">c</abbr></li>
-                    <li>Sylheti: <i class="wk-entry__tt-req">please add this translation if you can</i></li>
-                    <li>Tagalog: <a href="https://en.wiktionary.org/wiki/musika#Tagalog">musika</a> <a class="wk-entry__tt-pos" href="https://tl.wiktionary.org/wiki/musika">(tl)</a>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=palalinigan&amp;action=edit&amp;redlink=1">palalinigan</a></li>
-                    <li>Tajik: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D1%81%D0%B8%D2%9B%D3%A3#Tajik">мусиқӣ</a> <a class="wk-entry__tt-pos" href="https://tg.wiktionary.org/wiki/%D0%BC%D1%83%D1%81%D0%B8%D2%9B%D3%A3">(tg)</a> (musiqi)</li>
-                    <li>Tamil: <a href="https://en.wiktionary.org/wiki/%E0%AE%9A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%80%E0%AE%A4%E0%AE%AE%E0%AF%8D#Tamil">சங்கீதம்</a> <a class="wk-entry__tt-pos" href="https://ta.wiktionary.org/wiki/%E0%AE%9A%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%80%E0%AE%A4%E0%AE%AE%E0%AF%8D">(ta)</a> (caṅkītam), <a href="https://en.wiktionary.org/wiki/%E0%AE%87%E0%AE%9A%E0%AF%88#Tamil">இசை</a> <a class="wk-entry__tt-pos" href="https://ta.wiktionary.org/wiki/%E0%AE%87%E0%AE%9A%E0%AF%88">(ta)</a> (icai)</li>
-                    <li>Tatar: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Tatar">музыка</a> (muzıqa)</li>
-                    <li>Tausug: <i class="wk-entry__tt-req">please add this translation if you can</i></li>
-                    <li>Telugu: <a href="https://en.wiktionary.org/wiki/%E0%B0%B8%E0%B0%82%E0%B0%97%E0%B1%80%E0%B0%A4%E0%B0%AE%E0%B1%81#Telugu">సంగీతము</a> <a class="wk-entry__tt-pos" href="https://te.wiktionary.org/wiki/%E0%B0%B8%E0%B0%82%E0%B0%97%E0%B1%80%E0%B0%A4%E0%B0%AE%E0%B1%81">(te)</a> (saṅgītamu)</li>
-                    <li>Thai: <a href="https://en.wiktionary.org/wiki/%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%B5#Thai">ดนตรี</a> <a class="wk-entry__tt-pos" href="https://th.wiktionary.org/wiki/%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%B5">(th)</a> (don-dtrii), <a href="https://en.wiktionary.org/wiki/%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87#Thai">เพลง</a> <a class="wk-entry__tt-pos" href="https://th.wiktionary.org/wiki/%E0%B9%80%E0%B8%9E%E0%B8%A5%E0%B8%87">(th)</a> (pleeng)</li>
-                    <li>Tibetan: <a href="https://en.wiktionary.org/wiki/%E0%BD%A2%E0%BD%BC%E0%BD%A3%E0%BC%8B%E0%BD%82%E0%BD%9E%E0%BD%A6#Tibetan">རོལ་གཞས</a> (rol gzhas), <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%BD%A2%E0%BD%BC%E0%BD%A3%E0%BC%8B%E0%BD%91%E0%BD%96%E0%BE%B1%E0%BD%84%E0%BD%A6&amp;action=edit&amp;redlink=1">རོལ་དབྱངས</a> (rol dbyangs), <a href="https://en.wiktionary.org/wiki/%E0%BD%A2%E0%BD%BC%E0%BD%A3%E0%BC%8B%E0%BD%98%E0%BD%BC#Tibetan">རོལ་མོ</a> (rol mo)</li>
-                    <li>Tigrinya: <a href="https://en.wiktionary.org/wiki/%E1%88%99%E1%8B%9A%E1%89%83#Tigrinya">ሙዚቃ</a> (muziḳa)</li>
-                    <li>Tofa: <a href="https://en.wiktionary.org/wiki/%D2%BB%D0%BE%D0%B1%D1%83%D1%81#Tofa">һобус</a></li>
-                    <li>Tongan: <a href="https://en.wiktionary.org/wiki/musika#Tongan">musika</a></li>
-                    <li>Turkish: <a href="https://en.wiktionary.org/wiki/m%C3%BCzik#Turkish">müzik</a> <a class="wk-entry__tt-pos" href="https://tr.wiktionary.org/wiki/m%C3%BCzik">(tr)</a>, <a href="https://en.wiktionary.org/wiki/musiki#Turkish">musiki</a> <a class="wk-entry__tt-pos" href="https://tr.wiktionary.org/wiki/musiki">(tr)</a>
-                      <ul class="wk-entry__tt-sub">
-                        <li>Ottoman Turkish: <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Ottoman_Turkish">موسیقی</a> (musiki), <a href="https://en.wiktionary.org/wiki/%D8%B1%D8%A7%D9%85%D8%B4#Ottoman_Turkish">رامش</a> (râmiş)</li>
-                      </ul>
-                    </li>
-                    <li>Turkmen: <a href="https://en.wiktionary.org/wiki/saz#Turkmen">saz</a></li>
-                    <li>Tuvan: <a href="https://en.wiktionary.org/wiki/%D1%85%D3%A9%D0%B3%D0%B6%D2%AF%D0%BC#Tuvan">хөгжүм</a> (xögjüm), <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Tuvan">музыка</a> (muzıka), <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%B0%D1%8F%D0%BB%D0%B3%D0%B0&amp;action=edit&amp;redlink=1">аялга</a> (ayalga)</li>
-                    <li>Ukrainian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Ukrainian">му́зика</a> <a class="wk-entry__tt-pos" href="https://uk.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0">(uk)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzyka)</li>
-                    <li>Urdu: <a href="https://en.wiktionary.org/wiki/%D8%B3%D9%86%DA%AF%DB%8C%D8%AA#Urdu">سَن٘گِیت</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr> (saṅgīt), <a href="https://en.wiktionary.org/wiki/%D9%85%D9%88%D8%B3%DB%8C%D9%82%DB%8C#Urdu">مُوسِیقِی</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mūsīqī)</li>
-                    <li>Uyghur: <a href="https://en.wiktionary.org/wiki/%D9%85%DB%87%D8%B2%D9%89%D9%83%D8%A7#Uyghur">مۇزىكا</a> (muzika)</li>
-                    <li>Uzbek: <a href="https://en.wiktionary.org/wiki/musiqa#Uzbek">musiqa</a> <a class="wk-entry__tt-pos" href="https://uz.wiktionary.org/wiki/musiqa">(uz)</a>, <a href="https://en.wiktionary.org/wiki/muzika#Uzbek">muzika</a> <a class="wk-entry__tt-pos" href="https://uz.wiktionary.org/wiki/muzika">(uz)</a></li>
-                    <li>Venetan: <a href="https://en.wiktionary.org/wiki/m%C3%B9xega#Venetan">mùxega</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Vietnamese: <a href="https://en.wiktionary.org/wiki/%C3%A2m_nh%E1%BA%A1c#Vietnamese">âm nhạc</a> <a class="wk-entry__tt-pos" href="https://vi.wiktionary.org/wiki/%C3%A2m_nh%E1%BA%A1c">(vi)</a> (<a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A8%82#Vietnamese">音樂</a>)</li>
-                    <li>Volapük: <a href="https://en.wiktionary.org/wiki/musig#Volap%C3%BCk">musig</a> <a class="wk-entry__tt-pos" href="https://vo.wiktionary.org/wiki/musig">(vo)</a></li>
-                    <li>Walloon: <a href="https://en.wiktionary.org/wiki/muzike#Walloon">muzike</a> <a class="wk-entry__tt-pos" href="https://wa.wiktionary.org/wiki/muzike">(wa)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Welsh: <a href="https://en.wiktionary.org/wiki/cerddoriaeth#Welsh">cerddoriaeth</a> <a class="wk-entry__tt-pos" href="https://cy.wiktionary.org/wiki/cerddoriaeth">(cy)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=miwsig&amp;action=edit&amp;redlink=1">miwsig</a> <a class="wk-entry__tt-pos" href="https://cy.wiktionary.org/wiki/miwsig">(cy)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>West Circassian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D1%8D#West_Circassian">музыкэ</a> (muzəkɛ)</li>
-                    <li>West Flemish: <a href="https://en.wiktionary.org/wiki/muziek#West_Flemish">muziek</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Yakut: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Yakut">музыка</a> (muzïka), <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D1%83%D1%81%D1%83%D0%BA%D0%B0#Yakut">муусука</a> (muusuka)</li>
-                    <li>Yiddish: <a href="https://en.wiktionary.org/wiki/%D7%9E%D7%95%D7%96%D7%99%D7%A7#Yiddish">מוזיק</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (muzik)</li>
-                    <li>Yoruba: <a href="https://en.wiktionary.org/wiki/orin#Yoruba">orin</a></li>
-                    <li>Yucatec Maya: <a href="https://en.wiktionary.org/wiki/paax#Yucatec_Maya">paax</a></li>
-                    <li>Zhuang: <a href="https://en.wiktionary.org/wiki/yinhyoz#Zhuang">yinhyoz</a></li>
-                  </ul>
-                </div>
-
-                <ul class="wk-entry__tt-addlist">
-                  <li>
-                    <form class="wk-entry__tt-add" action="" method="get">
-                      <input type="hidden" name="id" value="music">
-                      <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
-                        <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
-                        <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
-                        <input type="submit" value="Preview translation">
-                        <span class="wk-entry__tt-more">More</span></p>
-                    </form>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="wk-entry__translations">
-                <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">any pleasing or interesting sounds</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
-
-                <p class="wk-entry__tt-pref">[<span class="wk-entry__tt-pref-button" role="button">Select preferred languages</span>]</p>
-                <div class="wk-entry__tt-body">
-                  <ul class="wk-entry__tt-list">
-                    <li>Armenian: <a href="https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6#Armenian">երաժշտություն</a> <a class="wk-entry__tt-pos" href="https://hy.wiktionary.org/wiki/%D5%A5%D6%80%D5%A1%D5%AA%D5%B7%D5%BF%D5%B8%D6%82%D5%A9%D5%B5%D5%B8%D6%82%D5%B6">(hy)</a> (eražštutʻyun)</li>
-                    <li>Bengali: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <a href="https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%A8#Bengali">গান</a> <a class="wk-entry__tt-pos" href="https://bn.wiktionary.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%A8">(bn)</a> (gan)</span>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A6%B8%E0%A7%81%E0%A6%B0&amp;action=edit&amp;redlink=1">সুর</a> <a class="wk-entry__tt-pos" href="https://bn.wiktionary.org/wiki/%E0%A6%B8%E0%A7%81%E0%A6%B0">(bn)</a> (śur)</li>
-                    <li>Catalan: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Catalan">música</a> <a class="wk-entry__tt-pos" href="https://ca.wiktionary.org/wiki/m%C3%BAsica">(ca)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Czech: <a href="https://en.wiktionary.org/wiki/hudba#Czech">hudba</a> <a class="wk-entry__tt-pos" href="https://cs.wiktionary.org/wiki/hudba">(cs)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Danish: <a href="https://en.wiktionary.org/wiki/musik#Danish">musik</a> <a class="wk-entry__tt-pos" href="https://da.wiktionary.org/wiki/musik">(da)</a> <abbr class="wk-entry__gender" title="common gender">c</abbr></li>
-                    <li>Dutch: <a href="https://en.wiktionary.org/wiki/muziek#Dutch">muziek</a> <a class="wk-entry__tt-pos" href="https://nl.wiktionary.org/wiki/muziek">(nl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Estonian: <a href="https://en.wiktionary.org/wiki/muusika#Estonian">muusika</a> <a class="wk-entry__tt-pos" href="https://et.wiktionary.org/wiki/muusika">(et)</a></li>
-                    <li>Finnish: <a href="https://en.wiktionary.org/wiki/musiikki#Finnish">musiikki</a> <a class="wk-entry__tt-pos" href="https://fi.wiktionary.org/wiki/musiikki">(fi)</a></li>
-                    <li>Frisian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>West Frisian: <a href="https://en.wiktionary.org/wiki/muzyk#West_Frisian">muzyk</a> <a class="wk-entry__tt-pos" href="https://fy.wiktionary.org/wiki/muzyk">(fy)</a> <abbr class="wk-entry__gender" title="gender incomplete">?</abbr></li>
-                      </ul>
-                    </li>
-                    <li>German: <a href="https://en.wiktionary.org/wiki/Musik#German">Musik</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Musik">(de)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Greek: <a href="https://en.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE#Greek">μουσική</a> <a class="wk-entry__tt-pos" href="https://el.wiktionary.org/wiki/%CE%BC%CE%BF%CF%85%CF%83%CE%B9%CE%BA%CE%AE">(el)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (mousikí)</li>
-                    <li>Hungarian: <a href="https://en.wiktionary.org/wiki/zene#Hungarian">zene</a> <a class="wk-entry__tt-pos" href="https://hu.wiktionary.org/wiki/zene">(hu)</a>, <a href="https://en.wiktionary.org/wiki/muzsika#Hungarian">muzsika</a> <a class="wk-entry__tt-pos" href="https://hu.wiktionary.org/wiki/muzsika">(hu)</a></li>
-                    <li>Irish: <a href="https://en.wiktionary.org/wiki/ceol#Irish">ceol</a> <a class="wk-entry__tt-pos" href="https://ga.wiktionary.org/wiki/ceol">(ga)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Japanese: <a href="https://en.wiktionary.org/wiki/%E9%9F%B3%E6%A5%BD#Japanese">音楽</a> <a class="wk-entry__tt-pos" href="https://ja.wiktionary.org/wiki/%E9%9F%B3%E6%A5%BD">(ja)</a> (おんがく, ongaku)</li>
-                    <li>Korean: <a href="https://en.wiktionary.org/wiki/%EC%9D%8C%EC%95%85#Korean">음악(音樂)</a> <a class="wk-entry__tt-pos" href="https://ko.wiktionary.org/wiki/%EC%9D%8C%EC%95%85">(ko)</a> (eumak)</li>
-                    <li>Macedonian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Macedonian">му́зика</a> <a class="wk-entry__tt-pos" href="https://mk.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0">(mk)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzika)</li>
-                    <li>Norwegian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Bokmål: <a href="https://en.wiktionary.org/wiki/musikk#Norwegian_Bokm%C3%A5l">musikk</a> <a class="wk-entry__tt-pos" href="https://no.wiktionary.org/wiki/musikk">(no)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Portuguese: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Portuguese">música</a> <a class="wk-entry__tt-pos" href="https://pt.wiktionary.org/wiki/m%C3%BAsica">(pt)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Romanian: <a href="https://en.wiktionary.org/wiki/muzic%C4%83#Romanian">muzică</a> <a class="wk-entry__tt-pos" href="https://ro.wiktionary.org/wiki/muzic%C4%83">(ro)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/melodie#Romanian">melodie</a> <a class="wk-entry__tt-pos" href="https://ro.wiktionary.org/wiki/melodie">(ro)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Russian: <a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0#Russian">му́зыка</a> <a class="wk-entry__tt-pos" href="https://ru.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0">(ru)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (múzyka)</li>
-                    <li>Scottish Gaelic: <a href="https://en.wiktionary.org/wiki/ce%C3%B2l#Scottish_Gaelic">ceòl</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Slovene: <a href="https://en.wiktionary.org/wiki/glasba#Slovene">glasba</a> <a class="wk-entry__tt-pos" href="https://sl.wiktionary.org/wiki/glasba">(sl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Spanish: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Spanish">música</a> <a class="wk-entry__tt-pos" href="https://es.wiktionary.org/wiki/m%C3%BAsica">(es)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Swahili: <a href="https://en.wiktionary.org/wiki/muziki#Swahili">muziki</a> <a class="wk-entry__tt-pos" href="https://sw.wiktionary.org/wiki/muziki">(sw)</a> class <abbr class="wk-entry__gender" title="noun class 3">3</abbr></li>
-                    <li>Swedish: <a href="https://en.wiktionary.org/wiki/musik#Swedish">musik</a> <a class="wk-entry__tt-pos" href="https://sv.wiktionary.org/wiki/musik">(sv)</a> <abbr class="wk-entry__gender" title="common gender">c</abbr></li>
-                    <li>Telugu: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%B0%AE%E0%B1%83%E0%B0%A6%E0%B1%81%E0%B0%A7%E0%B1%8D%E0%B0%B5%E0%B0%A8%E0%B0%BF&amp;action=edit&amp;redlink=1">మృదుధ్వని</a> (mr̥dudhvani)</li>
-                  </ul>
-                </div>
-
-                <ul class="wk-entry__tt-addlist">
-                  <li>
-                    <form class="wk-entry__tt-add" action="" method="get">
-                      <input type="hidden" name="id" value="music">
-                      <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
-                        <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
-                        <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
-                        <input type="submit" value="Preview translation">
-                        <span class="wk-entry__tt-more">More</span></p>
-                    </form>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="wk-entry__translations">
-                <summary class="wk-entry__gloss"><span class="wk-entry__gloss-mark" aria-hidden="true">±</span><span class="wk-entry__gloss-text">sheet music</span><span class="wk-entry__gloss-toggle" aria-hidden="true"><span class="wk-gloss-caret"></span></span></summary>
-
-                <p class="wk-entry__tt-pref">[<span class="wk-entry__tt-pref-button" role="button">Select preferred languages</span>]</p>
-                <div class="wk-entry__tt-body">
-                  <ul class="wk-entry__tt-list">
-                    <li>Bulgarian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%BD%D0%BE%D1%82%D0%B8&amp;action=edit&amp;redlink=1">но́ти</a> <a class="wk-entry__tt-pos" href="https://bg.wiktionary.org/wiki/%D0%BD%D0%BE%D1%82%D0%B8">(bg)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr> (nóti)</li>
-                    <li>Chinese:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Mandarin: <a href="https://en.wiktionary.org/wiki/%E6%A8%82%E8%AD%9C#Mandarin">樂譜</a> / <a href="https://en.wiktionary.org/wiki/%E4%B9%90%E8%B0%B1#Mandarin">乐谱</a> <a class="wk-entry__tt-pos" href="https://zh.wiktionary.org/wiki/%E6%A8%82%E8%AD%9C">(zh)</a> (yuèpǔ)</li>
-                      </ul>
-                    </li>
-                    <li>Czech: <a href="https://en.wiktionary.org/wiki/notace#Czech">notace</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/partitura#Czech">partitura</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Danish: <a href="https://en.wiktionary.org/wiki/node#Danish">noder</a> <abbr class="wk-entry__gender" title="plural number">pl</abbr></li>
-                    <li>Dutch: <a href="https://en.wiktionary.org/wiki/bladmuziek#Dutch">bladmuziek</a> <a class="wk-entry__tt-pos" href="https://nl.wiktionary.org/wiki/bladmuziek">(nl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr>, <a href="https://en.wiktionary.org/wiki/partituur#Dutch">partituur</a> <a class="wk-entry__tt-pos" href="https://nl.wiktionary.org/wiki/partituur">(nl)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Estonian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=noodipaber&amp;action=edit&amp;redlink=1">noodipaber</a></li>
-                    <li>Finnish: <a href="https://en.wiktionary.org/wiki/nuotti#Finnish">nuotit</a> <a class="wk-entry__tt-pos" href="https://fi.wiktionary.org/wiki/nuotti">(fi)</a> <abbr class="wk-entry__gender" title="plural number">pl</abbr></li>
-                    <li>French: <a href="https://en.wiktionary.org/wiki/partition#French">partition</a> <a class="wk-entry__tt-pos" href="https://fr.wiktionary.org/wiki/partition">(fr)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>German: <a href="https://en.wiktionary.org/wiki/Noten#German">Noten</a> <a class="wk-entry__tt-pos" href="https://de.wiktionary.org/wiki/Noten">(de)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr></li>
-                    <li>Greek: <a href="https://en.wiktionary.org/wiki/%CF%80%CE%B1%CF%81%CF%84%CE%B9%CF%84%CE%BF%CF%8D%CF%81%CE%B1#Greek">παρτιτούρα</a> <a class="wk-entry__tt-pos" href="https://el.wiktionary.org/wiki/%CF%80%CE%B1%CF%81%CF%84%CE%B9%CF%84%CE%BF%CF%8D%CF%81%CE%B1">(el)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (partitoúra), <a href="https://en.wiktionary.org/wiki/%CE%BD%CF%8C%CF%84%CE%B5%CF%82#Greek">νότες</a> <a class="wk-entry__tt-pos" href="https://el.wiktionary.org/wiki/%CE%BD%CF%8C%CF%84%CE%B5%CF%82">(el)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr> (nótes)</li>
-                    <li>Hungarian: <a href="https://en.wiktionary.org/wiki/kotta#Hungarian">kotta</a> <a class="wk-entry__tt-pos" href="https://hu.wiktionary.org/wiki/kotta">(hu)</a></li>
-                    <li>Italian: <a href="https://en.wiktionary.org/wiki/spartito#Italian">spartito</a> <a class="wk-entry__tt-pos" href="https://it.wiktionary.org/wiki/spartito">(it)</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr>, <a href="https://en.wiktionary.org/wiki/partitura#Italian">partitura</a> <a class="wk-entry__tt-pos" href="https://it.wiktionary.org/wiki/partitura">(it)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Japanese: <a href="https://en.wiktionary.org/wiki/%E6%A5%BD%E8%AD%9C#Japanese">楽譜</a> <a class="wk-entry__tt-pos" href="https://ja.wiktionary.org/wiki/%E6%A5%BD%E8%AD%9C">(ja)</a> (がくふ, gakufu)</li>
-                    <li>Korean: <a href="https://en.wiktionary.org/wiki/%EC%95%85%EB%B3%B4#Korean">악보(樂譜)</a> <a class="wk-entry__tt-pos" href="https://ko.wiktionary.org/wiki/%EC%95%85%EB%B3%B4">(ko)</a> (akbo)</li>
-                    <li>Macedonian: <a class="new" href="https://en.wiktionary.org/w/index.php?title=%D0%BD%D0%BE%D1%82%D0%B8&amp;action=edit&amp;redlink=1">ноти</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr> (noti), <a href="https://en.wiktionary.org/wiki/%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%82%D1%83%D1%80%D0%B0#Macedonian">партиту́ра</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (partitúra) (<i class="wk-entry__tt-qual">continental Normandy</i>)</li>
-                    <li>Norwegian:
-                      <ul class="wk-entry__tt-sub">
-                        <li>Bokmål: <a href="https://en.wiktionary.org/wiki/noter#Norwegian_Bokm%C3%A5l">noter</a> <abbr class="wk-entry__gender" title="plural number">pl</abbr></li>
-                      </ul>
-                    </li>
-                    <li>Portuguese: <a href="https://en.wiktionary.org/wiki/partitura#Portuguese">partitura</a> <a class="wk-entry__tt-pos" href="https://pt.wiktionary.org/wiki/partitura">(pt)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Romanian: <a href="https://en.wiktionary.org/wiki/partitur%C4%83#Romanian">partitură</a> <a class="wk-entry__tt-pos" href="https://ro.wiktionary.org/wiki/partitur%C4%83">(ro)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Russian: <a href="https://en.wiktionary.org/wiki/%D0%BD%D0%BE%D1%82%D1%8B#Russian">но́ты</a> <a class="wk-entry__tt-pos" href="https://ru.wiktionary.org/wiki/%D0%BD%D0%BE%D1%82%D1%8B">(ru)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr> (nóty), <a href="https://en.wiktionary.org/wiki/%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%82%D1%83%D1%80%D0%B0#Russian">партиту́ра</a> <a class="wk-entry__tt-pos" href="https://ru.wiktionary.org/wiki/%D0%BF%D0%B0%D1%80%D1%82%D0%B8%D1%82%D1%83%D1%80%D0%B0">(ru)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> (partitúra)c</li>
-                    <li>Scottish Gaelic: <a href="https://en.wiktionary.org/wiki/ce%C3%B2l#Scottish_Gaelic">ceòl</a> <abbr class="wk-entry__gender" title="masculine gender">m</abbr></li>
-                    <li>Slovak: <a href="https://en.wiktionary.org/wiki/noty#Slovak">noty</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr> <abbr class="wk-entry__gender" title="plural number">pl</abbr>, <a class="new" href="https://en.wiktionary.org/w/index.php?title=hudobnina&amp;action=edit&amp;redlink=1">hudobnina</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                    <li>Spanish: <a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Spanish">música</a> <a class="wk-entry__tt-pos" href="https://es.wiktionary.org/wiki/m%C3%BAsica">(es)</a> <abbr class="wk-entry__gender" title="feminine gender">f</abbr></li>
-                  </ul>
-                </div>
-
-                <ul class="wk-entry__tt-addlist">
-                  <li>
-                    <form class="wk-entry__tt-add" action="" method="get">
-                      <input type="hidden" name="id" value="music">
-                      <p><a href="https://en.wiktionary.org/wiki/MediaWiki:Gadget-TranslationAdder.js/help#Usage">Add translation</a>
-                        <input type="text" name="lang" size="4" title="The two or three letter ISO 639 language code" aria-label="Language code"><b>: </b>
-                        <input type="text" name="word" size="20" title="The translation" aria-label="Translation">
-                        <input type="submit" value="Preview translation">
-                        <span class="wk-entry__tt-more">More</span></p>
-                    </form>
-                  </li>
-                </ul>
-              </details>
-
-              <!-- The banner the reference prints under the three sense rows. -->
-              <div class="wk-entry__checknote">
-                <dl class="wk-entry__example"><dd><i>The translations below need to be checked and inserted above into the appropriate translation tables. See instructions at
-                  <a href="https://en.wiktionary.org/wiki/Wiktionary:Entry_layout#Translations">Wiktionary:Entry layout &sect;&nbsp;Translations</a>.</i></dd></dl>
-              </div>
-
-              <!-- The fourth row: forms still waiting for a check. -->
-              <details class="wk-entry__translations wk-entry__translations--tbc">
-                <summary class="wk-entry__gloss">
-                  <span class="wk-entry__gloss-text">Translations to be checked</span>
-                  <span class="wk-entry__gloss-toggle"><span class="wk-gloss-caret"></span></span>
-                </summary>
-                <!-- The row the reference prints above the list: its language
-                     picker, set as plain text because our page has no gadget. -->
-                <p class="wk-entry__tt-pref">[<span class="wk-entry__tt-pref-button" role="button">Select preferred languages</span>]</p>
-<ul class="wk-entry__tbc">
-              <li>Alabama: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="akz"><a class="new" href="https://en.wiktionary.org/w/index.php?title=olaachi&amp;action=edit&amp;redlink=1">olaachi</a></span></span></li>
-              <li>Azerbaijani: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="az"><a href="https://en.wiktionary.org/wiki/not#Azerbaijani">not</a></span><span class="wk-entry__tpos">&#160;<a href="https://az.wiktionary.org/wiki/not">(az)</a></span></span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="az"><a href="https://en.wiktionary.org/wiki/musiqi#Azerbaijani">musiqi</a></span><span class="wk-entry__tpos">&#160;<a href="https://az.wiktionary.org/wiki/musiqi">(az)</a></span></span></li>
-              <li>Bengali: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="bn"><a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A6%BE&amp;action=edit&amp;redlink=1">বাজনা</a></span><span class="wk-entry__tpos">&#160;<a href="https://bn.wiktionary.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%A8%E0%A6%BE">(bn)</a></span> (<span lang="bn-Latn">bajn</span>)</span></li>
-              <li>Breton: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="br"><a class="new" href="https://en.wiktionary.org/w/index.php?title=sonerezh&amp;action=edit&amp;redlink=1">sonerezh</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span></span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="br"><a href="https://en.wiktionary.org/wiki/muzik#Breton">muzik</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span></span></li>
-              <li>Chamorro: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ch"><a href="https://en.wiktionary.org/wiki/m%C3%BAsica#Chamorro">música</a></span></span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ch"><a href="https://en.wiktionary.org/wiki/dandan#Chamorro">dandan</a></span></span></li>
-              <li>Gilbertese: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="gil"><a class="new" href="https://en.wiktionary.org/w/index.php?title=te_katangitang&amp;action=edit&amp;redlink=1">te katangitang</a></span></span></li>
-              <li>Haitian Creole: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ht"><a href="https://en.wiktionary.org/wiki/mizik#Haitian_Creole">mizik</a></span></span></li>
-              <li>Hiligaynon: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hil"><a class="new" href="https://en.wiktionary.org/w/index.php?title=lanton&amp;action=edit&amp;redlink=1">lanton</a></span></span></li>
-              <li>Hindi: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4_%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE&amp;action=edit&amp;redlink=1">संगीत विद्या</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span> (<span lang="hi-Latn">saṅgīt vidyā</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4#Hindi">संगीत</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span> (<span lang="hi-Latn">saṅgīt</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a href="https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%97#Hindi">राग</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%97">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span> (<span lang="hi-Latn">rāg</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a href="https://en.wiktionary.org/wiki/%E0%A4%B2%E0%A4%AF#Hindi">लय</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%B2%E0%A4%AF">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span> (<span lang="hi-Latn">lay</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a href="https://en.wiktionary.org/wiki/%E0%A4%A4%E0%A4%BE%E0%A4%B2#Hindi">ताल</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%A4%E0%A4%BE%E0%A4%B2">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span> (<span lang="hi-Latn">tāl</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%81%E0%A4%B0#Hindi">सुर</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%B8%E0%A5%81%E0%A4%B0">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span> (<span lang="hi-Latn">sur</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A4%B8%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0&amp;action=edit&amp;redlink=1">सुस्वर</a></span><span class="wk-entry__tpos">&#160;<a href="https://hi.wiktionary.org/wiki/%E0%A4%B8%E0%A5%81%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%B0">(hi)</a></span>&#160;<span class="wk-entry__gender"><abbr title="gender incomplete">?</abbr></span> (<span lang="hi-Latn">susvar</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="hi"><a class="new" href="https://en.wiktionary.org/w/index.php?title=%E0%A4%A4%E0%A4%BE%E0%A4%B2%E0%A5%88%E0%A4%95%E0%A5%8D%E0%A4%AF&amp;action=edit&amp;redlink=1">तालैक्य</a></span>&#160;<span class="wk-entry__gender"><abbr title="gender incomplete">?</abbr></span> (<span lang="hi-Latn">tālaikya</span>)</span></li>
-              <li>Icelandic: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="is"><a href="https://en.wiktionary.org/wiki/t%C3%B3nlist#Icelandic">tónlist</a></span><span class="wk-entry__tpos">&#160;<a href="https://is.wiktionary.org/wiki/t%C3%B3nlist">(is)</a></span></span></li>
-              <li>Interlingua: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ia"><a href="https://en.wiktionary.org/wiki/musica#Interlingua">musica</a></span></span></li>
-              <li>Latin: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="la"><a href="https://en.wiktionary.org/wiki/musica#Latin">mūsica</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span></li>
-              <li>Latvian: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="lv"><a href="https://en.wiktionary.org/wiki/m%C5%ABzika#Latvian">mūzika</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span></li>
-              <li>Low German:
-<div class="wk-entry__tbc-sub">Dutch Low Saxon: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="nds"><a href="https://en.wiktionary.org/wiki/meziek#Low_German">meziek</a></span>&#160;<span class="wk-entry__gender"><abbr title="gender incomplete">?</abbr></span></span></div></li>
-              <li>Luganda: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="lg"><a class="new" href="https://en.wiktionary.org/w/index.php?title=ennyimba&amp;action=edit&amp;redlink=1">ennyimba</a></span>&#160;<span class="wk-entry__gender">class <abbr class="noun-class" title="noun class 9">9</abbr>/<abbr class="noun-class" title="noun class 10">10</abbr></span></span></li>
-              <li>Macedonian: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="mk"><a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Macedonian">музика</a></span><span class="wk-entry__tpos">&#160;<a href="https://mk.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0">(mk)</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span> (<span lang="mk-Latn">muzika</span>)</span></li>
-              <li>Malagasy: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="mg"><a href="https://en.wiktionary.org/wiki/mozika#Malagasy">mozika</a></span><span class="wk-entry__tpos">&#160;<a href="https://mg.wiktionary.org/wiki/mozika">(mg)</a></span></span></li>
-              <li>Malay: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ms"><a href="https://en.wiktionary.org/wiki/dendang#Malay">dendang</a></span><span class="wk-entry__tpos">&#160;<a href="https://ms.wiktionary.org/wiki/dendang">(ms)</a></span></span></li>
-              <li>Malayalam: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ml"><a href="https://en.wiktionary.org/wiki/%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%80%E0%B4%A4%E0%B4%82#Malayalam">സംഗീതം</a></span><span class="wk-entry__tpos">&#160;<a href="https://ml.wiktionary.org/wiki/%E0%B4%B8%E0%B4%82%E0%B4%97%E0%B5%80%E0%B4%A4%E0%B4%82">(ml)</a></span> (<span lang="ml-Latn">saṅgītaṁ</span>)</span></li>
-              <li>Maltese: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="mt"><a href="https://en.wiktionary.org/wiki/mu%C5%BCika#Maltese">mużika</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span></li>
-              <li>Marathi: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="mr"><a href="https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%97%E0%A5%80%E0%A4%A4#Marathi">संगीत</a></span>&#160;<span class="wk-entry__gender"><abbr title="gender incomplete">?</abbr></span> (<span lang="mr-Latn">saṅgīt</span>)</span></li>
-              <li>Old English: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="ang"><a href="https://en.wiktionary.org/wiki/dream#Old_English">drēam</a></span>&#160;<span class="wk-entry__gender"><abbr title="masculine gender">m</abbr></span></span></li>
-              <li>Persian: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="fa"><a href="https://en.wiktionary.org/wiki/%D8%A2%D9%87%D9%86%DA%AF#Persian">آهنگ</a></span> (<span lang="fa-Latn">âhang</span>)</span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="fa"><a href="https://en.wiktionary.org/wiki/%D8%AE%D9%86%DB%8C%D8%A7#Persian">خنیا</a></span><span class="wk-entry__tpos">&#160;<a href="https://fa.wiktionary.org/wiki/%D8%AE%D9%86%DB%8C%D8%A7">(fa)</a></span> (<span lang="fa-Latn">xoniyâ</span>)</span></li>
-              <li>Serbo-Croatian:
-<div class="wk-entry__tbc-sub">Cyrillic: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="sh"><a href="https://en.wiktionary.org/wiki/%D0%B3%D0%BB%D0%B0%D0%B7%D0%B1%D0%B0#Serbo-Croatian">гла̀зба</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="sh"><a href="https://en.wiktionary.org/wiki/%D0%BC%D1%83%D0%B7%D0%B8%D0%BA%D0%B0#Serbo-Croatian">му̀зика</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span>
-Latin: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="sh"><a href="https://en.wiktionary.org/wiki/glazba#Serbo-Croatian">glàzba</a></span><span class="wk-entry__tpos">&#160;<a href="https://sh.wiktionary.org/wiki/glazba">(sh)</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span>, <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="sh"><a href="https://en.wiktionary.org/wiki/muzika#Serbo-Croatian">mùzika</a></span><span class="wk-entry__tpos">&#160;<a href="https://sh.wiktionary.org/wiki/muzika">(sh)</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span></span></div></li>
-              <li>Telugu: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="te"><a href="https://en.wiktionary.org/wiki/%E0%B0%B8%E0%B0%82%E0%B0%97%E0%B1%80%E0%B0%A4%E0%B0%82#Telugu">సంగీతం</a></span><span class="wk-entry__tpos">&#160;<a href="https://te.wiktionary.org/wiki/%E0%B0%B8%E0%B0%82%E0%B0%97%E0%B1%80%E0%B0%A4%E0%B0%82">(te)</a></span> (<span lang="te-Latn">saṅgītaṁ</span>)</span></li>
-              <li>Thai: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="th"><a href="https://en.wiktionary.org/wiki/%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%B5#Thai">ดนตรี</a></span><span class="wk-entry__tpos">&#160;<a href="https://th.wiktionary.org/wiki/%E0%B8%94%E0%B8%99%E0%B8%95%E0%B8%A3%E0%B8%B5">(th)</a></span> (<span lang="th-Latn">dondtree</span>)</span></li>
-              <li>Turkish: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="tr"><a href="https://en.wiktionary.org/wiki/m%C3%BCzik#Turkish">müzik</a></span><span class="wk-entry__tpos">&#160;<a href="https://tr.wiktionary.org/wiki/m%C3%BCzik">(tr)</a></span></span></li>
-              <li>Yiddish: <span class="wk-entry__ttbc"><sup class="wk-entry__ttbc-mark">(please <a href="https://en.wiktionary.org/wiki/Wiktionary:Translations#Translations_to_be_checked">verify</a>)</sup> <span lang="yi"><a href="https://en.wiktionary.org/wiki/%D7%9E%D7%95%D7%96%D7%99%D7%A7#Yiddish">מוזיק</a></span>&#160;<span class="wk-entry__gender"><abbr title="feminine gender">f</abbr></span> (<span lang="yi-Latn">muzik</span>)</span></li>
-            </ul>
-              </details>
-            ]]></html>
-          </section>
-
-          <!-- 1.5 Verb: the one transitive sense the reference lists. -->
-          <section id="Verb" level="3" edit="9">
-            <title>Verb</title>
-            <html><![CDATA[
-              <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword">music</strong>
-                (<i>third-person singular simple present</i>
-                <b><a href="https://en.wiktionary.org/wiki/musics#English">musics</a></b>,
-                <i>present participle</i>
-                <b><a href="https://en.wiktionary.org/wiki/musicking#English">musicking</a></b>,
-                <i>simple past and past participle</i>
-                <b><a href="https://en.wiktionary.org/wiki/musicked#English">musicked</a></b>)
-              </p>
-
-              <ol class="wk-entry__senses">
-                <li>(<i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#transitive">transitive</a></i>) To
-                  <a href="https://en.wiktionary.org/wiki/seduce#English">seduce</a> or
-                  <a href="https://en.wiktionary.org/wiki/entice#English">entice</a> with music.</li>
-              </ol>
-            ]]></html>
-          </section>
-
-          <!-- 1.6 Adjective: rare, "musical". -->
-          <section id="Adjective" level="3" edit="10">
-            <title>Adjective</title>
-            <html><![CDATA[
-              <p class="wk-entry__headword-line">
-                <strong class="wk-entry__headword">music</strong>
-                (<i><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#comparative">comparative</a></i>
-                <b>more music</b>,
-                <i><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#superlative">superlative</a></i>
-                <b>most music</b>)
-              </p>
-
-              <ol class="wk-entry__senses">
-                <li>(<i class="wk-entry__label"><a href="https://en.wiktionary.org/wiki/Appendix:Glossary#rare">rare</a></i>)
-                  <a href="https://en.wiktionary.org/wiki/musical#English">Musical</a>.<sup class="wk-entry__reference" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
-                <input class="wk-entry__quotes-state" type="checkbox" id="quotes-adj">
-                <label class="wk-entry__quotes-toggle" for="quotes-adj">quotations <span
-                  class="wk-entry__quotes-caret" aria-hidden="true">&#9660;</span></label>
-                <div class="wk-entry__quotes-box">
-                  <ul class="wk-entry__quotes-list">
-                  <li><b>1669</b>, <a class="extiw" href="https://en.wikipedia.org/wiki/Theophilus_Gale">T[heophilus] G[ale</a>], <i>The Court of the Gentiles: or A Discourse Touching the Original of Human Literature, Both Philologie and Philosophie, from the Scriptures, and Jewish Church in Order to a Demonstration,<span class="wk-entry__bracket"> […]</span></i>, part I (Of Philologie), Oxon [Oxford]: […] Hen[ry] Hall for Tho[mas] Gilbert, <a class="external" href="https://archive.org/details/bim_early-english-books-1641-1700_the-court-of-the-gentile_gale-theophilus_1669/page/137/mode/1up">pages 136–137</a>:
-<dl class="wk-entry__quotation"><dd>Again, <i>Moſes</i> was the firſt that brought in <i>ſacred Muſick</i>: thus in like manner <i>Strabo lib</i>. 10. 453. informes us, that the <i>Bacchick Muſick</i> was famous throughout <i>Aſia</i>; and that many <i><b>muſick</b> Inſtruments</i> had obteined a <i>Barbarick name</i>, as <i>Jambla</i>, <i>Sambuke</i>, <i>Barbitos</i>, <i>Magades</i>, &amp;c. which ſeem all to be of <i>Hebrew origination</i>.</dd></dl></li>
-                  <li><b>1838</b> fall – <b>1839</b> summer, <a class="extiw" href="https://en.wikipedia.org/wiki/Jones_Very">Jones Very</a>, “The Unrevealed”, in Helen R. Deese, editor, <i>Jones Very: The Complete Poems</i>, Athens, Ga.: <a class="extiw" href="https://en.wikipedia.org/wiki/University_of_Georgia_Press">University of Georgia Press</a>, published 1993, <a href="https://en.wiktionary.org/wiki/Special:BookSources/0-8203-1481-1">→ISBN</a>, <a class="external" href="https://archive.org/details/jonesverycomplet0000very/page/159/mode/1up">page 159</a>, lines 4–9:
-<dl class="wk-entry__quotation"><dd>Loosened / Thy tongue shall with sweet-flowing sounds surprize / The ear of sense; another than thyself / Will be seen within to have come, and bringing / <b>Music</b> tones from other spheres to have made / Thee ever the harp of hidden minstrelsy.</dd></dl></li>
-                  <li><b>1847</b>, <a class="extiw" href="https://en.wikipedia.org/wiki/William_Ellery_Channing_(poet)">William Ellery Channing</a>, “The Desert”, in <i>Poems</i>, second series, Boston, Mass.: James Munroe and Company, <a class="external" href="https://archive.org/details/poems00chan/page/59/mode/1up">page 59</a>:
-<dl class="wk-entry__quotation"><dd>So should she drape the World’s wide round, / With sunny robes, and fresh Spring weather / And consecrate the loneliest ground, / While we went wandering linked together, / Her <b>music</b> voice, her beaming eyes, / Give to the Silence, glad replies.</dd></dl></li>
-                  <li><b>1851</b> January, <a class="extiw" href="https://en.wikipedia.org/wiki/Sarah_Josepha_Hale">Sarah J[osepha] Hale</a>, “The Judge; a Drama of American Life”, in Sarah J[osepha] Hale, editor, <i><a class="extiw" href="https://en.wikipedia.org/wiki/Godey%27s_Lady%27s_Book">Godey’s Lady’s Book</a></i>, volume XLII, Philadelphia, Pa.: <a class="extiw" href="https://en.wikipedia.org/wiki/Louis_Antoine_Godey">L[ouis] A[ntoine] Godey</a>, act I, scene III, <a class="external" href="https://archive.org/details/GodeySMagazine1851/page/n46/mode/1up">page 26</a>, column 2:
-<dl class="wk-entry__quotation"><dd>And therefore, prisoner, you are doomed for life / To solitary toil. Alone! alone! alone! / Love’s <b>music</b> voice will never greet your ear; / Affection’s eye will never meet your gaze; / Nor heart-warm hand of friend return your grasp; / But morn, and noon, and night, days, months, and years, / Will all be told in this one word—alone!</dd></dl></li>
-                  </ul>
-                </div>
-                </li>
-              </ol>
-            ]]></html>
-          </section>
-
-          <!-- 1.7 See also: the two outside references the page points at. -->
-          <section id="See_also" level="3" edit="11">
-            <title>See also</title>
-            <html><![CDATA[
-              <ul class="wk-entry__plainlist">
-                <li><img class="wk-entry__see-icon" src="img/wiki-logo.png" alt="" width="15" height="14"><b><a href="https://en.wikipedia.org/wiki/Definition_of_music">Definition of music</a></b> on
-                  <a href="https://en.wikipedia.org/">Wikipedia</a>.</li>
-                <li><a class="external" href="https://web.archive.org/web/20050903200746/http://www.musicnovatory.com/">MusicNovatory: the science of music encyclopedia</a></li>
-                <li><a href="https://en.wiktionary.org/wiki/Category:Music">Category:Music</a></li>
-              </ul>
-            ]]></html>
-          </section>
-
-          <!-- 1.8 References: the three sources the entry cites. -->
-          <section id="References" level="3" edit="12">
-            <title>References</title>
-            <html><![CDATA[
-              <ul class="wk-entry__refs">
-                <li><a class="extiw" href="https://en.wikipedia.org/wiki/William_Dwight_Whitney">William Dwight Whitney</a>,
-                  <a class="extiw" href="https://en.wikipedia.org/wiki/Benjamin_Eli_Smith">Benjamin Eli Smith</a>, editors (1895–1910),
-                  “<a class="external" href="https://server-66-113-234-189.da.direct/century-dictionary.com/html/wnph-chw.php?query=music&type=dicts">music</a>”,
-                  in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Century_Dictionary">The Century Dictionary</a>
-                    <span class="wk-entry__bracket">[</span><span title="An Encyclopedic Lexicon of the English Language">…</span><span class="wk-entry__bracket">]</span></cite>,
-                  New York, N.Y.: <a class="extiw" href="https://en.wikipedia.org/wiki/The_Century_Company">The Century Co.</a>,
-                  <small><a class="external" href="https://search.worldcat.org/title/222373761">→OCLC</a></small>.</li>
-                <li>“<a href="https://www.onelook.com/?w=music">music</a>”, in
-                  <cite>OneLook Dictionary Search</cite>.</li>
-              </ul>
-
-              <ol class="wk-entry__refnotes">
-                <li id="cite_note-1"><a class="wk-entry__backlink" href="#cite_ref-1">^</a>
-                  “<a class="external" href="https://doi.org/10.1093/OED/7569208909">music, <i>n.</i> and <i>adj.</i></a>”,
-                  in <cite><a class="extiw" href="https://en.wikipedia.org/wiki/Oxford_English_Dictionary#Electronic_versions">OED Online</a> <span class="wk-entry__lock"><img src="img/lock-red.svg" alt="Paid subscription required" width="8" height="13"></span></cite>,
-                  Oxford: <a class="extiw" href="https://en.wikipedia.org/wiki/Oxford_University_Press">Oxford University Press</a>,
-                  launched 2000.</li>
-              </ol>
-            ]]></html>
-          </section>
-
-          <!-- 1.9 Anagrams: the one the reference lists. -->
-          <section id="Anagrams" level="3" edit="13">
-            <title>Anagrams</title>
-            <html><![CDATA[
-              <ul class="wk-entry__plainlist">
-                <li><a href="https://en.wiktionary.org/wiki/MICUs#English">MICUs</a></li>
-              </ul>
-            ]]></html>
-          </section>
-
-        </sections>
-  </language>
-
-    <!-- Category line closing the entry, in the reference's order. -->
-  <language anchor="Interlingua" name="Interlingua" edit="15">
-
-    <sections>
-
-      <section id="Pronunciation_2" level="3" edit="16">
-        <title>Pronunciation</title>
-        <html><![CDATA[
-          <ul class="wk-entry__pron">
-            <li><a href="https://en.wiktionary.org/wiki/Wiktionary:International_Phonetic_Alphabet">IPA</a><sup>(<a class="extiw" href="https://en.wikipedia.org/wiki/Interlingua_phonology">key</a>)</sup>:
-              <span class="wk-entry__ipa">[&#712;muzik]</span></li>
-          </ul>
-        ]]></html>
-      </section>
-
-      <section id="Adjective_2" level="3" edit="17">
-        <title>Adjective</title>
-        <html><![CDATA[
-          <p class="wk-entry__headword-line">
-            <strong class="wk-entry__headword">music</strong>
-            (<i>comparative</i> <strong><a href="https://en.wiktionary.org/wiki/plus#Interlingua">plus</a> music</strong>,
-            <i>superlative</i> <strong><a href="https://en.wiktionary.org/wiki/le#Interlingua">le</a>
-            <a href="https://en.wiktionary.org/wiki/plus#Interlingua">plus</a> music</strong>)
-          </p>
-
-          <ol class="wk-entry__senses">
-            <li><a href="https://en.wiktionary.org/wiki/musical#English">musical</a>, of, or pertaining to music.</li>
-          </ol>
-        ]]></html>
-      </section>
-
-      <section id="Synonyms_2" level="4" edit="18">
-        <title>Synonyms</title>
-        <html><![CDATA[
-          <ul>
-            <li><a href="https://en.wiktionary.org/wiki/musical#Interlingua">musical</a></li>
-          </ul>
-        ]]></html>
-      </section>
-
-    </sections>
-
-  </language>
-
-  <language anchor="Middle_English" name="Middle English" edit="19">
-
-    <sections>
-
-      <section id="Noun_2" level="3" edit="20">
-        <title>Noun</title>
-        <html><![CDATA[
-          <p class="wk-entry__headword-line">
-            <strong class="wk-entry__headword">music</strong>
-          </p>
-
-          <ol class="wk-entry__senses">
-            <li><span class="wk-entry__formof">alternative form of
-              <a href="https://en.wiktionary.org/wiki/musike#Middle_English">musike</a></span></li>
-          </ol>
-        ]]></html>
-      </section>
-
-    </sections>
-
-  </language>
-
-    <categories>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Proto-Indo-European">English terms derived from Proto-Indo-European</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_the_Proto-Indo-European_root_*men-_(think)">English terms derived from the Proto-Indo-European root *men- (think)</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_inherited_from_Middle_English">English terms inherited from Middle English</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Middle_English">English terms derived from Middle English</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Anglo-Norman">English terms derived from Anglo-Norman</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Old_French">English terms derived from Old French</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Latin">English terms derived from Latin</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_derived_from_Ancient_Greek">English terms derived from Ancient Greek</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_suffixed_with_-ic">English terms suffixed with -ic</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_2-syllable_words">English 2-syllable words</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_IPA_pronunciation">English terms with IPA pronunciation</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_audio_pronunciation">English terms with audio pronunciation</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_3-syllable_words">English 3-syllable words</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Rhymes:English/u%CB%90z%C9%AAk">Rhymes:English/uːzɪk</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Rhymes:English/u%CB%90z%C9%AAk/2_syllables">Rhymes:English/uːzɪk/2 syllables</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_lemmas">English lemmas</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_nouns">English nouns</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_uncountable_nouns">English uncountable nouns</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_countable_nouns">English countable nouns</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_usage_examples">English terms with usage examples</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_quotations">English terms with quotations</category>
-      <category href="https://en.wiktionary.org/wiki/Category:en:Military">en:Military</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_slang">English slang</category>
-      <category href="https://en.wiktionary.org/wiki/Category:American_English">American English</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_dated_terms">English dated terms</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_verbs">English verbs</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_transitive_verbs">English transitive verbs</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_adjectives">English adjectives</category>
-      <category href="https://en.wiktionary.org/wiki/Category:English_terms_with_rare_senses">English terms with rare senses</category>
-      <category href="https://en.wiktionary.org/wiki/Category:en:Music">en:Music</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Interlingua_terms_with_IPA_pronunciation">Interlingua terms with IPA pronunciation</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Interlingua_lemmas">Interlingua lemmas</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Interlingua_adjectives">Interlingua adjectives</category>
-      <category href="https://en.wiktionary.org/wiki/Category:Middle_English_variant_lemmas">Middle English variant lemmas</category>
-    </categories>
-
   </item>
+  <item id="wiki">
+    <headword>wiki</headword>
+    <language_count>8,902</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>A wiki is a hypertext publication collaboratively edited and managed by its own audience directly through a web browser.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>Back-formation from WikiWikiWeb, from Hawaiian wikiwiki ("quick").</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The class built its project on a wiki.
 
+— 2019, course notes</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="wiki" style="self">
+        <lead><![CDATA[<p>A wiki is a website whose users can add, modify, or delete its content via a web browser.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="dictionary">
+    <headword>dictionary</headword>
+    <language_count>5,214</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>A dictionary is a listing of lexemes from the lexicon of one or more specific languages, often arranged alphabetically.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Medieval Latin dictionarium, from Latin dictio ("saying, word").</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>She looked the word up in a dictionary.
+
+— 2004, reference work</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="dictionary" style="self">
+        <lead><![CDATA[<p>A dictionary is a reference book listing words and their meanings.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="language">
+    <headword>language</headword>
+    <language_count>9,431</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>Language is a structured system of communication that consists of grammar and vocabulary.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle English langage, from Old French langage, from Latin lingua ("tongue, language").</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>English is a West Germanic language.
+
+— 2020, grammar</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="language" style="self">
+        <lead><![CDATA[<p>Language is a structured system of communication.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="word">
+    <headword>word</headword>
+    <language_count>7,887</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>A word is a basic element of language that carries an objective or practical meaning, can be used on its own, and is uninterruptible.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Old English word, from Proto-Germanic *wurdą.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>Every word in the sentence matters.
+
+— 2015, style guide</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="word" style="self">
+        <lead><![CDATA[<p>A word is a unit of language that carries meaning.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="internet">
+    <headword>internet</headword>
+    <language_count>6,120</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>The Internet is the global system of interconnected computer networks that uses the Internet protocol suite to communicate between networks and devices.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From inter- + network; coined in 1974.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The library catalogue is available on the internet.
+
+— 2018, handbook</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="internet" style="self">
+        <lead><![CDATA[<p>The Internet is the global system of interconnected computer networks.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="library">
+    <headword>library</headword>
+    <language_count>4,305</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>A library is a collection of books, periodicals, and other media kept for use or borrowing.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle English librarie, from Anglo-Norman librarie, from Latin librarium.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The reference library opens at nine.
+
+— 2016, campus guide</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="library" style="self">
+        <lead><![CDATA[<p>A library is a collection of books and other materials.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="quotation">
+    <headword>quotation</headword>
+    <language_count>3,260</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>A quotation is the repetition of a sentence, phrase, or passage from speech or text that someone has said or written.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle French quotation, from Latin quotare.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>He opened the essay with a quotation.
+
+— 2013, writing tips</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="quotation" style="self">
+        <lead><![CDATA[<p>A quotation is a group of words taken from a text or speech.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="etymology">
+    <headword>etymology</headword>
+    <language_count>2,918</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>Etymology is the scientific study of the origin and evolution of words.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle English ethimologie, from Latin etymologia, from Ancient Greek ἐτυμολογία.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The etymology of the word surprised the class.
+
+— 2022, lecture</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="etymology" style="self">
+        <lead><![CDATA[<p>Etymology is the study of the history of words.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
+  <item id="translation">
+    <headword>translation</headword>
+    <language_count>4,772</language_count>
+    <tabs>Read,View source,View history</tabs>
+    <hatnote>This entry is about the word. For the project, see Wiktionary.</hatnote>
+    <language anchor="English" name="English" edit="edit">
+      <sections>
+        <section id="definition" level="2" edit="edit">
+          <title>Definition</title>
+          <html><![CDATA[<p>Translation is the communication of the meaning of a source-language text by means of an equivalent target-language text.</p>]]></html>
+        </section>
+        <section id="etymology" level="2" edit="edit">
+          <title>Etymology</title>
+          <html><![CDATA[<p>From Middle English translacioun, from Latin translatio.</p>]]></html>
+        </section>
+        <section id="quotations" level="2" edit="edit">
+          <title>Quotations</title>
+          <html><![CDATA[<p>The translation kept the original tone.
+
+— 2021, review</p>]]></html>
+        </section>
+      </sections>
+    </language>
+    <sisters>
+      <sister project="Wiktionary" href="index.php" label="translation" style="self">
+        <lead><![CDATA[<p>Translation is the communication of meaning from one language to another.</p>]]></lead>
+      </sister>
+    </sisters>
+  </item>
 </items>

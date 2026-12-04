@@ -18,6 +18,7 @@
 
 declare(strict_types=1);
 
+$wkBare     = true;
 $pageTitle  = 'Wiktionary - the free dictionary';
 $activePage = 'home';
 
@@ -60,7 +61,7 @@ $banner     = $main->banner;
         <button class="btn btn-outline-dark" type="submit">Look up</button>
       </form>
     </div>
-    <div class="col-12 col-lg-5 wk-banner__browse">
+    <div class="col-12 col-lg-4 wk-banner__browse">
       <p class="mb-2">
         <strong>Browse:</strong>
         <a href="https://en.wiktionary.org/wiki/Wiktionary:All_languages">All languages</a> ·
@@ -103,15 +104,27 @@ $banner     = $main->banner;
       <article class="card wk-box wk-box--wotd mb-4">
         <img class="wk-box__icon" src="img/boxes/wotd.png" alt="">
         <div class="card-body">
-          <h2 class="wk-box__title">Word of the day</h2>
+          <div class="wk-box__head">
+            <h2 class="wk-box__title">Word of the day</h2>
+            <p class="wk-box__tools">
+              <a href="https://en.wiktionary.org/w/index.php?title=Wiktionary:Word_of_the_day/December_3&amp;action=edit">edit</a> ·
+              <a href="https://en.wiktionary.org/w/index.php?title=Wiktionary:Word_of_the_day/December_3&amp;action=purge">refresh</a> ·
+              <a href="https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/December_3">view</a>
+            </p>
+          </div>
           <p class="wk-box__date">for <?php echo wk_escape(date('F j', strtotime((string) $wotd['date']))); ?></p>
-          <p class="mb-2">
+          <p class="wk-box__entry mb-2">
             <a class="wk-word-link" href="items.php?q=<?php echo rawurlencode((string) $wotd->word); ?>"><strong><?php echo wk_escape((string) $wotd->word); ?></strong></a>
             <em><?php echo wk_escape((string) $wotd->pos); ?></em>
-            (<span><?php echo wk_escape((string) $wotd->labels); ?></span>)
+            <span class="wk-box__labels">(<?php echo wk_escape((string) $wotd->labels); ?>)</span>
           </p>
-          <p class="mb-2">1. <?php echo wk_escape((string) $wotd->sense); ?></p>
-          <p class="mb-3"><?php echo wk_escape((string) $wotd->note); ?></p>
+          <ol class="wk-box__senses mb-2">
+            <li><?php echo wk_escape((string) $wotd->sense); ?></li>
+          </ol>
+          <p class="wk-box__note mb-3">
+            <span class="wk-box__note-icon" aria-hidden="true">🗒</span>
+            <?php echo wk_escape((string) $wotd->note); ?>
+          </p>
           <p class="wk-box__links mb-0">
             <a href="https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day/November_29">← yesterday</a> |
             <a href="https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day">About Word of the Day</a> ·
@@ -128,12 +141,12 @@ $banner     = $main->banner;
           <h2 class="wk-box__title">
             Foreign word of the day <span class="wk-box__lang">in <?php echo wk_escape((string) $foreign->language); ?></span>
           </h2>
-          <p class="mb-2">
-            <?php echo wk_escape((string) $foreign->word); ?> ·
-            (<span><?php echo wk_escape((string) $foreign->script); ?></span>)
+          <p class="wk-box__entry mb-2">
+            <strong><?php echo wk_escape((string) $foreign->word); ?></strong>
+            <span class="wk-box__script">(<?php echo wk_escape((string) $foreign->script); ?>)</span>
             <em><?php echo wk_escape((string) $foreign->pos); ?></em>
           </p>
-          <ol class="mb-3 ps-4">
+          <ol class="wk-box__senses mb-3">
             <?php foreach ($foreign->sense as $sense): ?>
               <li><?php echo wk_escape((string) $sense); ?></li>
             <?php endforeach; ?>
@@ -150,7 +163,7 @@ $banner     = $main->banner;
   </div>
 
   <div class="row g-4 wk-home__behind">
-    <div class="col-12 col-lg-6">
+    <div class="col-12 col-lg-6 offset-lg-6">
       <article class="card wk-box wk-box--behind">
         <img class="wk-box__icon" src="img/boxes/behind.png" alt="">
         <div class="card-body">
@@ -172,36 +185,6 @@ $banner     = $main->banner;
   </div>
 
 
-  <section class="wk-latest mt-5">
-    <h2 class="wk-section-title">Latest entries</h2>
-    <p class="text-secondary">Six entries read from <code>data/items.xml</code>.</p>
-    <div class="row g-3">
-      <?php $count = 0; ?>
-      <?php foreach ($items->item as $entry): ?>
-        <?php if ($count >= 6) { break; } ?>
-        <?php
-          $summary = '';
-          foreach ($entry->language->sections->section ?? [] as $section) {
-              $summary = trim(strip_tags((string) $section->html));
-              if ($summary !== '') { break; }
-          }
-        ?>
-        <div class="col-12 col-md-4">
-          <article class="card h-100 wk-latest__card">
-            <div class="card-body">
-              <h3 class="h6 mb-1">
-                <a class="wk-word-link" href="item.php?id=<?php echo rawurlencode((string) $entry['id']); ?>">
-                  <?php echo wk_escape((string) $entry->headword); ?>
-                </a>
-              </h3>
-              <p class="wk-latest__summary mb-0"><?php echo wk_escape(substr($summary, 0, 110)); ?><?php echo strlen($summary) > 110 ? '…' : ''; ?></p>
-            </div>
-          </article>
-        </div>
-        <?php $count++; ?>
-      <?php endforeach; ?>
-    </div>
-  </section>
 
   <div class="card wk-langs mt-4">
     <img class="wk-box__icon" src="img/boxes/langs.png" alt="">
@@ -259,4 +242,5 @@ $banner     = $main->banner;
   </div>
 </section>
 
+<?php require __DIR__ . '/includes/appearance-panel.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

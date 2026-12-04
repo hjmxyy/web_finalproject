@@ -1,59 +1,112 @@
 <?php
 /**
  * =============================================================================
- * items.php - the word page, the "Item" page
+ * items.php - all dictionary entries, with search and an A-Z filter
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
- * Date          : 1 December 2026
+ * Date          : 4 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * Output : the entry for "music", read from data/items.xml and drawn by
- *          includes/entry.php.
- *
- * This is the page a reader lands on first: the broad term. Its Derived terms
- * point at the Item Detail page, which details one of those terms.
+ * Reads data/items.xml with SimpleXML (notes p90), filters in PHP, and prints
+ * the cards with Bootstrap's grid (notes p16) and badges (p15).
  * =============================================================================
  */
 
-require_once __DIR__ . '/includes/helpers.php';
-require_once __DIR__ . '/includes/xml.php';
-require_once __DIR__ . '/includes/entry.php';
+declare(strict_types=1);
 
-/* One fixed item: the word this page stands for. */
-$itemId = 'music';
-
-$entry = wk_item($itemId);
-
-/* The data file should always carry it; if it does not, the page says so
-   rather than printing half an entry. */
-if ($entry === null) {
-    http_response_code(404);
-}
-
-$pageTitle  = $entry === null ? 'Item not found' : $entry['headword'];
-$activePage = 'item';
-$bodyClass  = 'wk-page--wide wk-page--entry';
-
-/* The live page this one stands for; the footer's "Mobile view" opens it. */
-$livePageTitle = $entry === null ? 'Wiktionary:Main_Page' : $entry['headword'];
+$pageTitle  = 'Entries - Wiktionary';
+$activePage = 'items';
 
 require __DIR__ . '/includes/header.php';
+require_once __DIR__ . '/includes/xml.php';
+
+$items = wk_xml_load('items.xml');
+
+$q      = trim((string) ($_GET['q'] ?? ''));
+$letter = strtoupper(substr(trim((string) ($_GET['letter'] ?? '')), 0, 1));
+$letters = range('A', 'Z');
+
+/* Keep the entries that match both the search box and the letter bar. */
+$matches = [];
+foreach ($items->item as $item) {
+    $headword = (string) $item->headword;
+    if ($q !== '' && stripos($headword, $q) === false) {
+        continue;
+    }
+    if ($letter !== '' && strtoupper(substr($headword, 0, 1)) !== $letter) {
+        continue;
+    }
+    $matches[] = $item;
+}
+
+/** First sentence of the "self" sister lead, used as the card summary. */
+function wk_item_summary(SimpleXMLElement $item): string
+{
+    foreach ($item->sisters->sister ?? [] as $sister) {
+        $html = (string) $sister->lead;
+        if ($html !== '') {
+            $text = trim(strip_tags($html));
+            return $text;
+        }
+    }
+    return 'No summary yet.';
+}
 ?>
+<section class="wk-entries">
+  <nav class="wk-breadcrumb" aria-label="Breadcrumb">
+    <a href="index.php">Home</a> <span>/</span> <span aria-current="page">Entries</span>
+  </nav>
 
-<?php if ($entry === null) { ?>
-<!-- ============================= ITEM NOT FOUND ========================= -->
-<div class="wk-article">
-  <h1 class="wk-page-title">Item not found</h1>
-  <p>The word this page stands for is not in data/items.xml.</p>
-</div>
-<!-- ============================ /ITEM NOT FOUND ========================= -->
-<?php } else { ?>
+  <div class="wk-entries__head">
+    <h1 class="wk-page-title">Entries</h1>
+    <p class="wk-lead mb-0">
+      <?php echo count($matches); ?> of <?php echo count($items->item); ?> entries
+      <?php if ($q !== ''): ?>matching “<?php echo wk_escape($q); ?>”<?php endif; ?>
+      <?php if ($letter !== ''): ?>starting with “<?php echo wk_escape($letter); ?>”<?php endif; ?>
+    </p>
+  </div>
 
-<!-- =============================== ITEM ================================= -->
-<?php wk_entry_article($entry, 'items.php'); ?>
-<!-- ============================== /ITEM ================================= -->
+  <form class="wk-entries__search" action="items.php" method="get" role="search">
+    <label class="visually-hidden" for="q">Search entries</label>
+    <input class="form-control" id="q" type="search" name="q" value="<?php echo wk_escape($q); ?>"
+           placeholder="Search a word">
+    <?php if ($letter !== ''): ?><input type="hidden" name="letter" value="<?php echo wk_escape($letter); ?>"><?php endif; ?>
+    <button class="btn btn-primary" type="submit">Search</button>
+    <?php if ($q !== '' || $letter !== ''): ?>
+      <a class="btn btn-link" href="items.php">Clear</a>
+    <?php endif; ?>
+  </form>
 
-<?php } ?>
+  <nav class="wk-alpha" aria-label="Filter by first letter">
+    <a class="<?php echo $letter === '' ? 'is-active' : ''; ?>" href="items.php<?php echo $q !== '' ? '?q=' . rawurlencode($q) : ''; ?>">All</a>
+    <?php foreach ($letters as $one): ?>
+      <a class="<?php echo $letter === $one ? 'is-active' : ''; ?>"
+         href="items.php?letter=<?php echo $one; ?><?php echo $q !== '' ? '&amp;q=' . rawurlencode($q) : ''; ?>"><?php echo $one; ?></a>
+    <?php endforeach; ?>
+  </nav>
+
+  <?php if ($matches === []): ?>
+    <div class="alert alert-warning mt-4">No entry matches that filter. Try another word.</div>
+  <?php else: ?>
+    <div class="row g-4 wk-entry-grid">
+      <?php foreach ($matches as $item): ?>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card wk-entry-card h-100">
+            <div class="card-body">
+              <h2 class="h5 mb-2">
+                <a class="wk-entry-card__link" href="item.php?id=<?php echo rawurlencode((string) $item['id']); ?>">
+                  <?php echo wk_escape((string) $item->headword); ?>
+                </a>
+              </h2>
+              <p class="wk-entry-card__summary mb-3"><?php echo wk_escape(wk_item_summary($item)); ?></p>
+              <span class="badge text-bg-light"><?php echo wk_escape((string) $item->language_count); ?> languages</span>
+            </div>
+          </article>
+        </div>
+      <?php endforeach; ?>
+    </div>
+  <?php endif; ?>
+</section>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
