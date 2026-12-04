@@ -73,6 +73,7 @@ project/
 │   ├── xml.php               reads data/*.xml into arrays
 │   ├── header.php            opens the document
 │   └── footer.php            closes the document
+├── navigation-bar.php        the group's navigation bar, printed by includes/header.php
 ├── index.php                 home page
 ├── items.php                 the item page: the word "music" (reads XML)
 ├── item_detail.php           the item detail page: a term built on it, read by ?id= from item_details.xml
@@ -110,8 +111,9 @@ Shared footer is in `includes/footer.php`; every page includes it once:
       chosen in the panel, applied by `js/appearance.js` and remembered between pages
 - [x] XML layer: `data/faq.xml`, `data/items.xml`, `data/item_details.xml` + `includes/xml.php`
       (loaded with `LIBXML_NONET`)
-- [ ] Site header (placeholder in `includes/header.php`, waiting for the team's
-      version)
+- [x] Site header: the group's navigation bar (`navigation-bar.php`, styled by
+      `css/navigation-bar.css`), printed above `<main>` on every page, with the
+      menu panel opened by `js/navigation.js`
 - [ ] The other five pages (home, login, register, forgot password, contact)
 - [ ] `data/users.xml` and the shared validation helpers
 - [ ] Registration / login / forgot-password logic

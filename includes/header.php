@@ -9,7 +9,7 @@
  * Assignment    : Final Project Part II - Technology for Web Development
  *
  * Pages open <main> here and includes/footer.php closes it.
- * The site header bar is still a placeholder: a group member is building it.
+ * navigation-bar.php (the group's bar) prints above <main> on every page.
  * =============================================================================
  */
 
@@ -45,6 +45,10 @@ if (session_status() === PHP_SESSION_NONE) {
        a browser's cache; the @ hides the warning if the file is ever missing. -->
   <link rel="stylesheet"
         href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
+  <!-- The group's navigation bar, in its own file so the bar and the pages can
+       be changed without touching each other; the stamp works as above. -->
+  <link rel="stylesheet"
+        href="css/navigation-bar.css?v=<?php echo @filemtime(__DIR__ . '/../css/navigation-bar.css'); ?>">
   <!-- The site's own dictionary mark, so the tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 
@@ -55,9 +59,12 @@ if (session_status() === PHP_SESSION_NONE) {
 </head>
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
-<!-- ======================== SITE HEADER (PLACEHOLDER) =================== -->
-<!-- The header bar goes here, before <main>, when the group's version lands. -->
-<!-- ======================== /SITE HEADER (PLACEHOLDER) ================== -->
+<!-- ============================= SITE HEADER ============================ -->
+<!-- The group's bar, full width above the page shell. Its menu panel is opened
+       by js/navigation.js, which runs here because the bar is already printed. -->
+<?php require __DIR__ . '/../navigation-bar.php'; ?>
+<script src="js/navigation.js?v=<?php echo @filemtime(__DIR__ . '/../js/navigation.js'); ?>"></script>
+<!-- ============================ /SITE HEADER =========================== -->
 
 <!-- ============================= PAGE BODY ============================== -->
 <main class="wk-main wk-content">
