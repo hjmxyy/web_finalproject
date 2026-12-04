@@ -3,3 +3,7 @@
 # Editor and system files
 .vscode/
 *.log
+
+# Local secrets and runtime files
+includes/mail-config.php
+storage/
