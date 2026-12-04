@@ -71,17 +71,18 @@ project/
 │   ├── appearance.php        the Appearance panel, pinned in the right column
 │   ├── helpers.php           escaping and small shared helpers
 │   ├── xml.php               reads data/*.xml into arrays
+│   ├── user_store.php        reads and writes data/users.xml, hashes passwords
 │   ├── header.php            opens the document
 │   └── footer.php            closes the document
 ├── navigation-bar.php        the group's navigation bar, printed by includes/header.php
 ├── index.php                 home page
 ├── items.php                 the item page: the word "music" (reads XML)
 ├── item_detail.php           the item detail page: a term built on it, read by ?id= from item_details.xml
-├── login.php                 login page
+├── login.php                 login page (checks the password against data/users.xml)
 ├── register.php              register page (validation, hashed password)
-├── forgot-password.php       password reset with e-mailed verification code
+├── forgot-password.php       password reset with e-mailed verification code (not built yet)
 ├── faq.php                   FAQ page
-├── contact.php               contact page
+├── contact.php               contact page (not built yet)
 └── group_contribution_form.pdf
 ```
 
@@ -114,6 +115,12 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 - [x] Site header: the group's navigation bar (`navigation-bar.php`, styled by
       `css/navigation-bar.css`), printed above `<main>` on every page, with the
       menu panel opened by `js/navigation.js`
-- [ ] The other five pages (home, login, register, forgot password, contact)
-- [ ] `data/users.xml` and the shared validation helpers
-- [ ] Registration / login / forgot-password logic
+- [x] Log in page (`login.php`) and Create account page (`register.php`), inside
+      the same header and footer as every other page, styled by `css/auth.css`
+- [x] `data/users.xml` with `includes/user_store.php`: passwords stored hashed,
+      writes made under a lock and swapped in with `rename()`, `data/` closed to
+      the browser by `data/.htaccess`
+- [x] Registration and login logic, with server-side checks and a CSRF token;
+      `js/register.js` repeats the same rules while the reader types
+- [ ] Home page, forgot-password page and contact page
+- [ ] Registration / login / forgot-password logic (forgot password)

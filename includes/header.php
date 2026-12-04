@@ -21,6 +21,9 @@ $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
 /* Optional <body> class; the article pages widen their column with it. */
 $bodyClass  = $bodyClass  ?? '';
+/* Optional list of extra stylesheets for one page, e.g. the auth pages'
+   ['css/auth.css']; each goes through the same version stamp as style.css. */
+$pageStyles = $pageStyles ?? [];
 
 /* One session per request; starting it twice would raise a notice. */
 if (session_status() === PHP_SESSION_NONE) {
@@ -49,6 +52,11 @@ if (session_status() === PHP_SESSION_NONE) {
        be changed without touching each other; the stamp works as above. -->
   <link rel="stylesheet"
         href="css/navigation-bar.css?v=<?php echo @filemtime(__DIR__ . '/../css/navigation-bar.css'); ?>">
+  <!-- A page's own rules, if it named any. -->
+  <?php foreach ($pageStyles as $stylesheet) { ?>
+    <link rel="stylesheet"
+          href="<?php echo wk_escape($stylesheet); ?>?v=<?php echo @filemtime(__DIR__ . '/../' . $stylesheet); ?>">
+  <?php } ?>
   <!-- The site's own dictionary mark, so the tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
 

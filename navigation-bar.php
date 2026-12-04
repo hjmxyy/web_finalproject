@@ -77,8 +77,8 @@ Fitted into includes/header.php on 4 December 2026, so the bar prints above
     <div class="nav-bar-right hstack gap-2">
       <a href="https://donate.wikimedia.org/">Donations</a>
       <a href="https://en.wiktionary.org/wiki/Special:Preferences">Preferences</a>
-      <a href="Register-Page.html">Create account</a>
-      <a href="Login-Page.html">Log in</a>
+      <a href="register.php">Create account</a>
+      <a href="login.php">Log in</a>
     </div>
   </div>
 </nav>
