@@ -1,0 +1,287 @@
+/* -----------------------------------------------------------------------------
+ * Appearance panel
+ *
+ * Only the panel itself lives here: the box, the header with its hide button,
+ * the three radio groups, and the small pieces of page that the three settings
+ * control (text size, page width, colour theme).  Anything that is really page
+ * layout belongs in css/page.css or css/main.css.
+ * -------------------------------------------------------------------------- */
+
+/* ---- Theme tokens -------------------------------------------------------- */
+
+:root {
+    --wk-bg: #ffffff;
+    --wk-fg: #202122;
+    --wk-muted: #54595d;
+    --wk-panel-bg: transparent;
+    --wk-border: #a2a9b1;
+    --wk-toggle-bg: #f8f9fa;
+    --wk-toggle-bg-hover: #eaecf0;
+    --wk-accent: #3366cc;
+    --wk-link: #3366cc;
+    --wk-link-hover: #2a4b8d;
+    --wk-footer-bg: #ffffff;
+    --wk-footer-text: #202122;
+    --wk-footer-rule: #a2a9b1;
+    --wk-wotd-bg: #ebf4ff;
+    --wk-wotd-border: #aabbdd;
+    --wk-wotd-rule: #9e9e9e;
+    --wk-content-size: 1rem;
+    --wk-page-max: 60rem;
+}
+
+html[data-theme="dark"] {
+    --wk-bg: #101418;
+    --wk-fg: #eaecf0;
+    --wk-muted: #a2a9b1;
+    --wk-panel-bg: #161a1e;
+    --wk-border: #43464a;
+    --wk-toggle-bg: #2a2f35;
+    --wk-toggle-bg-hover: #343a41;
+    --wk-link: #8ab0f5;
+    --wk-link-hover: #b3ccf9;
+    --wk-footer-bg: #161a1e;
+    --wk-footer-text: #a2a9b1;
+    --wk-footer-rule: #43464a;
+    --wk-wotd-bg: #1d2b3a;
+    --wk-wotd-border: #3a4d63;
+    --wk-wotd-rule: #3a4d63;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] {
+        --wk-bg: #101418;
+        --wk-fg: #eaecf0;
+        --wk-muted: #a2a9b1;
+        --wk-panel-bg: #161a1e;
+        --wk-border: #43464a;
+        --wk-toggle-bg: #2a2f35;
+        --wk-toggle-bg-hover: #343a41;
+        --wk-link: #8ab0f5;
+        --wk-link-hover: #b3ccf9;
+        --wk-footer-bg: #161a1e;
+        --wk-footer-text: #a2a9b1;
+        --wk-footer-rule: #43464a;
+        --wk-wotd-bg: #1d2b3a;
+        --wk-wotd-border: #3a4d63;
+        --wk-wotd-rule: #3a4d63;
+    }
+}
+
+/* ---- What the three settings change ------------------------------------- */
+
+body {
+    background: var(--wk-bg, #ffffff);
+    color: var(--wk-fg, #202122);
+}
+
+html[data-text="small"] {
+    --wk-text-scale: 0.875;
+}
+
+html[data-text="standard"] {
+    --wk-text-scale: 1;
+}
+
+html[data-text="large"] {
+    --wk-text-scale: 1.125;
+}
+
+.wk-shell {
+    font-size: calc(0.875rem * var(--wk-text-scale, 1));
+}
+
+html[data-width="standard"] {
+    --wk-page-max: 60rem;
+}
+
+html[data-width="wide"] {
+    --wk-page-max: 100%;
+}
+
+.wk-shell {
+    max-width: var(--wk-page-max, 60rem);
+    margin-inline: auto;
+}
+
+/* ---- The panel box ------------------------------------------------------- */
+
+.wk-appearance {
+    box-sizing: border-box;
+    padding: 1rem 0 1.5rem 1.25rem;
+    font-size: 0.875rem;
+}
+
+.wk-appearance *,
+.wk-appearance *::before,
+.wk-appearance *::after {
+    box-sizing: border-box;
+}
+
+.wk-appearance__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--wk-border);
+}
+
+.wk-appearance__title {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--wk-fg);
+}
+
+.wk-appearance__toggle {
+    flex: 0 0 auto;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--wk-border);
+    border-radius: 2px;
+    background: var(--wk-toggle-bg);
+    color: var(--wk-fg);
+    font: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.wk-appearance__toggle:hover {
+    background: var(--wk-toggle-bg-hover);
+}
+
+.wk-appearance__toggle:focus-visible {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: 2px;
+}
+
+.wk-appearance__body {
+    padding-top: 0.25rem;
+}
+
+.wk-appearance.is-collapsed .wk-appearance__body {
+    display: none;
+}
+
+.wk-appearance__form {
+    margin: 0;
+}
+
+.wk-appearance__group {
+    min-width: 0;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.wk-appearance__group:first-of-type {
+    margin-top: 0.75rem;
+}
+
+.wk-appearance__legend {
+    display: block;
+    float: none;
+    width: 100%;
+    margin: 0 0 0.5rem;
+    padding: 0 0 0.35rem;
+    border: 0;
+    border-bottom: 1px solid var(--wk-border);
+    color: var(--wk-muted);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Radio row: .form-field wraps one radio and its label, stacked. */
+.form-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.form-field .radio {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    border: 1px solid var(--wk-muted);
+    border-radius: 50%;
+    background: var(--wk-bg);
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+.form-field .radio:checked {
+    border-color: var(--wk-accent);
+    background: var(--wk-accent);
+}
+
+.form-field .radio:checked::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    margin: auto;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.form-field .radio:focus-visible {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: 2px;
+}
+
+.form-field label {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--wk-fg);
+    cursor: pointer;
+}
+
+.wk-appearance__hint {
+    display: none;
+    margin: 0.75rem 0 0;
+    color: var(--wk-muted);
+    font-size: 0.8125rem;
+}
+
+html:not(.js) .wk-appearance__hint {
+    display: block;
+}
+
+/* ---- Placement ----------------------------------------------------------- */
+
+/* Wide screens: the panel is a rail pinned to the right edge of the window. */
+@media (min-width: 1200px) {
+    body {
+        padding-right: 300px;
+    }
+
+    .wk-appearance {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 300px;
+        height: 100vh;
+        overflow-y: auto;
+        padding: 1.5rem 1.5rem 2rem;
+        background: var(--wk-bg, #ffffff);
+        z-index: 100;
+    }
+}
+
+/* Narrow screens: it sits in the flow under the article, on the same measure. */
+@media (max-width: 1199.98px) {
+    .wk-appearance {
+        max-width: var(--wk-page-max, 60rem);
+        margin: 1.5rem auto 2rem;
+        padding: 1rem clamp(1rem, 3vw, 2.75rem) 0;
+        border-top: 1px solid var(--wk-footer-rule, #a2a9b1);
+    }
+}

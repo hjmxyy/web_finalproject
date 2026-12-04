@@ -7,55 +7,33 @@
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
  * Date          : 25 November 2026
  * Assignment    : Final Project Part II - Technology for Web Development
- *
- * What it does / why:
- *   All eight pages need the same footer, so it is written once here and pulled
- *   in at the bottom of every page with:
- *       <?php require __DIR__ . '/includes/footer.php'; ?>
- *   The file sits in includes/ because Part Two requires shared code (common
- *   page parts, XML helpers, validation) to live there instead of being
- *   copy-pasted into every page.
- *   Writing it once instead of pasting it eight times keeps the project
- *   maintainable (Part II: shared code must not be copy-pasted) and guarantees
- *   every page keeps exactly the same footer.
- *
- *   The band copies the footer of our reference site
- *   https://en.wiktionary.org/wiki/Wiktionary:Main_Page, block by block and
- *   in the same order:
- *     1. footer-info  : "This page was last edited on ..." + CC BY-SA sentence
- *     2. footer-places: the nine legal links, same wording as the reference
- *     3. footer-icons : Wikimedia Foundation + "Powered by MediaWiki" buttons
- *                       (grey bordered buttons, as on the reference footer)
- *   The two button images are stored locally in img/ and referenced with a
- *   relative path, because external image links are not allowed by the brief.
- *
- *   Note: this is coursework, not the real Wiktionary; that fact is recorded
- *   here in the source (not printed on the page) so the visible footer stays
- *   faithful to the reference design.
- *
- * Input  : no user input. The link list below is fixed data in this file and the
- *          "last edited" line is a fixed string, so the footer output is static.
- * Output : prints the <footer> markup directly; returns nothing.
  * =============================================================================
  */
 
+/* "Mobile view" flips the reader to the mobile skin of the page they are on, so
+   its address is built from that page's own title: a page sets $livePageTitle
+   before including this file, and the FAQ title is the fallback for a page that
+   does not name one. */
+$livePageTitle = $livePageTitle ?? 'Help:FAQ';
+$mobileViewHref = 'https://en.wiktionary.org/w/index.php?title='
+    . rawurlencode(str_replace(' ', '_', $livePageTitle))
+    . '&mobileaction=toggle_view_mobile';
+
 /* -----------------------------------------------------------------------------
  * Legal links - the nine entries of the reference site's footer-places, in the
- * same order and with the same wording. Each entry now points at the real
- * Wikimedia page it stands for.
- * The 'href' is read per item, so a link can be switched back to plain,
- * non-clickable text by leaving its href empty: the loop then prints the label
- * without a link, and no URL preview appears on hover.
+ * same order and with the same wording, each pointing at the real Wikimedia
+ * page it stands for.
  * -------------------------------------------------------------------------- */
 $footerLegalLinks = [
     ['label' => 'Privacy policy',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Privacy_policy'],
     ['label' => 'About Wiktionary',
-     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:Welcome,_newcomers'],
+     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:About'],
     ['label' => 'Disclaimers',
      'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:General_disclaimer'],
     ['label' => 'Legal & safety contacts',
-     'href'  => 'https://foundation.wikimedia.org/wiki/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information'],
+     'href'  => 'https://foundation.wikimedia.org/wiki/'
+              . 'Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information'],
     ['label' => 'Code of Conduct',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Universal_Code_of_Conduct'],
     ['label' => 'Developers',
@@ -65,9 +43,14 @@ $footerLegalLinks = [
     ['label' => 'Cookie statement',
      'href'  => 'https://foundation.wikimedia.org/wiki/Policy:Cookie_statement'],
     ['label' => 'Mobile view',
-     'href'  => 'https://en.wiktionary.org/wiki/Wiktionary:Main_Page'],
+     'href'  => $mobileViewHref],
 ];
 ?>
+
+<!-- Close the content wrapper the page opened in header.php before printing
+     the band: a <footer> is not part of the page content, it sits after </main>. -->
+</main>
+<!-- ============================= /PAGE BODY ============================= -->
 
 <!-- ============================== SITE FOOTER ============================== -->
 <footer class="wk-footer">
@@ -75,9 +58,9 @@ $footerLegalLinks = [
   <div class="wk-shell">
 
     <!-- ---- 1. footer-info: last-edit line + licence sentence ----
-         Same two lines, same wording and same order as the reference footer.
-         The date shown is the fixed value required for the demo, so the band
-         looks identical on every page and on every day it is marked. -->
+         The date is a fixed value, so the band reads the same on every page, on
+         any day the demo is opened. -->
+    <?php if (empty($authFooter)): ?>
     <ul class="wk-footer__info list-unstyled">
 
       <li class="wk-footer__lastedit">
@@ -100,50 +83,52 @@ $footerLegalLinks = [
       </li>
 
     </ul>
+    <?php endif; ?>
 
     <!-- ---- 2. footer-places: legal links on the left; 3. footer-icons:
          the two badges on the right ----
-         Flex row, so the buttons slide under the links on narrow screens
-         instead of forcing a horizontal scrollbar. -->
+         Each group sits in a <nav> with an aria-label: both groups are
+         navigation (one to the Wikimedia policy pages, one to the two project
+         badges), and a screen reader then announces them as such instead of as
+         two bare lists. -->
     <div class="wk-footer__bottom">
 
-      <ul class="wk-footer__links wk-footer__places list-unstyled">
-        <?php foreach ($footerLegalLinks as $link) { ?>
-          <li>
-            <?php if (!empty($link['href'])) { ?>
-              <!-- Live link: real page in a new tab; both values escaped. -->
-              <a href="<?php echo htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8'); ?>"
+      <nav class="wk-footer__places" aria-label="Legal and site links">
+        <ul class="wk-footer__links list-unstyled">
+          <?php foreach ($footerLegalLinks as $link) { ?>
+            <li>
+              <!-- Every item has a real href; both values go through wk_escape(). -->
+              <a href="<?php echo wk_escape($link['href']); ?>"
                  target="_blank" rel="noopener noreferrer">
-                <?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?>
+                <?php echo wk_escape($link['label']); ?>
               </a>
-            <?php } else { ?>
-              <!-- Safety path: no href, so this label cannot be clicked at all. -->
-              <a><?php echo htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8'); ?></a>
-            <?php } ?>
-          </li>
-        <?php } ?>
-      </ul>
+            </li>
+          <?php } ?>
+        </ul>
+      </nav>
 
       <!-- The two grey buttons of the reference footer.
            Images live in img/ and load with a relative path; width and height
            are fixed so the layout does not jump while the SVGs load.
-           Each badge links to its own site: the Wikimedia badge to
-           wikimedia.org, the MediaWiki badge to mediawiki.org. -->
-      <ul class="wk-footer__icons list-unstyled">
-        <li>
-          <a href="https://www.wikimedia.org/" target="_blank" rel="noopener noreferrer">
-            <img src="img/wikimedia-button.svg" alt="Wikimedia Foundation"
-                 width="88" height="28" loading="lazy">
-          </a>
-        </li>
-        <li>
-          <a href="https://www.mediawiki.org/wiki/MediaWiki"
-             target="_blank" rel="noopener noreferrer">
-            <img src="img/poweredby_mediawiki.svg" alt="Powered by MediaWiki"
-                 width="89" height="31" loading="lazy">
-          </a>
-        </li>
-      </ul>
+           The list is inside its own <nav> for the same reason as the legal
+           links: these two badges are navigation too. -->
+      <nav class="wk-footer__icons" aria-label="Wikimedia projects">
+        <ul class="wk-footer__icons-list list-unstyled">
+          <li>
+            <a href="https://www.wikimedia.org/" target="_blank" rel="noopener noreferrer">
+              <img src="img/wikimedia-button.svg" alt="Wikimedia Foundation"
+                   width="88" height="28" loading="lazy">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.mediawiki.org/wiki/MediaWiki"
+               target="_blank" rel="noopener noreferrer">
+              <img src="img/poweredby_mediawiki.svg" alt="Powered by MediaWiki"
+                   width="89" height="31" loading="lazy">
+            </a>
+          </li>
+        </ul>
+      </nav>
 
     </div>
 
@@ -151,3 +136,7 @@ $footerLegalLinks = [
 
 </footer>
 <!-- ============================ /SITE FOOTER ============================= -->
+
+<!-- Close the document. -->
+</body>
+</html>

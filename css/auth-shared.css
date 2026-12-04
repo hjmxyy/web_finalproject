@@ -1,0 +1,45 @@
+/* Shared Appearance and Footer placement for the three account pages */
+:root.auth-page[data-wk-color="auto"] {
+  color-scheme: light;
+  --wk-paper: #f8f9fa;
+  --wk-wash: #eaecf0;
+  --wk-accent: #36c;
+  --wk-ink: #202122;
+  --wk-link: #36c;
+  --wk-link-hover: #2a4b8d;
+  --wk-footer-bg: #fff;
+  --wk-footer-rule: #a2a9b1;
+  --wk-footer-text: #202122;
+  --wk-btn-bg: #f8f9fa;
+  --wk-btn-border: #72777d;
+  --wk-page-bg: #fff;
+}
+
+.auth-main {
+  min-height: calc(100vh - 150px);
+}
+
+.auth-appearance {
+  padding: 5rem 1.5rem 1.5rem;
+}
+
+.auth-appearance .wk-appearance {
+  max-width: 18rem;
+}
+
+/* Keep the original Bootstrap template and complete its account-page grid */
+@media (min-width: 992px) {
+  .auth-main .login-layout .row > .col-lg-9 {
+    width: 75%;
+  }
+
+  .auth-main .login-layout .row > .col-lg-3 {
+    width: 25%;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .auth-appearance {
+    padding: 0 1.5rem 2rem;
+  }
+}

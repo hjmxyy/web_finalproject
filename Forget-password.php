@@ -5,7 +5,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 3 December 2026
+Date: 4 December 2026
 Assignment: Final Project Part II - Forget Password Page
 */
 /* Reset Password Form Processing Start */
@@ -136,10 +136,10 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 29 November 2026
+Date: 4 December 2026
 Assignment: Final Project Part I - Wiktionary Reset password Page
 -->
-<html lang="en">
+<html lang="en" class="auth-page">
  <head>
    <meta charset="utf-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -152,7 +152,11 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
      crossorigin="anonymous"
    />
    <!-- Login.css linkage -->
-   <link rel="stylesheet" href="css/forget-password.css" />
+   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth-shared.css" />
+  <link rel="stylesheet" href="css/forget-password.css" />
+    <!-- Appearance Java Script linkage -->
+  <script src="js/appearance.js"></script>
  </head>
  <body>
    <!-- Authentication page navigation: same structure as Login page, without Search Bar and Preferences -->
@@ -178,7 +182,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
                <button class="menu-sidebar-button" type="button" disabled>move to sidebar</button>
              </div>
              <hr class="menu-divider" />
-             <a class="menu-item" href="index.html">Main page</a>
+             <a class="menu-item" href="index.php">Main page</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal"
@@ -203,14 +207,14 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
              >
                Random entry
              </a>
-             <a class="menu-item" href="FAQ-Page.html">Help</a>
+             <a class="menu-item" href="faq.php">Help</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Wiktionary:Glossary"
              >
                Glossary
              </a>
-             <a class="menu-item" href="Contact-Page.html">Contact us</a>
+             <a class="menu-item" href="contact-yoyo.php">Contact us</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Special:SpecialPages"
@@ -220,7 +224,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
            </div>
          </div>
          <!-- Logo links to Homepage -->
-         <a class="navbar-brand nav-logo" href="index.html">
+         <a class="navbar-brand nav-logo" href="index.php">
            <img
              class="nav-logo-icon"
              src="img/nav_enwiktionaryIcon.svg"
@@ -243,16 +247,17 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
        <!-- Right-Navigation -->
        <div class="nav-bar-right hstack gap-2">
          <a href="https://donate.wikimedia.org/">Donations</a>
-         <a href="Register-Page.php">Create account</a>
-         <a href="Login-Page.php">Log in</a>
+         <a href="register-page.php">Create account</a>
+         <a href="login-page.php">Log in</a>
        </div>
      </div>
    </nav>
    <!-- Navigation End -->
    <!-- Grid: login content and Appearance area -->
+  <main class="auth-main">
    <div class="container-fluid login-layout">
      <div class="row">
-       <div class="col-12 lg:col-9">
+       <div class="col-12 col-lg-9">
          <div class="login-content">
            <!-- Page title -->
            <div class="auth-title-row"><h1>Reset password</h1><button class="language-dropdown" type="button" disabled>文A 172 languages ⌄</button></div>
@@ -339,7 +344,10 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
        </div>
        <!-- Reset password Section End -->
        <!-- Appearance Section -->
-       <div class="col-12 lg:col-3"></div>
+       <aside class="col-12 col-lg-3 auth-appearance" aria-label="Appearance">
+        <!-- Shared Appearance PHP -->
+        <?php require_once __DIR__ . '/includes/appearance.php'; wk_appearance(); ?>
+      </aside>
      </div>
    </div>
    <!-- End of main layout -->
@@ -351,5 +359,5 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
      integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
      crossorigin="anonymous"
    ></script>
- </body>
-</html>
+ <!-- Shared Footer PHP -->
+<?php $authFooter = true; $livePageTitle = 'Special:PasswordReset'; require_once __DIR__ . '/includes/helpers.php'; require __DIR__ . '/includes/footer.php'; ?>

@@ -1,84 +1,145 @@
 /* =============================================================================
- * style.css - site-wide styles (currently only the shared footer band)
+ * style.css - site-wide styles (footer, page frame, the FAQ and the entry page)
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258),
  *                 Huang Kin Ming (25531056)
  * Date          : 25 November 2026
  * Assignment    : Final Project Part II - Technology for Web Development
- *
- * What it does / why:
- *   Holds the CSS for the shared footer in footer.php. Every rule is scoped
- *   under .wk-footer (or the :root tokens), so page styles can be added to this
- *   file later without touching the footer by accident.
- *   Sizes, colours and spacing are measured from the reference footer
- *   (en.wiktionary.org), so the band matches the original at a glance.
  * =============================================================================
  */
 
-/* -----------------------------------------------------------------------------
- * Site typography: the reference site renders everything in Arial, so the same
- * face is set for the whole site - that keeps our pages and the footer
- * typographically identical instead of mixing two sans-serif faces.
- * -------------------------------------------------------------------------- */
+/* Site typography: the reference's own sans stack, so lines wrap where they do there. */
 body {
-    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    /* The reference names no face, so sans-serif here gives the same wrap. */
+    font-family: sans-serif;
+    /* Reference ink #202122, a shade darker than Bootstrap's #212529. */
+    color: var(--wk-ink);
+    background-color: var(--wk-page-bg);
 }
 
-/* -----------------------------------------------------------------------------
- * Tokens taken from the reference footer.
- * If Part I fixed a Colorhunt palette, replace the two link values and the
- * footer text colour here - everything below inherits them.
- * -------------------------------------------------------------------------- */
+/* Links stay plain until hover, so Bootstrap's underline is reset here. */
+a {
+    text-decoration: none;
+}
+
+a:hover,
+a:focus {
+    text-decoration: underline;
+}
+
+/* Core palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
+   Under them sit the shades of the ink and the reference site's own inks and
+   hairlines; all are declared here once, so no rule below writes a raw colour. */
 :root {
-    --wk-link: #3366cc;         /* reference link blue */
-    --wk-link-hover: #2a4b8d;   /* darker blue on hover */
-    --wk-footer-bg: #ffffff;    /* the band is white, not grey */
-    --wk-footer-rule: #a2a9b1;  /* full-width rule under the page content */
-    --wk-footer-text: #202122;  /* near-black body text */
-    --wk-btn-bg: #f8f9fa;       /* grey fill of the two footer buttons */
+    --wk-paper: #f8f9fa;
+    --wk-wash: #eaecf0;
+    --wk-accent: #3366cc;
+    --wk-ink: #202122;
+    --wk-ink-strong: #101418;   /* headings and code: one step darker */
+    --wk-lightyellow: #ffffe0;  /* the tint the reference fills translations with */
+
+    --wk-link: var(--wk-accent);
+    --wk-link-hover: #2a4b8d;   /* the accent pressed one step darker */
+    --wk-visited: #6b4ba1;      /* links already followed, the reference's tint */
+    --wk-footer-bg: #ffffff;
+    --wk-footer-rule: #a2a9b1;  /* hairline grey, a mid-tone of the ink */
+    --wk-footer-text: var(--wk-ink);
+    --wk-btn-bg: var(--wk-paper);
     --wk-btn-border: #72777d;   /* their 1px border */
+    --wk-gutter: clamp(1rem, 3vw, 2.75rem);  /* 16px on phones, 44px on wide screens */
+
+    /* The reference's own colours, measured and named rather than repeated. */
+    --wk-page-bg: #ffffff;      /* the white the reference lays every page on */
+    --wk-code-rule: #dbdde2;    /* frame of inline code and of code blocks */
+    --wk-shortcut-rule: #dadde3;/* the shortcut box's slightly denser frame */
+    --wk-code-tag: #008000;     /* syntax: tag and keyword names */
+    --wk-code-attr: #800080;    /* syntax: attribute names */
+    --wk-red-link: #bf3c2c;     /* red links: pages that do not exist yet */
+    --wk-sister-link: #2f445c;  /* sister-project links, one shade darker */
+    --wk-more-link: #3333ff;    /* the "More" word next to the submit button */
+    --wk-terms-bar: #e9e8f9;    /* the "[show more]" strip under a long term list */
+    --wk-check-bg: #e2f6e2;     /* the "to be checked" banner under the translation rows */
 }
 
-/* -----------------------------------------------------------------------------
- * .wk-shell - page-width wrapper shared by the footer and the pages.
- * The reference site runs full width with a fixed gutter, not a centred narrow
- * column, so the content keeps ~44px margins on wide screens, shrinking to 16px
- * on phones. Later pages should use this same wrapper so everything lines up
- * with the footer.
- * -------------------------------------------------------------------------- */
+/* Appearance, colour: Dark repaints every token once, so no rule below has to
+   know about the theme. Automatic is the same block, taken from the reader's
+   system setting, which is why it sits inside the media query. */
+:root[data-wk-color="dark"] {
+    color-scheme: dark;
+    --wk-paper: #1c2024;
+    --wk-wash: #2a2e33;
+    --wk-accent: #8ab0f5;
+    --wk-ink: #eaecf0;
+    --wk-ink-strong: #f8f9fa;
+    --wk-lightyellow: #3b3722;
+    --wk-link-hover: #b3ccf9;
+    --wk-visited: #c0aee6;
+    --wk-footer-bg: #16191d;
+    --wk-footer-rule: #43464a;
+    --wk-footer-text: #c8ccd1;
+    --wk-btn-bg: #2a2f35;
+    --wk-btn-border: #54595d;
+    --wk-page-bg: #101418;
+    --wk-code-rule: #43464a;
+    --wk-shortcut-rule: #43464a;
+    --wk-code-tag: #7fd18a;
+    --wk-code-attr: #d8a7e0;
+    --wk-red-link: #ff8a80;
+    --wk-sister-link: #a9c1dd;
+    --wk-more-link: #8ab0f5;
+    --wk-terms-bar: #34324e;
+    --wk-check-bg: #24402a;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-wk-color="auto"] {
+        color-scheme: dark;
+        --wk-paper: #1c2024;
+        --wk-wash: #2a2e33;
+        --wk-accent: #8ab0f5;
+        --wk-ink: #eaecf0;
+        --wk-ink-strong: #f8f9fa;
+        --wk-lightyellow: #3b3722;
+        --wk-link-hover: #b3ccf9;
+        --wk-visited: #c0aee6;
+        --wk-footer-bg: #16191d;
+        --wk-footer-rule: #43464a;
+        --wk-footer-text: #c8ccd1;
+        --wk-btn-bg: #2a2f35;
+        --wk-btn-border: #54595d;
+        --wk-page-bg: #101418;
+        --wk-code-rule: #43464a;
+        --wk-shortcut-rule: #43464a;
+        --wk-code-tag: #7fd18a;
+        --wk-code-attr: #d8a7e0;
+        --wk-red-link: #ff8a80;
+        --wk-sister-link: #a9c1dd;
+        --wk-more-link: #8ab0f5;
+        --wk-terms-bar: #34324e;
+        --wk-check-bg: #24402a;
+    }
+}
+
 .wk-shell {
     width: 100%;
-    /* border-box keeps the 16-44px gutter inside the 100% width, so the band
-       never creates a horizontal scrollbar even if Bootstrap is missing. */
+    /* border-box keeps the 16-44px gutter inside the 100% width. */
     box-sizing: border-box;
-    padding-inline: clamp(1rem, 3vw, 2.75rem);
+    padding-inline: var(--wk-gutter);
 }
 
-/* -----------------------------------------------------------------------------
- * The band: white, one hairline rule on top, 12px text (the size the reference
- * footer uses), generous vertical padding so it reads as metadata below the
- * article rather than as page content.
- * -------------------------------------------------------------------------- */
 .wk-footer {
     background-color: var(--wk-footer-bg);
     border-top: 1px solid var(--wk-footer-rule);
     color: var(--wk-footer-text);
-    /* Arial, exactly as the reference footer: measured at 12px its licence line
-       is the same width as the original (1044px vs 1043px). The local default
-       sans-serif (PingFang SC here) renders Latin text about 6% wider. */
+    /* Arial, as in the reference footer; the local sans is ~6% wider. */
     font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
-    font-size: 0.75rem;     /* 12px */
-    line-height: 1.66;      /* 20px, same rhythm as the reference */
+    font-size: 0.75rem;
+    line-height: 1.66;
     padding: 1.15rem 0 2.25rem;   /* extra space under the buttons, as on the reference */
 }
 
-/* -----------------------------------------------------------------------------
- * 1. footer-info: the last-edit line and the licence sentence.
- * The three lists in this footer carry Bootstrap's .list-unstyled utility (markup),
- * which removes the bullets and left padding; only the margin Bootstrap leaves
- * under a list has to be cleared here.
- * -------------------------------------------------------------------------- */
+/* 1. footer-info: the last-edit line and the licence sentence. */
 .wk-footer__info {
     margin: 0;
 }
@@ -87,11 +148,11 @@ body {
     margin-bottom: 0.55rem;
 }
 
+/* Break the long licence line rather than widen the page. */
 .wk-footer__license {
-    overflow-wrap: break-word;  /* long words wrap instead of widening the page */
+    overflow-wrap: break-word;
 }
 
-/* Licence links share the link colour and the hover colour of the legal row. */
 .wk-footer__license a {
     color: var(--wk-link);
     text-decoration: none;
@@ -103,11 +164,6 @@ body {
     text-decoration: underline;
 }
 
-/* -----------------------------------------------------------------------------
- * Shared link rows (legal places): one flexible line that wraps,
- * so tablet and mobile never get a horizontal scrollbar from a long list.
- * 0.85rem column gap matches the spacing measured on the reference footer.
- * -------------------------------------------------------------------------- */
 .wk-footer__links {
     display: flex;
     flex-wrap: wrap;
@@ -127,18 +183,13 @@ body {
     text-decoration: underline;
 }
 
-/* Keyboard focus ring for every footer link, kept subtle so it does not change
-   the look; applies to the licence links and the badges as well. */
+/* Focus ring for footer links and badges, subtle so the look is unchanged. */
 .wk-footer a:focus-visible {
     outline: 1px dotted var(--wk-footer-text);
     outline-offset: 2px;
 }
 
-/* -----------------------------------------------------------------------------
- * 2. footer-places: the legal links, left side of the bottom row.
- * 3. footer-icons : the two badges, right side of the same row.
- * Together they reproduce the arrangement of the reference footer.
- * -------------------------------------------------------------------------- */
+/* 2. footer-places: the legal links.  3. footer-icons: the two badges. */
 .wk-footer__bottom {
     display: flex;
     flex-wrap: wrap;            /* buttons drop below the links on narrow screens */
@@ -148,26 +199,25 @@ body {
     margin-top: 0.6rem;
 }
 
-/* flex-basis + min-width:0 lets the legal row shrink and wrap instead of
-   pushing the buttons off the edge. */
+/* flex-basis + min-width:0 let the row shrink instead of pushing the buttons out. */
 .wk-footer__places {
     flex: 1 1 22rem;
     min-width: 0;
 }
 
-/* Button group: Wikimedia Foundation, then Powered by MediaWiki. */
 .wk-footer__icons {
-    display: flex;
     flex: 0 0 auto;
+}
+
+.wk-footer__icons-list {
+    display: flex;
     align-items: center;
     gap: 0.4rem;
     margin: 0;
 }
 
-/* Grey bordered "button" boxes (MediaWiki "Codex" buttons) around the two logos:
-   44px tall with 6px side padding, which is what the reference footer renders.
-   The box itself is a plain list item; the clickable part is the link inside. */
-.wk-footer__icons > li {
+/* Codex-style boxes: 44px tall, 7.2px side padding, as in the reference footer. */
+.wk-footer__icons-list > li {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -178,9 +228,7 @@ body {
     border-radius: 2px;
 }
 
-/* Both badges are wrapped in a link: block + zero line-height keeps the image
-   off the text baseline, and the text settings below stop an image that fails
-   to load from showing as blue underlined alt text. */
+/* Badges sit in a link; block + zero line-height keeps them off the baseline. */
 .wk-footer__icons a {
     display: block;
     line-height: 0;
@@ -191,14 +239,1626 @@ body {
 .wk-footer__icons img {
     display: block;
     max-width: 100%;
-    height: auto;               /* keeps both logos at their real proportions */
+    height: auto;
 }
 
-/* -----------------------------------------------------------------------------
- * Mobile (~375px-576px): tighten the gaps, stack the buttons under the legal
- * links and keep every row inside the viewport.
- * -------------------------------------------------------------------------- */
+/* ===== PAGE CONTENT (shared by the article pages) ===== */
+
+/* Column width and gutter live here; the shared footer closes </main> for us. */
+.wk-main {
+    background-color: var(--wk-page-bg);
+    padding-block: 1.5rem 2.5rem;
+}
+
+/* 60rem measure, the reference's article width; the gutter sits outside it. */
+.wk-content {
+    box-sizing: border-box;
+    max-width: calc(60rem + 2 * var(--wk-gutter));
+    margin-inline: auto;
+    padding-inline: var(--wk-gutter);
+    min-height: 16rem;
+}
+
+/* Full-width pages drop the 60rem measure; the grid below sets the tracks. */
+.wk-page--wide .wk-content {
+    max-width: none;
+    margin-inline: 0;
+}
+
+/* Title row: the page title and the language pill share one baseline, with
+   the strip rule running under both. */
+.wk-page-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+
+    border-bottom: 1px solid var(--wk-footer-rule);
+}
+
+/* Glyph masked from img/ so background-color fills it with currentColor. */
+.wk-page-languages__icon {
+    display: block;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    /* 4px before the label, on top of the button's 6px gap. */
+    margin-right: 0.25rem;
+    background-color: currentColor;
+    -webkit-mask: url("../img/translate-icon.svg") center / 20px 20px no-repeat;
+    mask: url("../img/translate-icon.svg") center / 20px 20px no-repeat;
+}
+
+/* Caret drawn with borders, so it takes the link colour. */
+.wk-page-languages__chevron {
+    width: 7px;
+    height: 7px;
+    margin-top: -3px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+/* Language pill: 14px bold, 32px tall, as the reference renders it. */
+.wk-page-languages {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 2rem;
+    padding: 0 11px;
+    /* Padding hangs past the column so the label ends flush with the page edge. */
+    margin-right: -11px;
+    border-radius: 2px;
+    color: var(--wk-link);
+    background: none;
+    border: 0;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.wk-page-languages:hover {
+    background-color: var(--wk-wash);
+    text-decoration: none;
+}
+
+/* Title at 1.8rem serif; the rule belongs to the tab strip, not the heading. */
+.wk-page-title {
+    margin: 0;
+    color: var(--wk-ink-strong);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.8em;
+    font-weight: normal;
+    line-height: 1.375;         /* 39.6px, the reference title's line box */
+}
+
+/* Reference link blue, not the brighter blue Bootstrap sets on anchors. */
+.wk-main a {
+    color: var(--wk-link);
+}
+
+.wk-main a:hover,
+.wk-main a:focus {
+    color: var(--wk-link-hover);
+}
+
+/* A link already followed takes the reference's own violet, never the
+   browser's default purple, so a page of clicked terms keeps one palette. */
+.wk-main a:visited {
+    color: var(--wk-visited);
+}
+
+/* Tab strip: 14px page and view tabs; the active tab draws its own underline
+   over the strip rule instead of adding a second line. */
+.wk-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.5rem 1.25rem;
+    margin: 0 0 1.5rem;
+    border-bottom: 1px solid var(--wk-footer-rule);
+    font-size: 0.875rem;
+}
+
+.wk-page-tabs__group {
+    display: flex;
+    gap: 1.25rem;
+}
+
+/* margin-left:auto separates the two groups, as on the reference. */
+.wk-page-tabs__group + .wk-page-tabs__group {
+    margin-left: auto;
+}
+
+/* A tab is a 33.6px block whose underline sits on the strip rule. */
+.wk-page-tabs a {
+    display: block;
+    /* -1px lands the underline on the strip rule; padding, border and line box
+       make the 33.6px block. */
+    margin-bottom: -1px;
+    padding: 0.4rem 0 0.35rem;
+    border-bottom: 2px solid transparent;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.wk-page-tabs a:hover {
+    color: var(--wk-link-hover);
+    border-bottom-color: var(--wk-footer-rule);
+}
+
+.wk-page-tabs a.new {
+    color: var(--wk-red-link);
+}
+
+.wk-page-tabs a.is-active {
+    color: var(--wk-footer-text);
+    border-bottom-color: var(--wk-footer-text);
+}
+
+/* ===== SHARED ARTICLE FRAME (faq.php and both entry pages) ===== */
+
+/* Phone layout: the contents box sits above the article; the 992px query
+   below turns it into the left rail. */
+.wk-toc-panel {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+}
+
+/* Only the outermost list splits into two columns; a nested list stays one, or
+   the subsections of one heading would be spread across both columns. */
+.wk-toc-box > .wk-toc-list {
+    columns: 2;
+    column-gap: 1.25rem;
+}
+
+/* An entry's contents box has subsections, which read badly in two columns, so
+   it stays a single column at every width. */
+.wk-page--entry .wk-toc-box > .wk-toc-list {
+    columns: 1;
+}
+
+/* Contents summary: the 14px label and hide/show pill, closed by a hairline. */
+.wk-toc-summary {
+    display: block;
+    /* The rule runs from the label's left edge to the panel edge, as on the
+       reference; the padding below leaves the same 6px gap before it. */
+    padding: 0 0 6px;
+    border-bottom: 1px solid var(--wk-wash);
+    list-style: none;
+    cursor: pointer;
+}
+
+/* No triangle: the reference draws no marker at all. */
+.wk-toc-summary::-webkit-details-marker {
+    display: none;
+}
+
+/* A label, not a section title: 14px, weight 700, 8px before the pill. */
+.wk-toc-title {
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--wk-ink);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* The pill reads hide/show from CSS and only toggles the <details>. */
+.wk-toc-toggle {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
+    background-color: var(--wk-wash);
+    color: var(--wk-ink);
+    font-size: 12px;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.wk-toc-toggle::after {
+    content: "hide";
+}
+
+.wk-toc-box:not([open]) .wk-toc-toggle::after {
+    content: "show";
+}
+
+/* Appearance rail: the reference pins the panel in the right column, level with
+   the contents box, so the grid below carries it there on a wide screen and
+   above the article on a narrow one. On a phone the column is full width and the
+   panel folds, so it costs the reader one line. */
+.wk-appearance-rail {
+    padding: 0 1rem;
+}
+
+/* Appearance panel: a label and a hide/show pill closed by a hairline, then one
+   fieldset per setting. It reads like the contents box beside it. */
+.wk-appearance {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-size: 0.8125rem;
+}
+
+.wk-appearance__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 6px;
+    border-bottom: 1px solid var(--wk-wash);
+    list-style: none;
+    cursor: pointer;
+}
+
+/* No triangle: the panel's own pill is the control, as on the contents box. */
+.wk-appearance__summary::-webkit-details-marker {
+    display: none;
+}
+
+.wk-appearance__title {
+    color: var(--wk-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* The pill reads hide/show from CSS, like the contents toggle. */
+.wk-appearance__toggle {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
+    background-color: var(--wk-wash);
+    color: var(--wk-ink);
+    font-size: 12px;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.wk-appearance__toggle::after {
+    content: "hide";
+}
+
+.wk-appearance:not([open]) .wk-appearance__toggle::after {
+    content: "show";
+}
+
+/* A group has no frame of its own: the legend's hairline does the dividing. */
+.wk-appearance__group {
+    min-width: 0;
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.wk-appearance__legend {
+    display: block;
+    float: none;
+    width: 100%;
+    margin: 0 0 0.25rem;
+    padding: 0 0 0.2rem;
+    border: 0;
+    border-bottom: 1px solid var(--wk-wash);
+    color: var(--wk-footer-text);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* One radio and its label on a line; the label is the hit area. */
+.wk-appearance__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    color: var(--wk-ink);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* The native radio, tinted with the link colour rather than the browser's own. */
+.wk-appearance__radio {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--wk-accent);
+    cursor: pointer;
+}
+
+/* Two columns from 992px; the sidebar stays in view while the article scrolls. */
+@media (min-width: 992px) {
+    .wk-page-grid {
+        display: grid;
+        /* 176px + 40px + 916px article, measured on the reference at 1444px. */
+        grid-template-columns: 11rem minmax(0, 57.25rem);
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+
+    /* The reference uses a 48px gutter here; the clamp would give 43px. */
+    .wk-page--wide .wk-content {
+        padding-inline: 3rem;
+    }
+
+    /* Placement: the panel opens the left column, the contents box follows it,
+       and the article runs beside both; from 1200px the panel moves to the third
+       column. The panel's height varies, so the first row is sized to it and the
+       contents box takes the rest. */
+    .wk-page-grid {
+        grid-template-rows: min-content 1fr;
+    }
+
+    .wk-appearance-rail {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 0 0 0 0.75rem;
+    }
+
+    .wk-article {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .wk-toc-panel {
+        grid-column: 1;
+        grid-row: 2;
+        position: sticky;
+        top: 1rem;
+        /* The list starts level with the first heading, below the tab strip. */
+        margin-top: 2.5rem;
+        /* Taller than a short window, so the column scrolls on its own; the 3rem
+           is the room the reference keeps under its own contents rail. */
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+        margin-bottom: 0;
+        /* 12px indent inside the 176px track: labels start at x=60; the 24px
+           below the last row is the room the reference leaves before the
+           scrollbar's end. */
+        padding: 0 0 1.5rem 0.75rem;
+        background-color: transparent;
+        border: 0;
+    }
+
+    .wk-toc-box > .wk-toc-list {
+        columns: 1;
+    }
+
+    /* An entry's contents keeps its own scrollbar, as the reference does, so a
+       long list never runs past the window. */
+    .wk-page--entry .wk-toc-panel {
+        max-height: calc(100vh - 3rem);
+        overflow-y: auto;
+    }
+}
+
+/* The panel's own scrollbar: a thin grey thumb on the pale track the reference
+   shows, rather than the platform's overlay bar that only appears while
+   scrolling. scrollbar-width is left alone on purpose, since setting it hands
+   the bar back to the platform and the pseudo-elements below stop applying. */
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar {
+    width: 10px;
+}
+
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar-track {
+    background-color: var(--wk-paper);
+    border-radius: 5px;
+}
+
+.wk-page--entry .wk-toc-panel::-webkit-scrollbar-thumb {
+    background-color: var(--wk-footer-rule);
+    border: 2px solid var(--wk-paper);
+    border-radius: 5px;
+}
+
+/* A third track from 1200px, where the reference pins its appearance panel:
+   the panel sits in that column, level with the contents box, and stays in view
+   while the article scrolls. The article stops at 948px, the measure the
+   reference holds at 1680px and above, and the whole block centres once the
+   window is wider than those three tracks need - which is how the reference
+   keeps its panel near the right edge on a 1920px screen. */
+@media (min-width: 1200px) {
+    .wk-page-grid {
+        grid-template-columns: 11rem minmax(0, 59.25rem) 11rem;
+        column-gap: 2.5rem;
+        justify-content: center;
+    }
+
+    /* Level with the top of the contents box, as the reference has it. */
+    .wk-appearance-rail {
+        grid-column: 3;
+        grid-row: 1;
+        margin-top: 2.5rem;
+        padding: 0;
+        position: sticky;
+        top: 1rem;
+        align-self: start;
+    }
+
+    .wk-toc-panel {
+        grid-row: 1;
+    }
+}
+
+/* Appearance, width: Wide lifts the 948px stop, so the article takes whatever
+   the window has spare, up to 1272px - the measure the reference shows on a
+   1920px screen. Below about 1500px nothing is spare, so the two settings
+   look the same, exactly as they do on the reference. */
+@media (min-width: 1200px) {
+    :root[data-wk-width="wide"] .wk-page-grid {
+        grid-template-columns: 11rem minmax(0, 79.5rem) 11rem;
+    }
+}
+
+/* Shortcut plate: a bordered box at the top right, 13.33px bold on a pale fill. */
+.wk-faq__shortcut {
+    float: right;
+    clear: both;
+    margin: 0 0 0.4167rem 0.8333rem;
+    padding: 5px;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+    color: var(--wk-ink);
+    font-size: 0.8333em;
+    font-weight: 700;
+    line-height: 1.625;
+    text-align: center;
+}
+
+/* Scoped to outrank the general inline-code rule. */
+.wk-article .wk-faq__shortcut code {
+    padding: 1px 4px;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-shortcut-rule);
+    font-family: monospace;
+    font-size: 1em;
+    font-weight: 700;
+}
+
+.wk-toc-group {
+    margin: 0.6rem 0 0.25rem;
+    color: var(--wk-footer-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.wk-toc-group a,
+.wk-toc-group a:visited {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wk-toc-group a:hover {
+    text-decoration: underline;
+}
+
+/* Contents rows: no bullets, 14px, tight leading. */
+.wk-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.45;
+}
+
+/* A row fills its 32.3px line, so the whole row is clickable; it prints in the
+   link blue, followed or not. */
+.wk-toc-list a,
+.wk-toc-list a:visited {
+    display: block;
+    /* 20.3px line box + 6px each side = the 32.3px row. */
+    padding: 0.375rem 0;
+    color: var(--wk-link);
+    text-decoration: none;
+}
+
+.wk-toc-list a:hover {
+    text-decoration: underline;
+}
+
+/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. *//* Appearance, text: the article's base size. Sizes inside the article are in
+   em, so one multiplier here resizes the whole entry; the sidebar and footer
+   keep their own sizes. */
+:root[data-wk-text="small"] {
+    --wk-text-scale: 0.875;
+}
+
+:root[data-wk-text="standard"] {
+    --wk-text-scale: 1;
+}
+
+:root[data-wk-text="large"] {
+    --wk-text-scale: 1.125;
+}
+
+.wk-article {
+    font-size: calc(1rem * var(--wk-text-scale, 1));
+    /* 16px on a 26px line; dl, ul and div inherit it, not Bootstrap's 24px. */
+    line-height: 1.625;
+}
+
+/* Body copy restates 16px/26px, so no nested block inherits Bootstrap's 14px. */
+.wk-faq__question,
+.wk-article p,
+.wk-article dd,
+.wk-article li {
+    color: var(--wk-footer-text);
+    font-size: 1em;
+    line-height: 1.625;
+}
+
+/* Paragraph 8px/16px rhythm and tight list items; Bootstrap zeroes these. */
+.wk-article p {
+    margin: 0.5rem 0 1rem;
+}
+
+/* A definition list keeps the paragraph rhythm, 8px up instead of 16px down;
+   each definition sits 1.6em in from its term. */
+.wk-article dl {
+    margin: -0.5rem 0 0.5rem;
+}
+
+.wk-article dd {
+    margin: 0 0 0.1rem 1.6em;
+}
+
+/* Lists keep the reference's 25.6px indent. */
+.wk-article ul,
+.wk-article ol {
+    margin: 0.3rem 0 0 1.6em;
+    padding-left: 1.1em;
+}
+
+.wk-article li {
+    margin-bottom: 0.1rem;
+}
+
+/* Inline code: pale panel, 1px frame and the heading ink, at body size. */
+.wk-article code {
+    padding: 0.1rem 0.25rem;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-code-rule);
+    border-radius: 2px;
+    /* Reference prints inline code in the heading ink on a pale panel. */
+    color: var(--wk-ink-strong);
+    font-family: monospace;
+    /* Body size and a 26px line box; only the face changes. */
+    font-size: 1em;
+    font-style: normal;
+    font-weight: inherit;
+    white-space: pre-wrap;
+}
+
+/* Han-script terms on the page print 20% larger. */
+.wk-article .wk-hani {
+    font-size: 1.2em;
+    font-style: normal;
+    line-height: 1;
+}
+
+/* Code blocks: pale panel, hairline border, the reference's own inks. */
+.wk-article pre {
+    margin: 0.75rem 0;
+    padding: 0.8rem 1rem;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-code-rule);
+    /* Code blocks at body size, not smaller. */
+    font-family: monospace;
+    font-size: 1em;
+    line-height: 1.3;       /* 20.8px, the line box the reference blocks use */
+    color: var(--wk-ink-strong);
+    overflow-x: auto;
+    tab-size: 4;
+}
+
+/* Footnote marker: 13.33px on a single line box. */
+.wk-article sup {
+    font-size: 0.8333em;
+    line-height: 1;
+}
+
+/* <b> inside bold text stays 700 instead of 900. */
+.wk-article b,
+.wk-article strong {
+    font-weight: 700;
+}
+
+/* Token types: strings print bold, the rest take their own ink below. */
+.wk-article pre .gs {
+    font-weight: 700;
+}
+
+.wk-article pre .p {
+    color: var(--wk-ink-strong);
+}
+
+/* XML tag names, as the reference's highlighter colours them. */
+.wk-article pre .nt {
+    color: var(--wk-code-tag);
+    font-weight: 700;
+}
+
+/* Attribute names use the reference's purple. */
+.wk-article pre .gu {
+    color: var(--wk-code-attr);
+    font-weight: 700;
+}
+
+/* Keywords in a code sample use the reference's green. */
+.wk-article pre .k {
+    color: var(--wk-code-tag);
+}
+
+/* External links carry the reference's small framed arrow, 13.7px square,
+   centred on the line. */
+.wk-article a.external::after {
+    content: "";
+    display: inline-block;
+    width: 0.857em;
+    height: 0.857em;
+    margin-left: 0.14em;
+    background: url("../img/external-link.svg") no-repeat center / contain;
+    vertical-align: -0.06em;
+}
+
+/* Red links: pages that do not exist yet. */
+.wk-article a.new {
+    color: var(--wk-red-link);
+}
+
+.wk-article a.new:hover {
+    color: var(--wk-red-link);
+}
+
+/* FAQ infobox: the "has an article on" plate, 250px column, 90% text, mark
+   centred on the left. */
+.wk-faq__ipbox {
+    display: flex;
+    align-items: center;
+    float: right;
+    /* 250px of text plus the 5px padding and the 1px border. */
+    width: 262px;
+    margin: 0 0 0.45rem 0.45rem;
+    padding: 5px;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+    font-size: 90%;
+    line-height: 1.625;     /* 23.4px at 14.4px, as on the reference */
+}
+
+.wk-faq__ipbox-logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+}
+
+.wk-faq__ipbox-logo img {
+    display: block;
+    width: 44px;
+    height: 40px;
+}
+
+.wk-faq__ipbox-text {
+    margin-left: 0.55em;
+}
+
+.wk-faq__ipbox-article {
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+/* The 15x14 globe that starts an inter-project line inside article prose. */
+.wk-inline-icon {
+    width: 15px;
+    height: 14px;
+    vertical-align: middle;
+}
+
+/* The category bar under the article: a grey plate holding one inline list. */
+.wk-catlinks {
+    margin-top: 1rem;
+    padding: 5px;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+    font-size: 1em;
+    clear: both;
+}
+
+/* The chip list drops its markers and sits inline inside the plate. */
+.wk-catlinks ul {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* One category per chip. An inline item breaks in the middle of its own name,
+   so the chip is an inline-block and wraps whole, as the reference's does. */
+.wk-catlinks li {
+    display: inline-block;
+    /* A 20px line box, the height the reference's chips render at. */
+    line-height: 1.25;
+    /* 8px of air on both sides; the border sits in the left gap. */
+    padding: 0 8px;
+    /* The hairline between two categories is the separator, not a "|" glyph. */
+    border-left: 1px solid var(--wk-footer-rule);
+}
+
+/* The first chip opens the list: no separator, and a 4px inset instead. */
+.wk-catlinks li:first-child {
+    padding-left: 4px;
+    border-left: 0;
+}
+
+/* Only the Q: label is bold; the question itself stays body text. */
+.wk-faq__question {
+    margin: 0.5rem 0 0.5rem;
+    font-weight: normal;
+}
+
+.wk-faq__question strong {
+    font-weight: bold;
+}
+
+/* A long external link may break anywhere rather than widen the column. */
+.wk-article a.external {
+    overflow-wrap: anywhere;
+}
+
+/* Topic heading: 24px serif, 1px rule and 4px gap under it. */
+.wk-faq__topic {
+    /* 26px above; measured so every heading stays within 40px of the reference. */
+    margin: 1.625rem 0 0.375rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--wk-footer-rule);
+    color: var(--wk-ink-strong);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.5em;
+    font-weight: normal;
+    line-height: 1.375;
+}
+
+/* ===== ENTRY PAGES (items.php, item_detail.php) ===== */
+
+/* Heading plus [edit]: one baseline, 13px apart, as on the reference. */
+.wk-entry__heading {
+    display: flex;
+    align-items: baseline;
+    gap: 0.8125rem;
+    /* 5px of margin and 10px of padding, measured off the reference's heading. */
+    margin: 5px 0;
+    padding: 10px 0 0;
+}
+
+/* The language heading closes off the article: 6px of margin, 12px above the
+   text and 4px of air over the rule, exactly as the reference spaces it. */
+.wk-entry__heading--language {
+    margin: 6px 0;
+    padding: 12px 0 4px;
+    border-bottom: 1px solid var(--wk-footer-rule);
+}
+
+/* A second language opens with a hairline close under the block above and a
+   wider band of air under the rule: 4.8px, the 1px rule, then 24px of padding,
+   which puts the heading's line box 29.8px below the block above. */
+.wk-article > section + section > .wk-entry__heading--language {
+    margin-top: 4.8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--wk-footer-rule);
+}
+
+/* A level-4 section sits one level down, so its heading block is a size smaller. */
+.wk-entry__heading--sub {
+    margin: 4.4px 0;
+    padding: 8.8px 0 0;
+}
+
+/* The language heading: 24px serif, the same face as the page title. */
+.wk-entry__heading h2 {
+    margin: 0;
+    color: var(--wk-ink-strong);
+    font-family: "Linux Libertine", Georgia, "Times New Roman", serif;
+    font-size: 1.5em;
+    font-weight: normal;
+    line-height: 1.375;
+}
+
+/* Level-3 headings: 20px bold sans, no rule under them. */
+.wk-entry__heading h3 {
+    margin: 0;
+    color: var(--wk-ink-strong);
+    font-size: 1.25em;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* A level-4 heading prints 17.6px, as the reference does. */
+.wk-entry__heading h4 {
+    margin: 0;
+    color: var(--wk-ink-strong);
+    font-size: 1.1em;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* Pronunciation bullets sit at the reference's 25.6px, with no extra padding. */
+.wk-page--entry .wk-article ul {
+    padding-left: 0;
+}
+
+/* Numbered senses and references: 51.2px in, no padding, and the list pulls
+   8px up into its paragraph, which is what leaves the reference's 8px gap. */
+.wk-page--entry .wk-article ol {
+    margin: -0.5rem 0 0 3.2em;
+    padding-left: 0;
+}
+
+/* The literature references print as a bulleted list inset one step, 25.6px,
+   and the footnotes below it keep the numbered inset of 51.2px. */
+.wk-page--entry .wk-article .wk-entry__refs {
+    margin: 0.3rem 0 0 1.6em;
+    padding-left: 0;
+    list-style: disc outside;
+}
+
+.wk-page--entry .wk-article .wk-entry__refs li {
+    margin-bottom: 0.1rem;
+}
+
+/* The footnote list lines its number up under the bullets' text, not the dot. */
+.wk-page--entry .wk-article .wk-entry__refnotes {
+    margin: 0.3rem 0 0 3.2em;
+}
+
+/* The paywall mark sits after the dictionary name at 8 by 13px, centred on
+   the line, the size the reference gives it. */
+.wk-entry__lock img {
+    width: 8px;
+    height: 13px;
+    vertical-align: middle;
+}
+
+/* Brackets around an elided subtitle stand upright inside the italic title. */
+.wk-entry__bracket {
+    font-style: normal;
+}
+
+/* A form-of sense ("alternative form of …") reads as one italic phrase, except
+   the linked word it points at, which the reference keeps upright and blue. */
+.wk-entry__formof {
+    font-style: italic;
+}
+
+/* Suffixes such as "-ic" never split across a line break. */
+.wk-entry__nowrap {
+    white-space: nowrap;
+}
+
+/* The linked target word stays upright and bold inside the italic phrase,
+   as the reference prints it. */
+.wk-entry__formof a {
+    font-style: normal;
+    font-weight: 700;
+}
+
+/* Derived terms prints as a term cloud: four balanced columns across the pane,
+   one column's worth of gutter between them. The list keeps its own height, so
+   the browser balances the columns instead of spilling a fifth one. */
+.wk-entry__terms {
+    column-count: 4;
+    column-gap: 1em;
+    margin-top: 0.2rem;
+}
+
+/* A term stays whole, so no entry is cut in half at the foot of a column. */
+.wk-entry__terms li {
+    break-inside: avoid;
+}
+
+/* Three rows of terms show until the reader asks for the rest: 86px is three
+   27.6px rows (26px line plus a 1.6px gap) and a 3.2px sliver of the fourth. */
+.wk-entry__termsbox {
+    max-height: 5.375rem;
+    overflow: hidden;
+}
+
+/* The checkbox is the fold's state; it is in the page but not on it. */
+.wk-terms__state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+.wk-terms__state:checked ~ .wk-entry__termsbox {
+    max-height: none;
+}
+
+/* The bar is the visible control: the reference prints it on lavender, centred. */
+.wk-terms__more {
+    display: block;
+    padding: 0.125rem 0 0.1875rem;
+    background-color: var(--wk-terms-bar);
+    color: var(--wk-ink-strong);
+    font-size: 0.8125em;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* A keyboard reaches the checkbox, so the bar has to show where it is. */
+.wk-terms__state:focus-visible ~ .wk-terms__more {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: -2px;
+}
+
+.wk-terms__more-open {
+    display: none;
+}
+
+.wk-terms__state:checked ~ .wk-terms__more .wk-terms__more-open {
+    display: inline;
+}
+
+.wk-terms__state:checked ~ .wk-terms__more .wk-terms__more-closed {
+    display: none;
+}
+
+.wk-terms__caret {
+    font-size: 0.9em;
+}
+
+/* Quotations fold: the reference keeps each sense's citations behind a
+   bracketed link, closed until the reader asks for them. */
+.wk-entry__quotes-state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+
+/* The 13.33px "quotations" link that closes the sense line. */
+.wk-entry__quotes-toggle {
+    margin-left: 5px;
+    font-size: 0.8333em;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* The brackets are drawn, so the label itself reads "quotations ▼". */
+.wk-entry__quotes-toggle::before {
+    content: "[";
+}
+
+.wk-entry__quotes-toggle::after {
+    content: "]";
+}
+
+.wk-entry__quotes-box {
+    display: none;
+}
+
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-box {
+    display: block;
+}
+
+/* The reference indents them 25.6px behind a disc. */
+.wk-entry__quotes-list {
+    margin: 0.3em 0 0 1.6em;
+    padding-left: 0;
+    list-style: disc outside;
+}
+
+/* A citation reads at body size: 16px on 26px, as printed. */
+.wk-entry__quotes-list li {
+    font-size: 1em;
+    line-height: 1.625;
+}
+
+/* The quoted passage starts its own line, 25.6px in from the citation,
+   with 3.2px above and 8px below it. */
+.wk-article dl.wk-entry__quotation {
+    margin: 3.2px 0 8px;
+}
+
+/* Inside it the definition keeps the step and stays upright; only the word
+   under discussion is bold. */
+.wk-entry__quotation dd {
+    margin: 0 0 0.1rem 1.6em;
+    font-style: normal;
+}
+
+/* A citation's own bracket number rides as a small superscript. */
+.wk-entry__autonum {
+    position: static;
+    top: auto;
+    font-size: 0.8333em;
+    line-height: 1;
+    vertical-align: super;
+}
+
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-toggle .wk-entry__quotes-caret {
+    display: none;
+}
+
+.wk-entry__quotes-state:checked ~ .wk-entry__quotes-toggle::after {
+    content: "\25B2]";
+}
+
+/* A keyboard reaches the checkbox, so the link has to show where it is. */
+.wk-entry__quotes-state:focus-visible ~ .wk-entry__quotes-toggle {
+    outline: 2px solid var(--wk-accent);
+    outline-offset: 2px;
+}
+
+.wk-entry__quotes-caret {
+    font-size: 0.9em;
+}
+
+/* On a narrower pane the fold would hand back columns that start halfway
+   through the alphabet, so it opens and the bar steps out of the way. */
+@media (max-width: 991.98px) {
+    .wk-entry__terms {
+        column-count: 2;
+    }
+
+    .wk-entry__termsbox {
+        max-height: none;
+        overflow: visible;
+    }
+
+    /* The control goes with the bar; a hidden checkbox would only take focus. */
+    .wk-terms__state,
+    .wk-terms__more {
+        display: none;
+    }
+}
+
 @media (max-width: 575.98px) {
+    .wk-entry__terms {
+        column-count: 1;
+    }
+}
+
+/* "[ edit ]" rides at 13.33px in the link blue, brackets included, as the
+   reference prints it. */
+.wk-entry__editsection {
+    color: var(--wk-link);
+    font-size: 0.8333em;
+}
+
+.wk-entry__editsection a {
+    margin: 0 0.15rem;
+    font-size: 1em;
+}
+
+/* A usage qualifier such as "transitive": one shade lighter than the body. */
+.wk-entry__qualifier {
+    color: var(--wk-footer-text);
+}
+
+.wk-entry__qualifier a {
+    font-style: italic;
+}
+
+/* IPA is set as printed, so it must not wrap inside a reading. The stack is the
+   reference's own, from Gentium down to the last fallback. */
+.wk-entry__ipa,
+.wk-entry__enpr {
+    font-family: Gentium, "Gentium Plus", GentiumAlt, "DejaVu Sans", "Segoe UI",
+        "Lucida Grande", "Charis SIL", "Doulos SIL", "TITUS Cyberbit Basic",
+        Code2000, "Lucida Sans Unicode", sans-serif;
+    white-space: nowrap;
+}
+
+/* Only the IPA readings are set 1.1x; the enPR respelling stays at text size. */
+.wk-entry__ipa {
+    font-size: 1.1em;
+}
+
+/* The word's own line clears the heading above and the IPA line below by
+   6.4px on each side. */
+.wk-entry__headword-line {
+    margin: 0.4rem 0 0.4rem;
+}
+
+/* The line above the first language heading: "See also: ...". */
+.wk-entry__hatnote {
+    /* Indented 32px, as the reference indents the line. */
+    margin: 0 0 1.3rem;
+    text-indent: 32px;
+    font-size: 1em;
+    line-height: 1.625;
+}
+
+.wk-article dl.wk-entry__example {
+    margin-top: 3.2px;
+}
+
+/* A quoted use of the word: italic, one 25.6px step in under its sense. */
+.wk-entry__example dd {
+    margin: 0 0 0.1rem 1.6rem;
+    font-style: italic;
+}
+
+/* Sister boxes: the reference floats two plates at the head of the language
+   section, so the first few sections read beside them. */
+.wk-entry__sisters {
+    float: right;
+    width: 262px;
+    /* 7.2px of clearance on the left is all the reference gives the float, so
+       the paragraph keeps a wider measure beside it. */
+    margin: 0 0 0 0.45rem;
+}
+
+.wk-entry__sister {
+    display: flex;
+    align-items: center;
+    /* 44px mark + 8px gap: the sentence starts 58px in, as it does there. */
+    gap: 0.5rem;
+    /* 7px, the gap the reference leaves between the two plates. */
+    margin-bottom: 0.4375rem;
+    padding: 5px;
+    background-color: var(--wk-paper);
+    border: 1px solid var(--wk-footer-rule);
+    font-size: 0.9em;
+    line-height: 1.625;
+}
+
+.wk-entry__sister .wk-entry__sister-text {
+    margin: 0;
+}
+
+/* The word the plate points at: its own line, 10px in, bold. */
+.wk-entry__sister .wk-entry__sister-label {
+    margin: 0 0 0 10px;
+    font-weight: 700;
+}
+
+/* Wikiquote sets that word in italic, as the reference does. */
+.wk-entry__sister.is-italic .wk-entry__sister-label {
+    font-style: italic;
+}
+
+.wk-entry__checknote {
+    margin: 0.25rem 0 0.4rem;
+    background-color: var(--wk-check-bg);
+}
+
+/* Every entry waiting for a check sits on the pale green the reference gives
+   the whole phrase, so the list reads as a run of marked chips. */
+.wk-entry__ttbc {
+    background-color: var(--wk-check-bg);
+}
+
+/* The "(please verify)" mark and the citation mark ride above the line at
+   12.67px, the way the reference sets them, rather than on the baseline. */
+.wk-entry__ttbc-mark,
+.wk-entry__reference,
+.wk-entry__refmark {
+    position: static;
+    top: 0;
+    font-size: 0.8333em;
+    line-height: 1;
+    vertical-align: super;
+}
+
+/* The last box prints its list on the pale yellow the reference washes the
+   panel with, under the same grey bar as its neighbours. */
+.wk-entry__translations--tbc {
+    background-color: var(--wk-lightyellow);
+}
+
+/* The language picker row the reference prints over every panel: 12.92px,
+   centred, on plain white so it reads as a band above the washed body. The
+   brackets stay ink, only the words carry the link blue. */
+.wk-page--entry .wk-article p.wk-entry__tt-pref {
+    margin: 0;
+    padding: 3px 0;
+    background-color: var(--wk-page-bg);
+    text-align: center;
+    font-size: 0.85em;
+    line-height: 1.5;
+    color: var(--wk-ink);
+}
+
+.wk-page--entry .wk-article .wk-entry__tt-pref-button {
+    color: var(--wk-accent);
+    cursor: pointer;
+}
+
+/* The list the last row folds away: two balanced columns 380px wide with a
+   20px gutter, each language a bullet, as the reference flows it. Its 4.56px
+   top and 27px left insets are the reference's too, and the page prefix
+   outranks the generic article-list indent above. */
+.wk-page--entry .wk-article ul.wk-entry__tbc {
+    margin: 4.56px 3px 0 27px;
+    padding: 0;
+    column-width: 380px;
+    column-gap: 20px;
+    list-style: disc outside;
+}
+
+/* Rows clear each other by the reference's 1.52px only, and a row with a
+   second script under it stays whole: it never splits across the gutter. */
+.wk-page--entry .wk-article .wk-entry__tbc > li {
+    margin: 0 0 1.52px;
+    break-inside: avoid;
+}
+
+/* The deeper rows (a language with two scripts) step in 40px, unbulleted. */
+.wk-page--entry .wk-article .wk-entry__tbc-sub {
+    margin: 0 0 0 40px;
+}
+
+.wk-entry__tbc a.new {
+    color: var(--wk-red-link);
+}
+
+/* Genders and noun classes print italic, their abbrs carrying the dotted
+   underline that spells out the title; the source already prints a space
+   before them, so the shared left margin stands down here. */
+.wk-entry__tbc .wk-entry__gender {
+    margin-left: 0;
+}
+
+/* A gender mark's abbreviation prints italic and carries the dotted rule that
+   spells its title out, plus the pointer that shows there is a title to read. */
+.wk-entry__gender abbr {
+    font-style: italic;
+    text-decoration: underline dotted;
+    cursor: help;
+}
+
+/* The wiki language code after a term: 0.8em in the sister-link blue. */
+.wk-entry__tpos {
+    font-size: 0.8em;
+}
+
+.wk-entry__tpos a {
+    color: var(--wk-sister-link);
+}
+
+/* 44px square that centres the project's mark beside the plate text. */
+.wk-entry__sister-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+
+.wk-entry__sister-icon img {
+    display: block;
+}
+
+/* Wikipedia's globe is 44px wide, the height following its own proportions. */
+.wk-entry__sister--wikipedia .wk-entry__sister-icon img {
+    width: 44px;
+    height: auto;
+}
+
+/* Wikiquote's blue plate is 41px tall, its width following the artwork. */
+.wk-entry__sister--wikiquote .wk-entry__sister-icon img {
+    width: auto;
+    height: 41px;
+}
+
+/* On a phone the plates cannot float beside the text, so they stack above it. */
+@media (max-width: 767.98px) {
+    .wk-entry__sisters {
+        float: none;
+        width: auto;
+        margin: 0 0 1rem;
+    }
+}
+
+/* The word itself, bold wherever a sense echoes it. */
+.wk-entry__headword {
+    font-weight: 700;
+}
+
+/* An inline <details>, so the antonym chip stays in the sense line rather
+   than starting a block of its own. */
+.wk-entry__nyms-fold {
+    display: inline;
+}
+
+.wk-entry__nym-chip {
+    display: inline;
+    /* The chip is short; keep its bracket on the same line as the word. */
+    white-space: nowrap;
+    /* 8px after the citation marker, as the reference spaces it. */
+    margin-left: 0.5rem;
+    color: var(--wk-footer-text);
+    font-size: 0.8333em;
+    list-style: none;
+    cursor: pointer;
+}
+
+.wk-entry__nym-chip::-webkit-details-marker {
+    display: none;
+}
+
+/* Brackets are drawn, so the label stays one piece of text in the markup. */
+.wk-entry__nym-chip::before {
+    content: "[";
+}
+
+.wk-entry__nym-chip::after {
+    content: "]";
+}
+
+/* The reference's "▲" set as text; the closed chip rotates the same glyph. */
+.wk-nym-caret {
+    display: inline-block;
+    margin: 0 0.1rem;
+    font-size: 1em;
+}
+
+.wk-nym-caret::before {
+    content: "\25B2";
+}
+
+.wk-entry__nyms-fold:not([open]) .wk-nym-caret {
+    transform: rotate(180deg);
+}
+
+/* An inline <details> does not hide its body by itself, so the fold is explicit. */
+.wk-entry__nyms-fold:not([open]) .wk-entry__nyms {
+    display: none;
+}
+
+/* Antonym note under the sense: it clears the sense by 3.2px, as on the
+   reference, and its label prints one size smaller. */
+.wk-article .wk-entry__nyms {
+    margin: 0.2rem 0 0;
+}
+
+.wk-entry__nym-label {
+    font-size: smaller;
+}
+
+/* Translation panel: one 1px frame around rows that touch, set at 15.2px. */
+.wk-entry__translations {
+    /* Rows touch: the reference stacks the four boxes with no gap between. */
+    margin: 0;
+    border: 1px solid var(--wk-footer-rule);
+    /* 15.2px, the size the reference box prints at. */
+    font-size: 0.95em;
+}
+
+.wk-entry__gloss {
+    display: flex;
+    /* Baseline, so the "±" stays on the first line when the gloss wraps. */
+    align-items: baseline;
+    gap: 0;
+    /* 2px above and below, the margin the reference leaves around the bar. */
+    margin: 2px 0;
+    padding: 1px 5px 1px 10px;
+    background-color: var(--wk-wash);
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+}
+
+.wk-entry__gloss::-webkit-details-marker {
+    display: none;
+}
+
+.wk-entry__gloss-text {
+    flex: 1 1 auto;
+}
+
+.wk-entry__gloss-mark {
+    margin-right: 0.1rem;
+    color: var(--wk-accent);
+}
+
+.wk-entry__gloss-toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    margin-left: 1rem;
+    font-size: 0.8333em;
+    font-weight: 400;
+}
+
+.wk-entry__gloss-toggle::before {
+    content: "[show";
+    /* A trailing space would collapse at the flex edge, so a margin spaces it. */
+    margin-right: 0.15rem;
+}
+
+.wk-entry__gloss-toggle::after {
+    content: "]";
+}
+
+.wk-entry__translations[open] .wk-entry__gloss-toggle::before {
+    content: "[hide";
+}
+
+.wk-entry__gloss-toggle .wk-gloss-caret {
+    display: inline-block;
+    font-size: 1em;
+}
+
+.wk-entry__gloss-toggle .wk-gloss-caret::before {
+    content: "\25BC";
+}
+
+.wk-entry__translations[open] .wk-entry__gloss-toggle .wk-gloss-caret {
+    transform: rotate(180deg);
+}
+
+/* The reference prints the sister-project links bare and one shade darker. */
+.wk-entry__tt-list a.external {
+    color: var(--wk-sister-link);
+    font-size: 0.8em;
+}
+
+/* Sister-project links carry no external arrow. */
+.wk-entry__tt-list a.external::after {
+    content: none;
+    background: none;
+}
+
+/* The terms keep the reference's pale tint, inset so the frame stays visible;
+   the body holds the term list only, so the add row under it stays white. */
+.wk-entry__tt-body {
+    margin-top: 2px;
+    padding: 5px 3px 6px 3px;
+    background-color: var(--wk-lightyellow);
+}
+
+/* Terms flow in 420px columns, the width the reference's list balances at. */
+.wk-entry__tt-list {
+    margin: 0 0 0 1.6em;
+    padding: 0;
+    columns: 420px;
+    column-gap: 20px;
+}
+
+.wk-entry__tt-list li {
+    margin: 0 0 0.1em;
+}
+
+/* A language that lists its own varieties hangs them under it, unmarked and
+   indented by one list step, as the reference does. */
+.wk-entry__tt-sub {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+/* A language with no translation yet invites one in italics on the soft green
+   the reference uses for requests. */
+.wk-entry__tt-req {
+    background-color: var(--wk-check-bg);
+    font-style: italic;
+}
+
+/* The code of the language's own wiki follows the term at four fifths size,
+   in the reference's slate blue and lifted a fifth of a line. */
+.wk-article a.wk-entry__tt-pos {
+    font-size: 0.8em;
+    color: var(--wk-sister-link);
+    vertical-align: 20%;
+}
+
+/* The add row keeps the term indent, with room for the field and button. */
+.wk-entry__tt-addlist {
+    margin: 0 0 0 1.6em;
+    padding: 4px 0 14px;
+}
+
+/* The input row keeps 0.05rem of padding instead of a paragraph gap. */
+.wk-entry__translations .wk-entry__tt-add p {
+    margin: 0;
+    padding: 0.05rem 0;
+}
+
+.wk-entry__translations .wk-entry__tt-add input {
+    font-size: 1rem;
+    height: 1.375rem;      /* 22px, the reference's field height */
+    padding: 0 0.125rem;
+}
+
+/* The reference prints "More" in pure blue next to the submit button. */
+.wk-entry__tt-more {
+    margin-left: 0.35rem;
+    color: var(--wk-more-link);
+    cursor: pointer;
+}
+
+/* On a phone the input row wraps into a flex row so nothing is cut off. */
+@media (max-width: 575.98px) {
+    .wk-entry__translations .wk-entry__tt-add p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0 0.5rem 0.5rem 0;
+    }
+
+    .wk-entry__translations .wk-entry__tt-add input[type="text"] {
+        width: auto;
+        min-width: 0;
+    }
+
+    /* The word field takes the free space, the button keeps its own width. */
+    .wk-entry__translations .wk-entry__tt-add input[name="word"] {
+        flex: 1 1 6rem;
+    }
+
+    .wk-entry__translations .wk-entry__tt-add input[type="submit"] {
+        flex: 0 0 auto;
+    }
+}
+
+/* A margin, not a text space, keeps the word and its gender apart; the gender
+   prints italic, and only the abbreviated mark inside it carries the dotted
+   rule, so a spelled-out "class" stays clean. */
+.wk-entry__gender {
+    margin-left: 0.3em;
+    font-style: italic;
+}
+
+/* The 15x14 Wikipedia globe the reference puts before its "See also" links. */
+.wk-entry__see-icon {
+    width: 15px;
+    height: 14px;
+    margin-right: 0.25em;
+    vertical-align: middle;
+}
+
+/* The ^ that sends a citation back to its footnote keeps 4px from it. */
+.wk-entry__backlink {
+    margin-right: 0.25rem;
+}
+
+/* Contents box: a subsection indents one step, 12px, under its parent row. */
+.wk-toc-list .wk-toc-list {
+    padding-left: 0.75rem;
+}
+
+/* Caret before a row with subsections: an inline chevron hung in the left
+   margin, inked like the body text. */
+.wk-toc-caret {
+    width: 8px;
+    height: 8px;
+    margin: 0 4px 0 -12px;
+    color: var(--wk-ink);
+    vertical-align: -0.5px;
+}
+
+/* ===== RESPONSIVE: the tablet breakpoint at 767.98px ===== */
+@media (max-width: 767.98px) {
+    /* A floated box would squeeze the answers, so it becomes a block. */
+    .wk-faq__shortcut {
+        /* inline-block keeps the box as wide as its text on a phone. */
+        float: none;
+        display: inline-block;
+        max-width: 100%;
+        margin: 0 0 0.75rem;
+    }
+}
+
+/* ===== RESPONSIVE: the phone breakpoint below 576px ===== */
+@media (max-width: 575.98px) {
+
     .wk-footer {
         padding: 0.9rem 0 1rem;
     }
@@ -214,4 +1874,51 @@ body {
     .wk-footer__icons {
         margin-top: 0.6rem;
     }
+
+    /* One step smaller, so the long Help:FAQ title still fits one line. */
+    .wk-page-title {
+        font-size: 1.5em;
+    }
+
+    /* The tabs wrap here, and a pushed group would sit alone on the right. */
+    .wk-page-tabs__group + .wk-page-tabs__group {
+        margin-left: 0;
+    }
+}
+
+/* ===== TAB STRIP: the "more" menu at the end of it ===== */
+/* A button with no menu; the dots are drawn because no font supplies a 3px square. */
+.wk-page-tabs__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2rem;
+    height: 1.6rem;
+    padding: 0;
+    color: var(--wk-footer-text);
+    background: none;
+    border: 0;
+    border-radius: 2px;
+    font-family: inherit;
+    font-size: 0;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* The glyph: three 3px squares on a 6px pitch. */
+.wk-page-tabs__more::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    background-color: var(--wk-footer-text);
+    box-shadow: 0 -6px 0 var(--wk-footer-text), 0 6px 0 var(--wk-footer-text);
+}
+
+.wk-page-tabs__more:hover {
+    background-color: var(--wk-wash);
+}
+
+.wk-page-tabs__more:focus-visible {
+    outline: 2px solid var(--wk-link);
+    outline-offset: -2px;
 }

@@ -5,27 +5,39 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 3 December 2026
+Date: 4 December 2026
 Assignment: Final Project Part II - Register Page XML stage
 */
 
+/* Register Form Processing Start */
+// Use strict scalar type checks for function calls in this PHP file
 declare(strict_types=1);
+// Start the session used by the form security token
 session_start();
+// Load the shared XML user store and form helper functions
 require_once __DIR__ . '/includes/user_store.php';
+// Prepare general errors, field warnings, success text and reusable input values
 $errors = [];
 $fieldErrors = ['username' => '', 'password' => '', 'confirmPassword' => '', 'email' => ''];
 $success = '';
 $username = '';
 $email = '';
+// Process the form only when the user submits it with POST
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+   // Read the submitted username and remove spaces before and after it
    $username = isset($_POST['username']) && is_string($_POST['username']) ? trim($_POST['username']) : '';
+   // Read the submitted email and remove spaces before and after it
    $email = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
+   // Read both passwords without changing any characters
    $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
    $confirmation = isset($_POST['confirmPassword']) && is_string($_POST['confirmPassword']) ? $_POST['confirmPassword'] : '';
+   // Check that this POST came from the current session's form
    if (!validCsrf()) $errors[] = 'Please refresh the page and try again.';
+   // Allow a username of 1–40 letters, numbers or underscores
    if ($username === '' || strlen($username) > 40 || !preg_match('/^[A-Za-z0-9_]+$/', $username)) {
        $fieldErrors['username'] = 'Username must contain 1–40 letters, numbers or underscores.';
    }
+   // Check that the password is present, has an allowed length and includes all required character types
    if ($password === '') {
        $fieldErrors['password'] = 'Please enter a password.';
    } elseif (strlen($password) < 8) {
@@ -36,17 +48,22 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
        || !preg_match('/[0-9]/', $password)) {
        $fieldErrors['password'] = 'Choose a password with uppercase and lowercase letters, and a number.';
    }
+   // Make sure the second password is entered and matches the first one
    if ($confirmation === '') {
        $fieldErrors['confirmPassword'] = 'Please confirm your password.';
    } elseif ($password !== $confirmation) {
        $fieldErrors['confirmPassword'] = 'The passwords you entered do not match.';
    }
+   // Check the email format and require the Gmail domain for password recovery
    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/@gmail\.com$/i', $email)) {
        $fieldErrors['email'] = 'Enter a valid Gmail address.';
    }
+   // Save the account only when there are no general or field errors
    if (!$errors && !array_filter($fieldErrors)) {
        try {
+           // Store the username, lowercase email, password hash and creation time in XML
            if (!createUser($username, strtolower($email), $password)) {
+               // If the account already exists, show the warning beside the matching field
                if (findUser('username', $username) !== null) {
                    $fieldErrors['username'] = 'Username entered already in use. Please choose a different name.';
                }
@@ -55,15 +72,18 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                }
                if (!array_filter($fieldErrors)) $errors[] = 'Username or email is already registered.';
            } else {
+               // Show success and clear only the values displayed in this form
                $success = 'Account created. You can now log in.';
                $username = $email = '';
            }
        } catch (Throwable $exception) {
+           // Keep technical details in the server log, not in the page message
            error_log($exception->getMessage());
            $errors[] = 'The account could not be saved. Please try again later.';
        }
    }
 }
+/* Register Form Processing End */
 ?>
 <!doctype html>
 <!--
@@ -72,10 +92,10 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 29 November 2026
+Date: 4 December 2026
 Assignment: Final Project Part I - Wiktionary Create account Page
 -->
-<html lang="en">
+<html lang="en" class="auth-page">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -88,7 +108,11 @@ Assignment: Final Project Part I - Wiktionary Create account Page
     crossorigin="anonymous"
   />
   <!-- Login.css linkage -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth-shared.css" />
   <link rel="stylesheet" href="css/register-page.css" />
+  <!-- Appearance Java Script linkage -->
+  <script src="js/appearance.js"></script>
 </head>
 <body>
   <!-- Authentication page navigation: same structure as Login page, without Search Bar and Preferences -->
@@ -186,9 +210,10 @@ Assignment: Final Project Part I - Wiktionary Create account Page
   </nav>
   <!-- Navigation End -->
   <!-- Grid: login content and Appearance area -->
+  <main class="auth-main">
   <div class="container-fluid login-layout">
     <div class="row">
-      <div class="col-12 lg:col-9">
+      <div class="col-12 col-lg-9">
         <div class="login-content">
           <!-- Page title -->
           <div class="auth-title-row"><h1>Create account</h1><button class="language-dropdown" type="button" disabled>文A 172 languages ⌄</button></div>
@@ -239,7 +264,9 @@ Assignment: Final Project Part I - Wiktionary Create account Page
           <!-- Language End -->
           <!-- Register form -->
           <form class="login-form register-form" method="post" action="Register-Page.php" novalidate>
+            <!-- Form Security Token -->
             <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
+            <!-- General Error and Success Messages -->
             <?php foreach ($errors as $message): ?><p class="register-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
             <?php if ($success !== ''): ?><p class="register-success" role="status"><?= escapeHtml($success) ?> <a href="Login-Page.php">Log in</a></p><?php endif; ?>
             <!-- Username Row -->
@@ -259,12 +286,14 @@ Assignment: Final Project Part I - Wiktionary Create account Page
       </div>
       <!-- Register Section End -->
       <!-- Appearance Section -->
-      <div class="col-12 lg:col-3"></div>
+      <aside class="col-12 col-lg-3 auth-appearance" aria-label="Appearance">
+      <!-- Shared Appearance PHP -->
+       <?php require_once __DIR__ . '/includes/appearance.php'; wk_appearance(); ?>
+      </aside>
     </div>
   </div>
   <!-- End of main layout -->
-  <!-- Footer.php -->
-  <!-- Show form warnings beside the field while the user types; PHP checks again after submit. -->
+  <!-- Show form warnings beside the field while the user types; PHP checks again after submit -->
   <script>
     const usernameInput = document.getElementById('registerUsername');
     const passwordInput = document.getElementById('registerPassword');
@@ -328,12 +357,14 @@ Assignment: Final Project Part I - Wiktionary Create account Page
     emailInput.addEventListener('input', () => checkEmail(false));
     emailInput.addEventListener('blur', () => checkEmail(true));
   </script>
-  <!-- Bootstrap JS bundle activates the Menu component. -->
+  <!-- Bootstrap JS bundle activates the Menu component -->
   <script
     type="module"
     src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
     crossorigin="anonymous"
   ></script>
-</body>
-</html>
+  <!-- Shared Footer PHP -->
+  <?php $authFooter = true; $livePageTitle = 'Special:CreateAccount'; require_once __DIR__ . '/includes/helpers.php'; require __DIR__ . '/includes/footer.php'; ?>
+
+

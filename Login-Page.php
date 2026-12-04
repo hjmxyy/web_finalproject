@@ -5,7 +5,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 3 December 2026
+Date: 4 December 2026
 Assignment: Final Project Part II - Login Page XML stage
 */
 /* Login Form Processing Start */
@@ -62,17 +62,16 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 3 December 2026
+Date: 4 December 2026
 Assignment: Final Project Part I - Wiktionary Login Page
 -->
 
 
-<html lang="en">
+<html lang="en" class="auth-page">
  <head>
    <meta charset="utf-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1" />
    <title>Log in - Wiktionary</title>
-
 
    <!-- Bootstrap CSS Template Import -->
    <link
@@ -82,9 +81,12 @@ Assignment: Final Project Part I - Wiktionary Login Page
      crossorigin="anonymous"
    />
 
-
    <!-- Login.css linkage -->
-   <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth-shared.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <!-- Appearance Java Script linkage -->
+  <script src="js/appearance.js"></script>
  </head>
 
 
@@ -192,9 +194,10 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
 
    <!-- Grid: login content and Appearance area -->
+  <main class="auth-main">
    <div class="container-fluid login-layout">
      <div class="row">
-       <div class="col-12 lg:col-9">
+       <div class="col-12 col-lg-9">
          <div class="login-content">
            <!-- Page title -->
            <h1>Log in</h1>
@@ -233,7 +236,6 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
            <!-- Heading End -->
 
-
            <!-- Language  -->
            <div class="Language">
              <!-- Links to corresponding Language -->
@@ -253,7 +255,6 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
 
            <!-- Language End -->
-
 
            <!-- Login form -->
            <form class="login-form" method="post" action="Login-Page.php">
@@ -334,19 +335,15 @@ Assignment: Final Project Part I - Wiktionary Login Page
        </div>
 
 
-       <!-- Login Section End -->
-
-
-       <!-- Appearance Section -->
-       <div class="col-12 lg:col-3"></div>
-     </div>
+      <!-- Login Section End -->
+      <!-- Appearance Section -->
+      <aside class="col-12 col-lg-3 auth-appearance" aria-label="Appearance">
+      <!-- Shared Appearance PHP -->
+       <?php require_once __DIR__ . '/includes/appearance.php'; wk_appearance(); ?>
+      </aside>
+      </div>
    </div>
    <!-- End of main layout -->
-
-
-   <!-- Footer.php -->
-
-
    <!-- Bootstrap JS bundle activates the Menu component -->
    <script
      type="module"
@@ -354,8 +351,9 @@ Assignment: Final Project Part I - Wiktionary Login Page
      integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
      crossorigin="anonymous"
    ></script>
- </body>
-</html>
+  <!-- Shared Footer PHP -->
+  <?php $authFooter = true; $livePageTitle = 'Special:CreateAccount'; require_once __DIR__ . '/includes/helpers.php'; require __DIR__ . '/includes/footer.php'; ?>
+
 
 
 
