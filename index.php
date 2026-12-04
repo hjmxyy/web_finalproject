@@ -57,7 +57,7 @@ $banner     = $main->banner;
       </p>
       <form class="wk-banner__search" action="items.php" method="get" role="search">
         <label class="visually-hidden" for="banner-q">Search Wiktionary</label>
-        <input class="form-control" id="banner-q" type="search" name="q" placeholder="Search Wiktionary">
+        <input class="form-control" id="banner-q" type="search" name="q" aria-label="Search Wiktionary">
         <button class="btn btn-outline-dark" type="submit">Look up</button>
       </form>
     </div>
