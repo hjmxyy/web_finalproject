@@ -3329,3 +3329,8 @@ html[data-theme="dark"] .wk-contact-figure figcaption {
     display: inline;
     margin-left: 0.55rem;
 }
+
+.wk-box__labels { font-style: italic; font-weight: 400; }
+
+.wk-box__lang { white-space: nowrap; }
+.wk-box__title { font-size: 1.5rem; }

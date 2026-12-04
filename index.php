@@ -116,10 +116,14 @@ $banner     = $main->banner;
           <p class="wk-box__entry mb-2">
             <a class="wk-word-link" href="items.php?q=<?php echo rawurlencode((string) $wotd->word); ?>"><strong><?php echo wk_escape((string) $wotd->word); ?></strong></a>
             <em><?php echo wk_escape((string) $wotd->pos); ?></em>
-            <span class="wk-box__labels">(<?php echo wk_escape((string) $wotd->labels); ?>)</span>
           </p>
           <ol class="wk-box__senses mb-2">
-            <li><?php echo wk_escape((string) $wotd->sense); ?></li>
+            <li>
+              <?php if ((string) $wotd->labels !== ''): ?>
+                <span class="wk-box__labels">(<?php echo wk_escape((string) $wotd->labels); ?>)</span>
+              <?php endif; ?>
+              <?php echo wk_escape((string) $wotd->sense); ?>
+            </li>
           </ol>
           <p class="wk-box__note mb-3">
             <span class="wk-box__note-icon" aria-hidden="true">🗒</span>
