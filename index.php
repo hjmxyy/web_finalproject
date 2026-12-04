@@ -13,6 +13,13 @@
  *   side by side on large screens, and the sister grid is row-cols-lg-3.
  * Data comes from data/main-page.xml, data/languages.xml and
  * data/sister-projects.xml with simplexml_load_file() (notes p90).
+ *
+ * 中文备注：
+ *   本页是维基词典首页，内容全部来自 XML，不写死在 HTML 里：
+ *     - data/main-page.xml      → 横幅上的条目数、每日一词、外语每日一词
+ *     - data/languages.xml      → 下方“其他语言维基词典”列表
+ *     - data/sister-projects.xml→ 姊妹项目图标与链接
+ *   修改首页文字只需改对应 XML，刷新即可；所有输出都经过 wk_escape() 转义。
  * =============================================================================
  */
 
@@ -46,6 +53,7 @@ $banner     = $main->banner;
       <a class="wk-tabs__link" href="https://en.wiktionary.org/w/index.php?title=Wiktionary:Main_Page&amp;action=history">View history</a>
     </div>
   </div>
+  <!-- 中文备注：横幅区。标题、条目数、搜索框在左，Browse 链接在右。 -->
   <div class="row g-0 wk-banner">
     <div class="col-12 col-lg-7 wk-banner__main">
       <h1 class="wk-banner__title">
@@ -101,6 +109,7 @@ $banner     = $main->banner;
     </div>
 
     <div class="col-12 col-lg-6">
+      <!-- 中文备注：每日一词。数据取自 main-page.xml 的 wordOfTheDay 节点。 -->
       <article class="card wk-box wk-box--wotd mb-4">
         <img class="wk-box__icon" src="img/boxes/wotd.png" alt="">
         <div class="card-body">
@@ -135,6 +144,7 @@ $banner     = $main->banner;
         </div>
       </article>
 
+      <!-- 中文备注：外语每日一词。数据取自 main-page.xml 的 foreignWordOfTheDay 节点。 -->
       <article class="card wk-box wk-box--foreign">
         <img class="wk-box__icon" src="img/boxes/foreign.png" alt="">
         <div class="card-body">
@@ -162,6 +172,7 @@ $banner     = $main->banner;
     </div>
   </div>
 
+  <!-- 中文备注：幕后 / 社区入口。 -->
   <div class="row g-4 wk-home__behind">
     <div class="col-12 col-lg-6 offset-lg-6">
       <article class="card wk-box wk-box--behind">
@@ -186,6 +197,7 @@ $banner     = $main->banner;
 
 
 
+  <!-- 中文备注：其他语言维基词典，逐条读取 languages.xml 的 group/language。 -->
   <div class="card wk-langs mt-4">
     <img class="wk-box__icon" src="img/boxes/langs.png" alt="">
     <div class="card-body">
@@ -213,6 +225,7 @@ $banner     = $main->banner;
     </div>
   </div>
 
+  <!-- 中文备注：姊妹项目，逐条读取 sister-projects.xml 的 project。 -->
   <section class="wk-sisters-section mt-5">
     <h2 class="wk-section-title">Other Wikimedia projects</h2>
     <p>
@@ -236,6 +249,7 @@ $banner     = $main->banner;
     </ul>
   </section>
 
+  <!-- 中文备注：分类栏，链接到维基词典分类页。 -->
   <div class="wk-catbox mt-4">
     <span class="wk-catbox__label">Category:</span>
     <a href="items.php">Wiktionary</a>

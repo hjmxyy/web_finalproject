@@ -12,6 +12,12 @@
  *   Bootstrap grid / card / form-control / btn .... notes p14-16, p60-66
  *   Contact page layout .......................... en.wiktionary.org Contact_us
  *   Form validation + POST handling .............. notes p60-66, p85
+ *
+ * 中文备注：
+ *   本页是“Wiktionary:Contact us”：
+ *     - 页面正文读取 data/contact-us.xml（标题、简介、信息盒、论坛链接、分类）
+ *     - 下方留言表单先做服务端校验，通过后写入 data/contact-messages.xml
+ *     - 左侧 Contents 用锚点跳转；右侧 Appearance 面板与其他页面共用
  * =============================================================================
  */
 
@@ -87,6 +93,7 @@ $wkVectorHeader = false;
 require __DIR__ . '/includes/header.php';
 ?>
 
+<!-- 中文备注：整页两栏布局，左边 Contents，右边联系正文。 -->
 <div class="wk-contact-layout">
   <aside class="wk-contact-side" id="contents">
     <div class="wk-contents-head">
@@ -101,6 +108,7 @@ require __DIR__ . '/includes/header.php';
   </aside>
 
   <article class="wk-contact-main">
+    <!-- 中文备注：标题 + 语言数徽标。 -->
     <div class="wk-contact-titlebar">
       <h1 class="wk-page-title"><?php echo wk_escape((string) $contact->title); ?></h1>
       <a class="wk-langs-chip" href="https://en.wiktionary.org/wiki/Wiktionary:Contact_us" target="_blank" rel="noopener">
@@ -155,6 +163,7 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <h3 id="public-forums">Public forums</h3>
+      <!-- 中文备注：论坛列表由 contact-us.xml 的 forum 节点循环输出。 -->
       <ul class="wk-forums">
         <?php foreach ($contact->forums->item as $item) { ?>
           <li>
@@ -173,9 +182,11 @@ require __DIR__ . '/includes/header.php';
         <?php } ?>
       </ul>
 
+      <!-- 中文备注：分类栏。 -->
       <p class="wk-catbox">Category: <?php echo wk_escape((string) $contact->category); ?></p>
 
     <section class="wk-contact-form" id="message">
+      <!-- 中文备注：留言表单。校验失败显示错误，成功写入 contact-messages.xml。 -->
       <h2 class="wk-section-title">Send us a message</h2>
       <p class="text-muted">Your message is saved to data/contact-messages.xml.</p>
 
