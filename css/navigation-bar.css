@@ -1,0 +1,322 @@
+/*
+Group 4
+Members: 
+SHI Hau Yan
+HUI Ka Tung
+HUANG Kin Ming
+Date: 1 December 2026
+Assignment: Final Project Part I - Wiktionary Navigation Bar
+*/
+
+
+/* Navigation Bar Start */
+/* Use "Wiki-navbar" to distinguish from Login-Page's navigation variables */
+.wiki-navbar {
+  padding: 6px 1rem;
+  background-color: var(--wk-page-bg);
+  color: var(--wk-ink);
+}
+
+/* Navigation Section Grid Setting 
+20% for Mini Bar and Icon
+55% for Search Bar
+25% for Right-Navigation Item including Preference
+*/
+.wiki-navbar .container-fluid {
+  display: grid;
+  grid-template-columns: 20% 55% 25%;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* Left-Navigation Bar Section */
+.wiki-navbar .nav-bar-left {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Mini Bar Section: the button, and the panel it opens hangs below it */
+.wiki-navbar .nav-minisidebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Mini Bar Item Links */
+.wiki-navbar .nav-minisidebar .nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 40px;
+  padding: 4px;
+  border: 0;
+  background-color: transparent;
+}
+
+/* Menu Burger Icon Image Size */
+.wiki-navbar .nav-minisidebar .nav-link img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Sidebar Menu Style: a bordered card under the button, lifted off the article
+   with a shadow. It stays closed until js/navigation.js adds "is-open", which
+   also keeps it out of the tab order while hidden. */
+.wiki-navbar .nav-minisidebar .menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1100;
+  display: none;
+  min-width: 190px;
+  padding: 6px 0;
+  border: 1px solid var(--wk-footer-rule);
+  background-color: var(--wk-page-bg);
+  color: var(--wk-ink);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.wiki-navbar .nav-minisidebar .menu.is-open {
+  display: block;
+}
+
+/* Menu Item Font Colour: one full-width row per link, hovered like the
+   reference's own menu entries */
+.wiki-navbar .nav-minisidebar .menu-item {
+  display: block;
+  padding: 8px 16px;
+  color: var(--wk-accent);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.wiki-navbar .nav-minisidebar .menu-item:hover {
+  background-color: var(--wk-paper);
+  text-decoration: underline;
+}
+
+/* Wiki Logo Section | Combine 3 image : icon + Wiktionary + The free dictionary */
+.wiki-navbar .nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 0;
+}
+
+/* Icon Image size */
+.wiki-navbar .nav-logo-icon {
+  display: block;
+  width: 50px;
+  height: auto;
+}
+
+/* Wiktionary and The free dictionary Section */
+.wiki-navbar .nav-logo-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* Wiktionary Size */
+.wiki-navbar .nav-logo-wordmark {
+  display: block;
+  width: 155px;
+  height: auto;
+}
+
+/* The free dictionary Size */
+.wiki-navbar .nav-logo-tagline {
+  display: block;
+  width: 145px;
+  height: auto;
+}
+
+/* Left Navigation End */
+
+/* Middle Search Bar Start */
+
+/* Search Bar Padding */
+.wiki-navbar .nav-search {
+  min-width: 0;
+  padding: 0 16px;
+}
+
+/* Search Bar Size */
+.wiki-navbar .nav-search form {
+  display: flex;
+  width: 100%;
+  max-width: 620px;
+}
+
+/* Search Bar Placement */
+.wiki-navbar .nav-search-field {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Search Bar Field Wording Style */
+.wiki-navbar .nav-search-field .form-control {
+  width: 100%;
+  height: 36px;
+  padding: 6px 12px 6px 36px;
+  border: 1px solid var(--wk-footer-rule);
+  border-radius: 0;
+  background-color: var(--wk-page-bg);
+  color: var(--wk-ink);
+}
+
+/* Search Bar Icon */
+.wiki-navbar .nav-search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--wk-btn-border);
+  border-radius: 50%;
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+
+/* Search Bar Field  */
+.wiki-navbar .nav-search-icon::after {
+  position: absolute;
+  right: -5px;
+  bottom: -2px;
+  width: 6px;
+  height: 2px;
+  background-color: var(--wk-btn-border);
+  content: "";
+  transform: rotate(45deg);
+}
+
+/* Search Bar "Search Button" Style */
+.wiki-navbar .nav-search-button {
+  flex: 0 0 auto;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--wk-footer-rule);
+  border-left: 0;
+  border-radius: 0;
+  background-color: var(--wk-paper);
+  color: var(--wk-ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Middle Search Bar Section End */
+
+/* Right-Navigation Section Start */
+
+/* Right-Navigation Bar Section Style */
+.wiki-navbar .nav-bar-right {
+  display: flex;
+  align-items: center;
+/* Place align to the end */
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+/* Right Navigation Bar Font colour */
+.wiki-navbar .nav-bar-right a {
+  color: var(--wk-accent);
+  text-decoration: none;
+}
+
+/* Right Navigation Bar End */
+
+
+/* Mobile Size of the Navigation Section */
+@media (max-width: 1399px) {
+  .wiki-navbar .container-fluid {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+  }
+
+  .wiki-navbar .nav-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+  }
+
+  /* On one row the field can run the width of the bar; once it drops to its
+     own row it keeps the 620px of the single-row layout, so it does not
+     stretch into a band across the page. */
+  .wiki-navbar .nav-search form {
+    max-width: 620px;
+  }
+
+  .wiki-navbar .nav-bar-right {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 575px) {
+  .wiki-navbar {
+    padding: 8px 12px;
+  }
+
+  .wiki-navbar .container-fluid {
+    grid-template-columns: 1fr;
+  }
+
+  .wiki-navbar .nav-logo-icon {
+    width: 42px;
+  }
+
+  .wiki-navbar .nav-logo-wordmark {
+    width: 120px;
+  }
+
+  .wiki-navbar .nav-logo-tagline {
+    width: 115px;
+  }
+
+  .wiki-navbar .nav-search {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .wiki-navbar .nav-bar-right {
+    grid-column: 1;
+    grid-row: 3;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    white-space: normal;
+  }
+}
+
+/* The bar starts on the same 48px gutter as the article pages from 992px up,
+   so the menu button lines up with the contents box under it. */
+@media (min-width: 992px) {
+  .wiki-navbar {
+    padding: 6px 3rem;
+  }
+}
+
+/* The burger and the wordmarks are drawn in dark ink, so the dark theme flips
+   them to light; the burger is pure black and would otherwise vanish. The
+   coloured logo icon is left alone. */
+:root[data-wk-color="dark"] .wiki-navbar .nav-link img,
+:root[data-wk-color="dark"] .wiki-navbar .nav-logo-words img {
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-wk-color="auto"] .wiki-navbar .nav-link img,
+  :root[data-wk-color="auto"] .wiki-navbar .nav-logo-words img {
+    filter: invert(1);
+  }
+}
