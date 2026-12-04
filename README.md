@@ -68,6 +68,7 @@ project/
 ├── includes/                 shared code: page parts, XML helpers, validation
 │   ├── entry.php             the article both entry pages draw
 │   ├── page-frame.php        the contents box, title row and tabs every article page shares
+│   ├── appearance.php        the Appearance panel printed above the contents box
 │   ├── helpers.php           escaping and small shared helpers
 │   ├── xml.php               reads data/*.xml into arrays
 │   ├── header.php            opens the document
@@ -104,6 +105,8 @@ Shared footer is in `includes/footer.php`; every page includes it once:
 - [x] Item detail page (`item_detail.php`) reproduced from the `absolute music`
       entry, same article template, content read from XML, and the two pages
       link to each other
+- [x] Appearance panel on every article page: text size, page width and colour,
+      chosen in the panel, applied by `js/appearance.js` and remembered between pages
 - [x] XML layer: `data/faq.xml`, `data/items.xml`, `data/item_details.xml` + `includes/xml.php`
       (loaded with `LIBXML_NONET`)
 - [ ] Site header and Appearance panel (placeholders in `includes/header.php`,

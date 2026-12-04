@@ -62,6 +62,65 @@ a:focus {
     --wk-check-bg: #e2f6e2;     /* the "to be checked" banner under the translation rows */
 }
 
+/* Appearance, colour: Dark repaints every token once, so no rule below has to
+   know about the theme. Automatic is the same block, taken from the reader's
+   system setting, which is why it sits inside the media query. */
+:root[data-wk-color="dark"] {
+    color-scheme: dark;
+    --wk-paper: #1c2024;
+    --wk-wash: #2a2e33;
+    --wk-accent: #8ab0f5;
+    --wk-ink: #eaecf0;
+    --wk-ink-strong: #f8f9fa;
+    --wk-lightyellow: #3b3722;
+    --wk-link-hover: #b3ccf9;
+    --wk-visited: #c0aee6;
+    --wk-footer-bg: #16191d;
+    --wk-footer-rule: #43464a;
+    --wk-footer-text: #c8ccd1;
+    --wk-btn-bg: #2a2f35;
+    --wk-btn-border: #54595d;
+    --wk-page-bg: #101418;
+    --wk-code-rule: #43464a;
+    --wk-shortcut-rule: #43464a;
+    --wk-code-tag: #7fd18a;
+    --wk-code-attr: #d8a7e0;
+    --wk-red-link: #ff8a80;
+    --wk-sister-link: #a9c1dd;
+    --wk-more-link: #8ab0f5;
+    --wk-terms-bar: #34324e;
+    --wk-check-bg: #24402a;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-wk-color="auto"] {
+        color-scheme: dark;
+        --wk-paper: #1c2024;
+        --wk-wash: #2a2e33;
+        --wk-accent: #8ab0f5;
+        --wk-ink: #eaecf0;
+        --wk-ink-strong: #f8f9fa;
+        --wk-lightyellow: #3b3722;
+        --wk-link-hover: #b3ccf9;
+        --wk-visited: #c0aee6;
+        --wk-footer-bg: #16191d;
+        --wk-footer-rule: #43464a;
+        --wk-footer-text: #c8ccd1;
+        --wk-btn-bg: #2a2f35;
+        --wk-btn-border: #54595d;
+        --wk-page-bg: #101418;
+        --wk-code-rule: #43464a;
+        --wk-shortcut-rule: #43464a;
+        --wk-code-tag: #7fd18a;
+        --wk-code-attr: #d8a7e0;
+        --wk-red-link: #ff8a80;
+        --wk-sister-link: #a9c1dd;
+        --wk-more-link: #8ab0f5;
+        --wk-terms-bar: #34324e;
+        --wk-check-bg: #24402a;
+    }
+}
+
 .wk-shell {
     width: 100%;
     /* border-box keeps the 16-44px gutter inside the 100% width. */
@@ -413,6 +472,100 @@ a:focus {
     content: "show";
 }
 
+/* Appearance panel: a label and a hide/show pill closed by a hairline, then one
+   fieldset per setting. It reads like the contents box beside it. */
+.wk-appearance {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    font-size: 0.8125rem;
+}
+
+.wk-appearance__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 6px;
+    border-bottom: 1px solid var(--wk-wash);
+    list-style: none;
+    cursor: pointer;
+}
+
+/* No triangle: the panel's own pill is the control, as on the contents box. */
+.wk-appearance__summary::-webkit-details-marker {
+    display: none;
+}
+
+.wk-appearance__title {
+    color: var(--wk-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* The pill reads hide/show from CSS, like the contents toggle. */
+.wk-appearance__toggle {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 2px;
+    background-color: var(--wk-wash);
+    color: var(--wk-ink);
+    font-size: 12px;
+    line-height: 1.15;
+    cursor: pointer;
+}
+
+.wk-appearance__toggle::after {
+    content: "hide";
+}
+
+.wk-appearance:not([open]) .wk-appearance__toggle::after {
+    content: "show";
+}
+
+/* A group has no frame of its own: the legend's hairline does the dividing. */
+.wk-appearance__group {
+    min-width: 0;
+    margin: 1rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.wk-appearance__legend {
+    display: block;
+    float: none;
+    width: 100%;
+    margin: 0 0 0.25rem;
+    padding: 0 0 0.2rem;
+    border: 0;
+    border-bottom: 1px solid var(--wk-wash);
+    color: var(--wk-footer-text);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* One radio and its label on a line; the label is the hit area. */
+.wk-appearance__row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+    color: var(--wk-ink);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+/* The native radio, tinted with the link colour rather than the browser's own. */
+.wk-appearance__radio {
+    flex: 0 0 auto;
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    accent-color: var(--wk-accent);
+    cursor: pointer;
+}
+
 /* Two columns from 992px; the sidebar stays in view while the article scrolls. */
 @media (min-width: 992px) {
     .wk-page-grid {
@@ -486,6 +639,23 @@ a:focus {
     }
 }
 
+/* Appearance, width: Wide drops the empty right track, so the article takes the
+   room the reference leaves for its panel, but stops at 90rem (1440px) -
+   beyond that a line of dictionary text is too long to read. Standard keeps
+   the measured 916px. */
+@media (min-width: 1200px) {
+    :root[data-wk-width="wide"] .wk-page-grid {
+        grid-template-columns: 11rem minmax(0, 90rem);
+        column-gap: 2.5rem;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    :root[data-wk-width="wide"] .wk-page-grid {
+        grid-template-columns: 11rem minmax(0, 90rem);
+    }
+}
+
 /* Shortcut plate: a bordered box at the top right, 13.33px bold on a pale fill. */
 .wk-faq__shortcut {
     float: right;
@@ -552,9 +722,23 @@ a:focus {
     text-decoration: underline;
 }
 
-/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. */
+/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. *//* Appearance, text: the article's base size. Sizes inside the article are in
+   em, so one multiplier here resizes the whole entry; the sidebar and footer
+   keep their own sizes. */
+:root[data-wk-text="small"] {
+    --wk-text-scale: 0.875;
+}
+
+:root[data-wk-text="standard"] {
+    --wk-text-scale: 1;
+}
+
+:root[data-wk-text="large"] {
+    --wk-text-scale: 1.125;
+}
+
 .wk-article {
-    font-size: 1rem;
+    font-size: calc(1rem * var(--wk-text-scale, 1));
     /* 16px on a 26px line; dl, ul and div inherit it, not Bootstrap's 24px. */
     line-height: 1.625;
 }

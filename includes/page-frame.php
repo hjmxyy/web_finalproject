@@ -14,6 +14,8 @@
  * =============================================================================
  */
 
+require_once __DIR__ . '/appearance.php';
+
 /**
  * wk_page_frame_open() - print the contents box, title row and tab strip, and
  * open the article column. Everything the page then prints sits inside it.
@@ -40,7 +42,11 @@ function wk_page_frame_open(
          grid stacks them below 992px; the 176px / 916px tracks live in style.css. -->
     <div class="wk-page-grid row g-0">
 
-      <aside class="wk-toc-panel col-12 col-lg-auto" aria-label="Contents">
+      <aside class="wk-toc-panel col-12 col-lg-auto" aria-label="Contents and appearance">
+        <!-- The reference keeps its reader settings above the contents box, so
+             the panel prints here and both folds work the same way. -->
+        <?php wk_appearance(); ?>
+
         <!-- A <details> that starts open, so the list folds away like the reference. -->
         <details class="wk-toc-box" open>
           <summary class="wk-toc-summary">

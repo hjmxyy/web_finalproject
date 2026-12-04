@@ -47,6 +47,11 @@ if (session_status() === PHP_SESSION_NONE) {
         href="css/style.css?v=<?php echo @filemtime(__DIR__ . '/../css/style.css'); ?>">
   <!-- The site's own dictionary mark, so the tab is recognisable. -->
   <link rel="icon" type="image/png" href="img/wiktionary-icon.png">
+
+  <!-- Appearance settings first, before the page is drawn: the script reads the
+       reader's stored choices and puts them on <html>, so no page flashes from
+       one text size to another. The stamp works like the stylesheet's. -->
+  <script src="js/appearance.js?v=<?php echo @filemtime(__DIR__ . '/../js/appearance.js'); ?>"></script>
 </head>
 <body id="top" class="<?php echo wk_escape($bodyClass); ?>">
 
