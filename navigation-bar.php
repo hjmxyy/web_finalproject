@@ -41,7 +41,7 @@ Fitted into includes/header.php on 4 December 2026, so the bar prints above
           <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:Random">Random entry</a>
           <a class="menu-item" href="faq.php">Help</a>
           <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Glossary">Glossary</a>
-          <a class="menu-item" href="contact-yoyo.php">Contact us</a>
+          <a class="menu-item" href="contact.php">Contact us</a>
           <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:SpecialPages">Special pages</a>
         </div>
       </div>

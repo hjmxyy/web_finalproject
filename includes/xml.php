@@ -119,18 +119,6 @@ function wk_item(string $id): ?array
 }
 
 /**
- * wk_item_detail() - read one entry of data/item_details.xml.
- *
- * Input : $id - the detail's @id, for example 'absolute_music'.
- * Output: the entry array described under wk_item_find(), or null when no
- *         entry carries that id.
- */
-function wk_item_detail(string $id): ?array
-{
-    return wk_item_find('item_details.xml', $id);
-}
-
-/**
  * wk_item_find() - the lookup both readers above share.
  *
  * Input : $fileName - which file inside data/ to read,
