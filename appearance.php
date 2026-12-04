@@ -1,131 +1,81 @@
-<?php
-/**
- * =============================================================================
- * appearance.php - the Appearance panel (text size, width, colour)
- *
- * Group number  : Group 4
- * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
- * Date          : 4 December 2026
- * Assignment    : Final Project Part II - Technology for Web Development
- *
- * The three groups of radios use the plain form pattern from the notes
- * (p65-66). JavaScript copies the checked value onto <html> as data-text /
- * data-width / data-theme and keeps the choice in localStorage, so the styles in
- * css/style.css can switch without a page reload.
- * =============================================================================
- */
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appearance</title>
 
-declare(strict_types=1);
+    <!-- Bootstrap 5 CSS (same CDN as the course notes) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-$pageTitle  = 'Appearance - Wiktionary';
-$activePage = 'appearance';
+    <!-- Small tweaks for this page -->
+    <link rel="stylesheet" href="css/appearance.css?v=20261202c">
+</head>
+<body class="bg-dark d-flex justify-content-center align-items-center min-vh-100">
 
-require __DIR__ . '/includes/header.php';
+    <div class="card panel shadow" style="width: 280px;">
+        <div class="card-body">
 
-$groups = [
-    'text' => [
-        'legend'  => 'Text',
-        'options' => ['small' => 'Small', 'standard' => 'Standard', 'large' => 'Large'],
-    ],
-    'width' => [
-        'legend'  => 'Width',
-        'options' => ['standard' => 'Standard', 'wide' => 'Wide'],
-    ],
-    'color' => [
-        'legend'  => 'Color (beta)',
-        'options' => ['auto' => 'Automatic', 'light' => 'Light', 'dark' => 'Dark'],
-    ],
-];
-?>
-<section class="wk-appearance-page">
-  <nav class="wk-breadcrumb" aria-label="Breadcrumb">
-    <a href="index.php">Home</a> <span>/</span> <span aria-current="page">Appearance</span>
-  </nav>
+            <!-- Title bar -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">Appearance</h5>
+                <button class="btn btn-sm btn-secondary">hide</button>
+            </div>
 
-  <div class="row g-4">
-    <div class="col-12 col-lg-6">
-      <h1 class="wk-page-title">Appearance</h1>
-      <p class="wk-lead">
-        These settings change the text size, the page width and the colour theme.
-        The choice is remembered in this browser, and the panel on the right of the
-        Contact page uses the same values.
-      </p>
+            <!-- Text -->
+            <div class="mb-4">
+                <div class="text-secondary small border-bottom pb-1 mb-2">Text</div>
 
-      <form class="wk-prefs" id="appearance-form" action="appearance.php" method="post">
-        <?php foreach ($groups as $name => $group): ?>
-          <fieldset class="wk-prefs__group">
-            <legend class="wk-prefs__legend"><?php echo wk_escape($group['legend']); ?></legend>
-            <?php foreach ($group['options'] as $value => $label): ?>
-              <?php $id = 'appearance-' . $name . '-' . $value; ?>
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="<?php echo $name; ?>"
-                       id="<?php echo $id; ?>" value="<?php echo $value; ?>">
-                <label class="form-check-label" for="<?php echo $id; ?>"><?php echo wk_escape($label); ?></label>
-              </div>
-            <?php endforeach; ?>
-          </fieldset>
-        <?php endforeach; ?>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="text" id="textSmall" value="small" checked>
+                    <label class="form-check-label" for="textSmall">Small</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="text" id="textStandard" value="standard">
+                    <label class="form-check-label" for="textStandard">Standard</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="text" id="textLarge" value="large">
+                    <label class="form-check-label" for="textLarge">Large</label>
+                </div>
+            </div>
 
-        <p class="wk-prefs__hint mb-0">
-          Your choice is stored on this device only.
-        </p>
-      </form>
+            <!-- Width -->
+            <div class="mb-4">
+                <div class="text-secondary small border-bottom pb-1 mb-2">Width</div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="width" id="widthStandard" value="standard" checked>
+                    <label class="form-check-label" for="widthStandard">Standard</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="width" id="widthWide" value="wide">
+                    <label class="form-check-label" for="widthWide">Wide</label>
+                </div>
+            </div>
+
+            <!-- Color -->
+            <div>
+                <div class="text-secondary small border-bottom pb-1 mb-2">Color</div>
+
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="color" id="colorAuto" value="auto" checked>
+                    <label class="form-check-label" for="colorAuto">Automatic</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="color" id="colorLight" value="light">
+                    <label class="form-check-label" for="colorLight">Light</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="color" id="colorDark" value="dark">
+                    <label class="form-check-label" for="colorDark">Dark</label>
+                </div>
+            </div>
+
+        </div>
     </div>
 
-    <div class="col-12 col-lg-6">
-      <div class="wk-prefs__preview">
-          <h2 class="h5">Preview</h2>
-          <p class="mb-2">This paragraph follows the Text setting.</p>
-          <p class="mb-0">
-            Width controls the page container; Colour switches between light and dark.
-          </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<script>
-(function () {
-    var form = document.getElementById('appearance-form');
-    if (!form) { return; }
-    var root = document.documentElement;
-    var defaults = { text: 'standard', width: 'standard', color: 'auto' };
-
-    function saved() {
-        try { return JSON.parse(localStorage.getItem('wk-appearance') || '{}'); }
-        catch (e) { return {}; }
-    }
-
-    function apply(name, value) {
-        if (name === 'color') {
-            var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            root.setAttribute('data-theme', value === 'auto' ? (dark ? 'dark' : 'light') : value);
-            root.setAttribute('data-bs-theme', value === 'dark' ? 'dark' : 'light');
-            return;
-        }
-        root.setAttribute('data-' + name, value);
-    }
-
-    var prefs = Object.assign({}, defaults, saved());
-    Object.keys(prefs).forEach(function (name) {
-        var input = form.querySelector('input[name="' + name + '"][value="' + prefs[name] + '"]');
-        if (input) { input.checked = true; }
-        apply(name, prefs[name]);
-    });
-
-    form.addEventListener('change', function (event) {
-        if (!event.target.matches('input[type="radio"]')) { return; }
-        var name = event.target.name;
-        var value = event.target.value;
-        prefs[name] = value;
-        localStorage.setItem('wk-appearance', JSON.stringify(prefs));
-        apply(name, value);
-    });
-
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
-        if (prefs.color === 'auto') { apply('color', 'auto'); }
-    });
-})();
-</script>
-
-<?php require __DIR__ . '/includes/footer.php'; ?>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
