@@ -661,11 +661,15 @@ a:focus {
 
 /* A third track from 1200px, where the reference pins its appearance panel:
    the panel sits in that column, level with the contents box, and stays in view
-   while the article scrolls. */
+   while the article scrolls. The article stops at 948px, the measure the
+   reference holds at 1680px and above, and the whole block centres once the
+   window is wider than those three tracks need - which is how the reference
+   keeps its panel near the right edge on a 1920px screen. */
 @media (min-width: 1200px) {
     .wk-page-grid {
-        grid-template-columns: 11rem minmax(0, 1fr) 11rem;
-        column-gap: 2.5rem 2.25rem;
+        grid-template-columns: 11rem minmax(0, 59.25rem) 11rem;
+        column-gap: 2.5rem;
+        justify-content: center;
     }
 
     /* Level with the top of the contents box, as the reference has it. */
@@ -684,39 +688,13 @@ a:focus {
     }
 }
 
-/* Appearance, width: Wide drops the right track, so the article takes the room
-   the reference leaves for its panel, but stops at 90rem (1440px) - beyond that
-   a line of dictionary text is too long to read. Standard keeps the measured
-   916px. With the track gone there is no third column, so the panel moves back
-   to the top of the contents rail. */
+/* Appearance, width: Wide lifts the 948px stop, so the article takes whatever
+   the window has spare, up to 1272px - the measure the reference shows on a
+   1920px screen. Below about 1500px nothing is spare, so the two settings
+   look the same, exactly as they do on the reference. */
 @media (min-width: 1200px) {
     :root[data-wk-width="wide"] .wk-page-grid {
-        grid-template-columns: 11rem minmax(0, 90rem);
-        column-gap: 2.5rem;
-    }
-
-    :root[data-wk-width="wide"] .wk-appearance-rail {
-        grid-column: 1;
-        grid-row: 1;
-        margin-top: 0;
-        position: static;
-    }
-
-    :root[data-wk-width="wide"] .wk-toc-panel {
-        grid-column: 1;
-        grid-row: 2;
-        margin-top: 0.75rem;
-    }
-
-    :root[data-wk-width="wide"] .wk-article {
-        grid-column: 2;
-        grid-row: 1 / span 2;
-    }
-}
-
-@media (min-width: 992px) and (max-width: 1199.98px) {
-    :root[data-wk-width="wide"] .wk-page-grid {
-        grid-template-columns: 11rem minmax(0, 90rem);
+        grid-template-columns: 11rem minmax(0, 79.5rem) 11rem;
     }
 }
 
