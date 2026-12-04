@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  main-page.xml - dynamic text for the home page banner, Word of the Day and
+  Foreign Word of the Day.
+
+  Why XML: the project brief asks for an XML data store instead of a database.
+  index.php reads this file with simplexml_load_file(); the admin page rewrites
+  it with asXML() when a new word of the day is chosen.
+-->
+<mainPage>
+    <banner>
+        <entryCount>11,711,082</entryCount>
+        <languageCount>5,200</languageCount>
+    </banner>
+
+    <wordOfTheDay date="2026-11-30">
+        <word>clachan</word>
+        <pos>n</pos>
+        <labels>Ireland, Isle of Man, Scotland</labels>
+        <sense>A small hamlet or village.</sense>
+        <note>Today is Saint Andrew's Day, Scotland's national day.</note>
+    </wordOfTheDay>
+
+    <foreignWordOfTheDay date="2026-11-30">
+        <language>Akkadian</language>
+        <word>libbum</word>
+        <script>𒊮 / 𒇷𒅁𒁍𒌝</script>
+        <pos>noun</pos>
+        <sense>inner body, internal organs, abdomen, entrails, womb</sense>
+        <sense>heart</sense>
+        <sense>mind, thought, intention, wish, desire, preference</sense>
+        <sense>inside, inner part</sense>
+    </foreignWordOfTheDay>
+</mainPage>
