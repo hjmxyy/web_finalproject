@@ -5,11 +5,10 @@ SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
 Date: 4 December 2026
 Assignment: Final Project Part II - Menu panels
 
-Opens and closes the panels behind the menu buttons: the navigation bar's menu
-(navigation-bar.php) and the tools button on the log-in and register pages.
-Bootstrap has no "menu" component, so each button carries data-wk-nav-toggle
-and names its panel in aria-controls; this file owns the open state. The class
-"is-open" shows the panel (see css/navigation-bar.css and css/auth.css), and
+Opens and closes the panel behind the navigation bar's menu button
+(navigation-bar.php). Bootstrap has no "menu" component, so the button carries
+data-wk-nav-toggle and names its panel in aria-controls; this file owns the open
+state. The class "is-open" shows the panel (see css/navigation-bar.css), and
 aria-expanded keeps the button honest for screen readers.
 */
 (function () {

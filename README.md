@@ -74,20 +74,16 @@ project/
 │   ├── header.php            opens the document
 │   └── footer.php            closes the document
 ├── navigation-bar.php        the group's navigation bar, printed by includes/header.php
-├── index.php                 home page
 ├── items.php                 the item page: the word "music" (reads XML)
 ├── item_detail.php           the item detail page: a term built on it, read by ?id= from item_details.xml
-├── forgot-password.php       password reset with e-mailed verification code (not built yet)
-├── faq.php                   FAQ page
-├── contact.php               contact page (not built yet)
-└── group_contribution_form.pdf
+└── faq.php                   FAQ page
 ```
 
 ## How to run
 
 1. Start Apache (and PHP) in XAMPP.
 2. Put this folder in the web root (`htdocs`), e.g. `htdocs/wiktionary`.
-3. Open `http://localhost/wiktionary/index.php`.
+3. Open `http://localhost/wiktionary/items.php`.
 
 Shared footer is in `includes/footer.php`; every page includes it once:
 

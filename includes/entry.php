@@ -9,8 +9,9 @@
  * Assignment    : Final Project Part II - Technology for Web Development
  *
  * The Item page (items.php) and the Item Detail page (item_detail.php) print the
- * same article: contents box on the left, entry on the right. Only the entry
- * they read differs, so the markup lives here once and both pages call it.
+ * same article: contents box on the left, entry in the middle, the Appearance
+ * rail on the right. Only the entry they read differs, so the markup lives here
+ * once and both pages call it.
  * =============================================================================
  */
 

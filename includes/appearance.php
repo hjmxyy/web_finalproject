@@ -8,8 +8,9 @@
  * Date          : 4 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * The reference keeps three reader settings in a small panel above the contents
- * box: text size, page width and colour. The panel itself lives here once, so
+ * The reference keeps three reader settings in a small panel in the right-hand
+ * column, level with the contents box: text size, page width and colour. The
+ * panel itself lives here once, so
  * the Item page, the Item Detail page and the help page print it from the same
  * markup; js/appearance.js remembers the reader's choices between pages.
  * =============================================================================
@@ -20,7 +21,7 @@
  *
  * Input : none; the radio values are the ones js/appearance.js and style.css
  *         both know: small/standard/large, standard/wide, auto/light/dark.
- * Output: nothing; the markup goes into the contents column of the page frame.
+ * Output: nothing; the markup goes into the Appearance rail of the page frame.
  */
 function wk_appearance(): void
 {

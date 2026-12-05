@@ -21,8 +21,9 @@ $pageTitle  = $pageTitle  ?? 'Wiktionary, the free dictionary';
 $activePage = $activePage ?? 'home';
 /* Optional <body> class; the article pages widen their column with it. */
 $bodyClass  = $bodyClass  ?? '';
-/* Optional list of extra stylesheets for one page, e.g. the auth pages'
-   ['css/auth.css']; each goes through the same version stamp as style.css. */
+/* Optional list of extra stylesheets for one page, given as paths under css/
+   such as ['css/example.css']; each goes through the same version stamp as
+   style.css. No page needs one at present. */
 $pageStyles = $pageStyles ?? [];
 
 /* One session per request; starting it twice would raise a notice. */

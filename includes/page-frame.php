@@ -1,16 +1,17 @@
 <?php
 /**
  * =============================================================================
- * page-frame.php - the two-column frame every article page shares
+ * page-frame.php - the frame every article page shares
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
  * Date          : 1 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * The entry pages and the help page all print the same shell: contents box on
- * the left, article on the right, title row and tab strip on top. The shell
- * lives here once; the page passes in its own title, contents list and tabs.
+ * The entry pages and the help page all print the same shell: the Appearance
+ * rail on the right, the contents box on the left, the article between them,
+ * with the title row and tab strip on top. The shell lives here once; the page
+ * passes in its own title, contents list and tabs.
  * =============================================================================
  */
 
@@ -44,7 +45,8 @@ function wk_page_frame_open(
 
       <!-- The reference pins its reader settings in the right rail, level with
            the title, beside the contents box; the grid below puts this column
-           there on a wide screen and above the article on a narrow one. -->
+           there on a wide screen and at the top of the page on a narrow one,
+           because the markup prints this column first. -->
       <aside class="wk-appearance-rail col-12 col-lg-auto" aria-label="Appearance">
         <?php wk_appearance(); ?>
       </aside>
