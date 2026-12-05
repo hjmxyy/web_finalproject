@@ -127,7 +127,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" <?php echo wk_appearance_attributes(); ?>>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -135,10 +135,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
   <link rel="stylesheet" href="css/bootstrap.min.css?v=20261202c">
   <link rel="stylesheet" href="css/style.css?v=20261205i">
   <link rel="stylesheet" href="css/page.css?v=20261205d">
+  <link rel="stylesheet" href="css/appearance.css?v=20261205j">
   <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205d">
   <link rel="stylesheet" href="css/navigation-bar.css">
-  <!-- Shared Appearance settings, as on FAQ and item pages -->
-  <script src="js/appearance.js?v=20261205d"></script>
 </head>
 <body class="wk-appearance-in-grid">
 <!-- Connect Navagiation Bar php -->
