@@ -12,8 +12,8 @@ Fitted into includes/header.php on 4 December 2026, so the bar prints above
 <main> on every page, and pointed at this site's own pages where they exist.
 */
 
-/* The bar's last links depend on who is signed in. */
-require_once __DIR__ . '/includes/auth.php';
+/* This version has no log in page of its own, so the last two links open the
+   reference site's own forms, as the other outbound links here do. */
 ?>
 
 <!-- Standard navigation: Login-page navigation with Search Bar and Preferences -->
@@ -76,17 +76,12 @@ require_once __DIR__ . '/includes/auth.php';
       </form>
     </div>
 
-    <!-- Right-Navigation: the last two links follow the login state, so a
-         signed-in visitor gets Log out where the reference has Log in. -->
+    <!-- Right-Navigation: the same four links as the reference bar. -->
     <div class="nav-bar-right hstack gap-2">
       <a href="https://donate.wikimedia.org/">Donations</a>
       <a href="https://en.wiktionary.org/wiki/Special:Preferences">Preferences</a>
-      <?php if (wk_current_username() !== null) { ?>
-        <a href="logout.php">Log out</a>
-      <?php } else { ?>
-        <a href="register.php">Create account</a>
-        <a href="login.php">Log in</a>
-      <?php } ?>
+      <a href="https://en.wiktionary.org/w/index.php?title=Special:CreateAccount">Create account</a>
+      <a href="https://en.wiktionary.org/w/index.php?title=Special:UserLogin">Log in</a>
     </div>
   </div>
 </nav>
