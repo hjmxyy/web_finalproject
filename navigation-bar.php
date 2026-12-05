@@ -11,6 +11,9 @@ Assignment: Final Project Part I - Wiktionary Navigation Bar
 Fitted into includes/header.php on 4 December 2026, so the bar prints above
 <main> on every page, and pointed at this site's own pages where they exist.
 */
+
+/* The bar's last links depend on who is signed in. */
+require_once __DIR__ . '/includes/auth.php';
 ?>
 
 <!-- Standard navigation: Login-page navigation with Search Bar and Preferences -->
@@ -73,12 +76,17 @@ Fitted into includes/header.php on 4 December 2026, so the bar prints above
       </form>
     </div>
 
-    <!-- Right-Navigation -->
+    <!-- Right-Navigation: the last two links follow the login state, so a
+         signed-in visitor gets Log out where the reference has Log in. -->
     <div class="nav-bar-right hstack gap-2">
       <a href="https://donate.wikimedia.org/">Donations</a>
       <a href="https://en.wiktionary.org/wiki/Special:Preferences">Preferences</a>
-      <a href="register.php">Create account</a>
-      <a href="login.php">Log in</a>
+      <?php if (wk_current_username() !== null) { ?>
+        <a href="logout.php">Log out</a>
+      <?php } else { ?>
+        <a href="register.php">Create account</a>
+        <a href="login.php">Log in</a>
+      <?php } ?>
     </div>
   </div>
 </nav>

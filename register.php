@@ -1,243 +1,161 @@
 <?php
 /**
  * =============================================================================
- * register.php - the "Create account" page
+ * register.php - create an account and store it in data/users.xml
  *
  * Group number  : Group 4
  * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
  * Date          : 4 December 2026
  * Assignment    : Final Project Part II - Technology for Web Development
  *
- * The form is the group's Create account page, moved onto the site's shared
- * shell (includes/header.php and includes/footer.php). Each rule is checked
- * again here after the browser has had its say, because a check in JavaScript
- * can be skipped; the account itself goes into data/users.xml through
- * includes/user_store.php.
+ * The new account is validated, hashed with password_hash() and written back to
+ * the XML file with SimpleXML's asXML() (notes p90). The form uses Bootstrap's
+ * form-control / form-label / btn classes (notes p60-66).
  * =============================================================================
  */
 
-/* Strict types apply to the calls made in this file only. */
 declare(strict_types=1);
 
-/* user_store.php reads and writes the session, so it starts first. */
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-require_once __DIR__ . '/includes/user_store.php';
-
-/* One slot per field, so the form can print a warning beside the field it
-   belongs to; $errors holds a message about the form as a whole. */
-$errors       = [];
-$fieldErrors  = ['username' => '', 'password' => '', 'confirmPassword' => '', 'email' => ''];
-$success      = '';
-$username     = '';
-$email        = '';
-
-if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-    $username     = isset($_POST['username']) && is_string($_POST['username']) ? trim($_POST['username']) : '';
-    $email        = isset($_POST['email']) && is_string($_POST['email']) ? trim($_POST['email']) : '';
-    $password     = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
-    $confirmation = isset($_POST['confirmPassword']) && is_string($_POST['confirmPassword']) ? $_POST['confirmPassword'] : '';
-
-    if (!validCsrf()) {
-        $errors[] = 'Please refresh the page and try again.';
-    }
-
-    /* 1-40 letters, numbers or underscores, which is what the reference allows. */
-    if ($username === '' || strlen($username) > 40 || !preg_match('/^[A-Za-z0-9_]+$/', $username)) {
-        $fieldErrors['username'] = 'Username must contain 1–40 letters, numbers or underscores.';
-    }
-
-    /* The length and character rules the reference states on its own form. */
-    if ($password === '') {
-        $fieldErrors['password'] = 'Please enter a password.';
-    } elseif (strlen($password) < 8) {
-        $fieldErrors['password'] = 'Passwords must be at least 8 characters.';
-    } elseif (strlen($password) > 128) {
-        $fieldErrors['password'] = 'Passwords must be no more than 128 characters.';
-    } elseif (!preg_match('/[A-Z]/', $password) || !preg_match('/[a-z]/', $password)
-        || !preg_match('/[0-9]/', $password)) {
-        $fieldErrors['password'] = 'Choose a password with uppercase and lowercase letters, and a number.';
-    }
-
-    if ($confirmation === '') {
-        $fieldErrors['confirmPassword'] = 'Please confirm your password.';
-    } elseif ($password !== $confirmation) {
-        $fieldErrors['confirmPassword'] = 'The passwords you entered do not match.';
-    }
-
-    /* The group's form asks for a Gmail address, as its e-mail step will send
-       the verification code there. */
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/@gmail\.com$/i', $email)) {
-        $fieldErrors['email'] = 'Enter a valid Gmail address.';
-    }
-
-    if ($errors === [] && !array_filter($fieldErrors)) {
-        try {
-            if (!createUser($username, strtolower($email), $password)) {
-                /* createUser() refuses a duplicate, so ask which one it was. */
-                if (findUser('username', $username) !== null) {
-                    $fieldErrors['username'] = 'Username entered already in use. Please choose a different name.';
-                }
-                if (findUser('email', $email) !== null) {
-                    $fieldErrors['email'] = 'Email address is already registered.';
-                }
-                if (!array_filter($fieldErrors)) {
-                    $errors[] = 'Username or email is already registered.';
-                }
-            } else {
-                $success  = 'Account created. You can now log in.';
-                $username = '';
-                $email    = '';
-            }
-        } catch (Throwable $exception) {
-            error_log($exception->getMessage());
-            $errors[] = 'The account could not be saved. Please try again later.';
-        }
-    }
-}
-
-/* The shared shell: title, stylesheets, navigation bar, and <main>. */
-$pageTitle  = 'Create account';
+$pageTitle  = 'Create an account - Wiktionary';
+$activePage = 'register';
+/* The auth pages carry their own small stylesheet on top of style.css. */
 $pageStyles = ['css/auth.css'];
+
+require_once __DIR__ . '/includes/auth.php';
+
+if (wk_current_username() !== null) {
+    header('Location: items.php');
+    exit;
+}
+
+$errors   = [];
+$username = '';
+$email    = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim((string) ($_POST['username'] ?? ''));
+    $email    = trim((string) ($_POST['email'] ?? ''));
+    $password = (string) ($_POST['password'] ?? '');
+    $again    = (string) ($_POST['password_confirm'] ?? '');
+
+    if (!wk_csrf_ok($_POST['csrf_token'] ?? null)) {
+        $errors[] = 'The form expired. Please try again.';
+    }
+    if ($password !== $again) {
+        $errors[] = 'The two passwords do not match.';
+    }
+
+    if ($errors === []) {
+        [$ok, $message] = wk_register_user($username, $email, $password);
+        if ($ok) {
+            wk_login_user($username);
+            $_SESSION['wk_flash'] = 'Your account has been created.';
+            header('Location: items.php');
+            exit;
+        }
+        $errors[] = $message;
+    }
+}
+
 require __DIR__ . '/includes/header.php';
 ?>
+<section class="wk-auth">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
+      <div class="card wk-auth__card">
+        <div class="card-body p-4">
+          <h1 class="h3 mb-1">Create an account</h1>
+          <p class="text-secondary mb-4">Your account is saved in <code>data/users.xml</code>.</p>
 
-<!-- ============================ CREATE ACCOUNT ============================ -->
-<div class="wk-auth">
+          <?php if ($errors !== []): ?>
+            <div class="alert alert-danger" role="alert">
+              <ul class="mb-0 ps-3">
+                <?php foreach ($errors as $error): ?>
+                  <li><?php echo wk_escape($error); ?></li>
+                <?php endforeach; ?>
+              </ul>
+            </div>
+          <?php endif; ?>
 
-  <div class="wk-auth__head">
-    <h1 class="wk-auth__title">Create account</h1>
+          <form method="post" action="register.php" novalidate>
+            <input type="hidden" name="csrf_token" value="<?php echo wk_escape(wk_csrf_token()); ?>">
 
-    <div class="wk-auth__tools">
-      <!-- Opened by js/navigation.js through data-wk-nav-toggle. -->
-      <button class="wk-auth__tools-button"
-              type="button"
-              data-wk-nav-toggle
-              aria-expanded="false"
-              aria-controls="wk-auth-tools"
-              aria-label="Tools menu">
-        <img src="img/menu-dots-vertical.png" alt="" width="24" height="24">
-      </button>
+            <div class="mb-3">
+              <label class="form-label" for="username">Username</label>
+              <input class="form-control" id="username" name="username" type="text"
+                     value="<?php echo wk_escape($username); ?>" autocomplete="username" required>
+              <div class="form-text">3–24 letters, digits or underscores.</div>
+              <div class="invalid-feedback" data-for="username">Use 3–24 letters, digits or underscores.</div>
+            </div>
 
-      <div class="wk-auth__menu" id="wk-auth-tools">
-        <p class="wk-auth__menu-heading">Tools</p>
-        <hr class="wk-auth__rule">
-        <p class="wk-auth__menu-text">General</p>
-        <hr class="wk-auth__rule">
-        <button class="wk-auth__menu-item" type="button">Upload file</button>
-        <button class="wk-auth__menu-item" type="button">Printable version</button>
-        <button class="wk-auth__menu-item" type="button">Get shortened URL</button>
+            <div class="mb-3">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-control" id="email" name="email" type="email"
+                     value="<?php echo wk_escape($email); ?>" autocomplete="email" required>
+              <div class="form-text">Must be a real @gmail.com address.</div>
+              <div class="invalid-feedback" data-for="email">Enter a valid @gmail.com address.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-control" id="password" name="password" type="password"
+                     autocomplete="new-password" required>
+              <div class="form-text">At least 8 characters, with upper case, lower case and a digit.</div>
+              <div class="invalid-feedback" data-for="password">Password does not meet the rules.</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" for="password_confirm">Repeat the password</label>
+              <input class="form-control" id="password_confirm" name="password_confirm" type="password"
+                     autocomplete="new-password" required>
+              <div class="invalid-feedback" data-for="password_confirm">The two passwords do not match.</div>
+            </div>
+
+            <button class="btn btn-primary w-100" type="submit">Create account</button>
+          </form>
+
+          <p class="mt-4 mb-0 small text-secondary">
+            Already registered? <a href="login.php">Log in</a>.
+          </p>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <hr class="wk-auth__rule">
 
-  <p class="wk-auth__languages">
-    <span>Language:</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=de">Deutsch</a>
-    <span>| English |</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=fr">Français</a>
-    <span>|</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=es">Español</a>
-    <span>|</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=it">Italiano</a>
-    <span>|</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=nl">Nederlands</a>
-    <span>|</span>
-    <a href="https://auth.wikimedia.org/enwiktionary/wiki/Special:CreateAccount?useformat=desktop&amp;uselang=ru">Русский</a>
-  </p>
+<script>
+(function () {
+    var form = document.querySelector('form[action="register.php"]');
+    if (!form) { return; }
+    var rules = {
+        username: function (v) { return /^[A-Za-z0-9_]{3,24}$/.test(v.trim()); },
+        email: function (v) { return /^[^\s@]+@gmail\.com$/i.test(v.trim()); },
+        password: function (v) { return v.length >= 8 && /[A-Z]/.test(v) && /[a-z]/.test(v) && /[0-9]/.test(v); },
+        password_confirm: function (v) { return v === form.password.value; }
+    };
 
-  <form class="wk-auth__form" method="post" action="register.php" novalidate>
-    <input type="hidden" name="csrf_token" value="<?php echo escapeHtml(csrfToken()); ?>">
+    function check(input) {
+        var rule = rules[input.name];
+        if (!rule) { return true; }
+        var ok = rule(input.value);
+        input.classList.toggle('is-invalid', !ok);
+        return ok;
+    }
 
-    <?php foreach ($errors as $message) { ?>
-      <p class="wk-auth__warning" role="alert"><?php echo escapeHtml($message); ?></p>
-    <?php } ?>
-    <?php if ($success !== '') { ?>
-      <p class="wk-auth__success" role="status">
-        <?php echo escapeHtml($success); ?> <a href="login.php">Log in</a>
-      </p>
-    <?php } ?>
+    form.querySelectorAll('input').forEach(function (input) {
+        input.addEventListener('input', function () { check(input); });
+        input.addEventListener('blur', function () { check(input); });
+    });
 
-    <!-- Username: the hint under the label matches the reference's note. -->
-    <div class="wk-auth__field">
-      <label class="wk-auth__label" for="registerUsername">Username</label>
-      <p class="wk-auth__hint">
-        Avoid using your real name.
-        <img class="wk-auth__hint-icon" src="img/interrogation.svg" alt="">
-      </p>
-      <input class="form-control wk-auth__input"
-             type="text"
-             id="registerUsername"
-             name="username"
-             value="<?php echo escapeHtml($username); ?>"
-             placeholder="Enter your username"
-             autocomplete="username"
-             maxlength="40"
-             required
-             aria-describedby="usernameWarning">
-      <p class="wk-auth__field-warning" id="usernameWarning" role="alert"<?php echo $fieldErrors['username'] === '' ? ' hidden' : ''; ?>><?php echo escapeHtml($fieldErrors['username']); ?></p>
-    </div>
-
-    <div class="wk-auth__field">
-      <label class="wk-auth__label" for="registerPassword">Password</label>
-      <input class="form-control wk-auth__input"
-             type="password"
-             id="registerPassword"
-             name="password"
-             placeholder="Enter a password"
-             autocomplete="new-password"
-             minlength="8"
-             maxlength="128"
-             required
-             aria-describedby="passwordWarning">
-      <p class="wk-auth__field-warning" id="passwordWarning" role="alert"<?php echo $fieldErrors['password'] === '' ? ' hidden' : ''; ?>><?php echo escapeHtml($fieldErrors['password']); ?></p>
-    </div>
-
-    <div class="wk-auth__field">
-      <label class="wk-auth__label" for="confirmPassword">Confirm password</label>
-      <input class="form-control wk-auth__input"
-             type="password"
-             id="confirmPassword"
-             name="confirmPassword"
-             placeholder="Enter password again"
-             autocomplete="new-password"
-             minlength="8"
-             maxlength="128"
-             required
-             aria-describedby="confirmWarning">
-      <p class="wk-auth__field-warning" id="confirmWarning" role="alert"<?php echo $fieldErrors['confirmPassword'] === '' ? ' hidden' : ''; ?>><?php echo escapeHtml($fieldErrors['confirmPassword']); ?></p>
-    </div>
-
-    <div class="wk-auth__field">
-      <label class="wk-auth__label" for="registerEmail">
-        Email address <span class="wk-auth__optional">(Gmail required)</span>
-      </label>
-      <input class="form-control wk-auth__input"
-             type="email"
-             id="registerEmail"
-             name="email"
-             value="<?php echo escapeHtml($email); ?>"
-             placeholder="Enter your email address"
-             autocomplete="email"
-             required
-             aria-describedby="emailWarning">
-      <p class="wk-auth__field-warning" id="emailWarning" role="alert"<?php echo $fieldErrors['email'] === '' ? ' hidden' : ''; ?>><?php echo escapeHtml($fieldErrors['email']); ?></p>
-    </div>
-
-    <button class="wk-auth__submit" type="submit">Create your account</button>
-
-    <!-- Said plainly, so a reader is not surprised by a missing captcha. -->
-    <p class="wk-auth__note">Email verification and the captcha arrive in the next stage.</p>
-  </form>
-
-</div>
-<!-- =========================== /CREATE ACCOUNT =========================== -->
-
-<!-- The same rules as the PHP above, run while the reader types, so a mistake
-     is pointed out before the form is sent; the server checks again. -->
-<script src="js/register.js?v=<?php echo @filemtime(__DIR__ . '/js/register.js'); ?>"></script>
+    form.addEventListener('submit', function (event) {
+        var ok = true;
+        form.querySelectorAll('input').forEach(function (input) {
+            if (!check(input)) { ok = false; }
+        });
+        if (!ok) { event.preventDefault(); }
+    });
+})();
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
