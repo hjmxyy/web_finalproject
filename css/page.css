@@ -70,14 +70,14 @@ a:focus {
 }
 
 /* The wordmark and tagline are dark grey SVGs; invert them in dark mode. */
-html[data-theme="dark"] .wk-topbar__wordmark,
-html[data-theme="dark"] .wk-topbar__tagline {
+html[data-wk-color="dark"] .wk-topbar__wordmark,
+html[data-wk-color="dark"] .wk-topbar__tagline {
     filter: invert(1);
 }
 
 @media (prefers-color-scheme: dark) {
-    html[data-theme="auto"] .wk-topbar__wordmark,
-    html[data-theme="auto"] .wk-topbar__tagline {
+    html[data-wk-color="auto"] .wk-topbar__wordmark,
+    html[data-wk-color="auto"] .wk-topbar__tagline {
         filter: invert(1);
     }
 }
@@ -336,12 +336,12 @@ html[data-theme="dark"] .wk-topbar__tagline {
 
 /* ---- Dark theme: the fixed light greys need a dark equivalent ----------- */
 
-html[data-theme="dark"] .wk-contactbox {
+html[data-wk-color="dark"] .wk-contactbox {
     --wk-box-bg: #2a2f35;
 }
 
 @media (prefers-color-scheme: dark) {
-    html[data-theme="auto"] .wk-contactbox {
+    html[data-wk-color="auto"] .wk-contactbox {
         --wk-box-bg: #2a2f35;
     }
 }

@@ -8,7 +8,7 @@
      5. "Other Wikimedia projects"
      6. category bar
    Colours are CSS variables so the Appearance panel can switch them in
-   css/appearance.css for the dark theme.
+   css/style.css for the shared colour theme
    ========================================================================== */
 
 .wk-shell {
@@ -431,13 +431,12 @@ a.wk-link:visited {
 }
 
 
-/* Match the reference page width: content 1040px, pinned to the left of the
-   244px Appearance rail with a 40px gutter between them. */
+/* Let the home content fill its Bootstrap column beside Appearance. */
 @media (min-width: 1200px) {
-    .wk-shell {
-        max-width: 1040px !important;
-        margin-left: auto !important;
-        margin-right: 40px !important;
+    .wk-page-layout--home .wk-shell.container {
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
     }
 }
 
@@ -448,4 +447,14 @@ a.wk-link:visited {
     text-align: right;
     font-size: 0.95rem;
     color: var(--wk-link, #3366cc);
+}
+
+/* Shared Footer keeps its own width and text size
+   Home Page content styles do not apply to this section */
+.wk-footer .wk-shell {
+    max-width: none;
+    margin: 0;
+    padding-inline: var(--wk-gutter);
+    font-size: inherit;
+    color: inherit;
 }

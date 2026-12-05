@@ -133,7 +133,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wiktionary:Contact us - Wiktionary</title>
   <link rel="stylesheet" href="css/bootstrap.min.css?v=20261202c">
-  <link rel="stylesheet" href="css/style.css?v=20261205h">
+  <link rel="stylesheet" href="css/style.css?v=20261205i">
   <link rel="stylesheet" href="css/page.css?v=20261205d">
   <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205d">
   <link rel="stylesheet" href="css/navigation-bar.css">
@@ -147,7 +147,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
 
   <!-- Main content and Appearance share one Bootstrap row -->
   <div class="wk-page-layout wk-page-layout--contact row g-0">
-    <div class="col-12 col-xl">
+    <div class="col-12 col-xl-10">
   <div class="container-fluid wk-page">
     <div class="row">
 
@@ -305,7 +305,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
     </div>
   </div>
     </div>
-    <div class="wk-appearance-rail col-12 col-xl-auto">
+    <div class="wk-appearance-rail col-12 col-xl-2">
       <?php wk_appearance(); ?>
     </div>
   </div><!-- /.wk-page-layout -->

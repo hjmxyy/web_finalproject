@@ -54,58 +54,34 @@ body.wk-appearance-in-grid {
     }
 }
 
+/* Home and Contact use the same twelve-column Bootstrap row for the article
+   and Appearance. Keep an outer gutter like the reference page. */
 .wk-appearance-in-grid .wk-page-layout {
-    width: 100%;
-    max-width: 74rem;
+    width: calc(100% - 2 * var(--wk-gutter));
+    max-width: 90rem;
     margin: 0 auto;
 }
 
-.wk-appearance-in-grid .wk-page-layout > .col-xl {
+.wk-appearance-in-grid .wk-page-layout > :first-child {
     min-width: 0;
 }
 
 @media (min-width: 1200px) {
-    .wk-appearance-in-grid .wk-page-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 11rem;
-        column-gap: 2.5rem;
-        align-items: start;
-    }
-
-    .wk-appearance-in-grid .wk-page-layout--home > .col-xl {
-        padding-left: 13.5rem;
-    }
-
     .wk-appearance-in-grid .wk-page-layout--contact .wk-page.container-fluid {
         max-width: none;
         padding: 0;
     }
 
-    .wk-appearance-in-grid .wk-page-layout--contact .wk-page > .row {
-        display: grid;
-        grid-template-columns: 11rem minmax(0, 1fr);
-        column-gap: 2.5rem;
-    }
-
-    .wk-appearance-in-grid .wk-page-layout--contact .wk-contents,
-    .wk-appearance-in-grid .wk-page-layout--contact .wk-content {
-        width: auto;
-    }
-
     .wk-appearance-in-grid .wk-page-layout--contact .wk-content {
         max-width: none;
-        padding: 0;
     }
 
-    .wk-appearance-in-grid .wk-appearance-rail {
-        width: 11rem;
-        grid-column: 2;
-        grid-row: 1;
+    .wk-appearance-in-grid .wk-page-layout .wk-appearance-rail {
         position: sticky;
         top: 1rem;
         align-self: flex-start;
         margin-top: 4rem;
-        padding: 0;
+        padding-left: 1.5rem;
     }
 }
 
@@ -114,27 +90,8 @@ body.wk-appearance-in-grid {
     font-size: calc(1rem * var(--wk-text-scale, 1));
 }
 
-.wk-appearance-in-grid .wk-page-layout--home .wk-shell.container {
-    margin-inline: auto;
-}
-
-.wk-appearance-in-grid .wk-page-layout--home .wk-banner__top {
-    flex-wrap: wrap;
-}
-
-.wk-appearance-in-grid .wk-page-layout--home .wk-banner__browse {
-    width: 100%;
-    margin-left: 0;
-    white-space: normal;
-}
-
-:root[data-wk-width="wide"] .wk-page-layout {
+:root[data-wk-width="wide"] .wk-appearance-in-grid .wk-page-layout {
     max-width: 106.5rem;
-}
-
-:root[data-wk-width="wide"] .wk-page-layout--home .wk-shell.container,
-:root[data-wk-width="wide"] .wk-page-layout--contact .wk-page.container-fluid {
-    max-width: none;
 }
 
 /* Links stay plain until hover, so Bootstrap's underline is reset here. */

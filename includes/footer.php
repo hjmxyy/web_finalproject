@@ -60,7 +60,6 @@ $footerLegalLinks = [
     <!-- ---- 1. footer-info: last-edit line + licence sentence ----
          The date is a fixed value, so the band reads the same on every page, on
          any day the demo is opened. -->
-    <?php if (empty($authFooter)): ?>
     <ul class="wk-footer__info list-unstyled">
 
       <li class="wk-footer__lastedit">
@@ -83,7 +82,6 @@ $footerLegalLinks = [
       </li>
 
     </ul>
-    <?php endif; ?>
 
     <!-- ---- 2. footer-places: legal links on the left; 3. footer-icons:
          the two badges on the right ----

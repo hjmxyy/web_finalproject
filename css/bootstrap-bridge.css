@@ -192,26 +192,26 @@
 
 /* Alerts are light blocks by default; give the dark theme matching colours so
    the success / error message stays readable. */
-html[data-theme="dark"] .alert-success {
+html[data-wk-color="dark"] .alert-success {
     --bs-alert-bg: #173a2b;
     --bs-alert-color: #a3d9b1;
     --bs-alert-border-color: #1f5138;
 }
 
-html[data-theme="dark"] .alert-danger {
+html[data-wk-color="dark"] .alert-danger {
     --bs-alert-bg: #3b1d1d;
     --bs-alert-color: #f0b5b5;
     --bs-alert-border-color: #5c2a2a;
 }
 
 @media (prefers-color-scheme: dark) {
-    html[data-theme="auto"] .alert-success {
+    html[data-wk-color="auto"] .alert-success {
         --bs-alert-bg: #173a2b;
         --bs-alert-color: #a3d9b1;
         --bs-alert-border-color: #1f5138;
     }
 
-    html[data-theme="auto"] .alert-danger {
+    html[data-wk-color="auto"] .alert-danger {
         --bs-alert-bg: #3b1d1d;
         --bs-alert-color: #f0b5b5;
         --bs-alert-border-color: #5c2a2a;

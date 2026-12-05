@@ -2,7 +2,7 @@
 /*
 Group 4
 Members: SHI Hau Yan, HUI Ka Tung, HUANG Kin Ming
-Date: 5 December 2026
+Date: 30 November 2026
 Assignment: Final Project Part I - Wiktionary Navigation Bar
 */
 ?>

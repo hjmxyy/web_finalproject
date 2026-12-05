@@ -71,8 +71,8 @@ $sisterProjects = $sisterProjects->project;
     <title>Wiktionary, the free dictionary</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css?v=20261202c">
-    <link rel="stylesheet" href="css/style.css?v=20261205h">
-    <link rel="stylesheet" href="css/main.css?v=20261205c">
+    <link rel="stylesheet" href="css/style.css?v=20261205i">
+    <link rel="stylesheet" href="css/main.css?v=20261205e">
     <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205d">
     <link rel="stylesheet" href="css/navigation-bar.css">
   <!-- Shared Appearance settings, as on FAQ and item pages -->
@@ -84,7 +84,7 @@ $sisterProjects = $sisterProjects->project;
 
 <!-- Main content and Appearance share one Bootstrap row -->
 <div class="wk-page-layout wk-page-layout--home row g-0">
-  <div class="col-12 col-lg-9">
+  <div class="col-12 col-xl-10">
 <div class="container wk-shell">
 
     <!-- ================= Page tabs ================= -->
@@ -308,7 +308,7 @@ $sisterProjects = $sisterProjects->project;
 
 </div><!-- /.wk-shell -->
   </div>
-  <div class="wk-appearance-rail col-12 col-xl-auto">
+  <div class="wk-appearance-rail col-12 col-xl-2">
     <?php wk_appearance(); ?>
   </div>
 </div><!-- /.wk-page-layout -->
