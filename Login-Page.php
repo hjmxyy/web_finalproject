@@ -320,7 +320,7 @@ Assignment: Final Project Part I - Wiktionary Login Page
              <a href="https://www.mediawiki.org/wiki/Special:MyLanguage/Help:Logging_in">
                Help with logging in
              </a>
-             <a href="Forget-Password.php">
+             <a href="Forget-password.php">
                Forgot your password?
              </a>
            </div>

@@ -298,7 +298,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
            <?php endif; ?>
            <!-- Reset password form -->
            <?php if ($step === 'request'): ?>
-           <form class="login-form reset-form" method="post" action="Forget-Password.php">
+           <form class="login-form reset-form" method="post" action="Forget-password.php">
              <!-- Form Security Token -->
              <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
              <input type="hidden" name="action" value="request" />
