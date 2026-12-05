@@ -140,7 +140,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
   <link rel="stylesheet" href="css/style.css?v=20261205d">
   <link rel="stylesheet" href="css/page.css?v=20261205d">
   <link rel="stylesheet" href="css/appearance.css?v=20261205d">
-  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205e">
+  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205f">
 </head>
 <body class="wk-appearance-in-grid">
 <div class="container-fluid wk-layout">

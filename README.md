@@ -13,6 +13,7 @@ the pages are now driven by PHP and every changing value is read from `data/`.
 | --- | --- | --- |
 | `/index.php` | `index.php` | Wiktionary main page: banner, Word of the day, foreign word of the day, "Wiktionaries in other languages", sister projects, category bar |
 | `/contact.php` | `contact.php` | `Wiktionary:Contact us`: important information, public forums, contact a user, plus the **Send us a message** form. The contents menu is built from `data/contact-us.xml` by `includes/contents.php` |
+| `/messages.php?key=...` | `messages.php` | Back end: every message the form received, read straight out of `data/contact-messages.xml` (name, email, text, time). Read only; needs the key set at the top of the file |
 
 ## The contact form (the dynamic part)
 
@@ -29,6 +30,26 @@ the pages are now driven by PHP and every changing value is read from `data/`.
    so refreshing the page does not store the message twice and the green
    success message is shown only once.
 
+## The back end (`messages.php`)
+
+`contact.php` writes into the XML file, so a page that reads it back is what
+makes the other half of the form visible: open
+
+```
+http://localhost/wiktionary-part2/messages.php?key=group4-messages
+```
+
+and you get the stored messages newest first, with the address to reply to and
+the time each one arrived. Without the key the page answers `403`, so it is not
+part of the public site (the reference wiki has no such link either). The key
+is the `WK_MESSAGES_KEY` constant at the top of `messages.php` - change it there
+before the demo. The page is read only on purpose: nothing on it can edit or
+delete a message, and it also works with an empty file (it says "No messages
+yet" instead of breaking).
+
+The reading code is `wk_contact_all()` in `includes/contact-store.php`; it takes
+the same file lock as the writer, so it never shows a half-written file.
+
 ## Data (the "database")
 
 Every page value is read with `simplexml_load_file()`:
@@ -38,7 +59,7 @@ Every page value is read with `simplexml_load_file()`:
 - `data/sister-projects.xml` - the sister project grid (name, description, icon, address)
 - `data/links.xml` - the blue "wiki links" of both pages: one `<link id="...">` per link, with the address and the visible label
 - `data/contact-us.xml` - the section list behind the Contact us contents menu
-- `data/contact-messages.xml` - the messages sent through the contact form
+- `data/contact-messages.xml` - **written at run time**: every submission of the contact form (the back end reads it back)
 
 ## Blue links
 

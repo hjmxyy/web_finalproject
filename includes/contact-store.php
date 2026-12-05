@@ -70,6 +70,60 @@ function wk_contact_clean(string $value, int $maxLength): string
 }
 
 /**
+ * Read every stored message, newest first.
+ *
+ * Used by messages.php - the back end that lists what the contact form
+ * received. The file is read under a shared lock, so the page never shows a
+ * half written file while another visitor is submitting.
+ *
+ * @return array<int, array{id: string, name: string, email: string, body: string, created: string}>
+ */
+function wk_contact_all(): array
+{
+    $file = wk_contact_file();
+
+    if (!is_file($file)) {
+        return [];
+    }
+
+    $handle = fopen($file, 'rb');
+
+    if ($handle === false) {
+        return [];
+    }
+
+    flock($handle, LOCK_SH);
+    $xml = stream_get_contents($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+
+    if ($xml === false || trim($xml) === '') {
+        return [];
+    }
+
+    $document = new DOMDocument();
+    $document->preserveWhiteSpace = false;
+
+    if (!@$document->loadXML($xml)) {
+        return [];
+    }
+
+    $messages = [];
+
+    foreach ($document->getElementsByTagName('message') as $node) {
+        $messages[] = [
+            'id'      => $node->getAttribute('id'),
+            'name'    => $node->getElementsByTagName('name')->item(0)?->textContent ?? '',
+            'email'   => $node->getElementsByTagName('email')->item(0)?->textContent ?? '',
+            'body'    => $node->getElementsByTagName('body')->item(0)?->textContent ?? '',
+            'created' => $node->getElementsByTagName('created')->item(0)?->textContent ?? '',
+        ];
+    }
+
+    return array_reverse($messages);
+}
+
+/**
  * Append one <message> element to data/contact-messages.xml.
  *
  * Layout of the file:

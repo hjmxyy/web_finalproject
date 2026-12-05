@@ -19,6 +19,7 @@ Part II 把主页和 Contact us 两页改成 PHP 驱动，数据放进 XML，并
 wiktionary-part2/
 ├── index.php                  主页
 ├── contact.php                Contact us + 留言表单
+├── messages.php               后台：把留言从 XML 读出来列表显示（带 key）
 ├── README.md                  英文简介（给别人看）
 ├── CODE-GUIDE.md              本文件（中文代码说明）
 ├── .gitignore                 忽略运行期文件
@@ -34,7 +35,7 @@ wiktionary-part2/
 ├── includes/
 │   ├── appearance.php         Appearance 面板：渲染、保存、CSRF
 │   ├── contents.php           从 XML 生成左侧目录
-│   ├── contact-store.php      把一条留言写进 data/contact-messages.xml
+│   ├── contact-store.php      留言的写（wk_contact_save）与读（wk_contact_all）
 │   └── links.php              data/links.xml → 蓝色链接的 <a href>
 ├── data/
 │   ├── main-page.xml          主页会变的数据（条目数、每日一词……）
@@ -275,7 +276,27 @@ XML 文件都要是 well-formed：标签成对、属性加引号、`&` 写成 `&
 
 ---
 
-## 10. 数据流小结
+## 10. 后台页面 messages.php
+
+作业要求的另一半是「留言要存进 XML」。存进去之后如果没人把它读出来，演示时
+只能手动打开 XML 文件看，所以这里补了一个只读后台：
+
+```
+http://localhost/wiktionary-part2/messages.php?key=group4-messages
+```
+
+- 数据来源：`wk_contact_all()`（在 `includes/contact-store.php` 里），用
+  `DOMDocument` 读 `data/contact-messages.xml`，**共用写留言时的同一把文件锁**，
+  所以不会读到写一半的文件；返回顺序是最新在前。
+- 访问控制：文件顶部 `const WK_MESSAGES_KEY = 'group4-messages';`，`$_GET['key']`
+  不相等就直接 `403`。这是课程作业用的简易保护，不是登录系统；要换口令只改这一行。
+- 只读：页面上没有任何能修改或删除留言的操作，空的 XML 会显示
+  "No messages yet" 而不是报错。
+- 版式：和两个前台页面共用同一套设计变量（`style.css` / `appearance.css`）
+  和 `bootstrap-bridge.css`，但**不带 Appearance 面板**，所以
+  `body.wk-admin` 里把 `padding-right: 244px` 关掉了，否则右边会空出一条。
+
+## 11. 数据流小结
 
 ```
 浏览器 GET /contact.php
@@ -296,7 +317,7 @@ XML 文件都要是 well-formed：标签成对、属性加引号、`&` 写成 `&
 
 ---
 
-## 11. 与课堂笔记对应的知识点
+## 12. 与课堂笔记对应的知识点
 
 - 表单：`method="post"`、`name` 属性、`$_POST`、`htmlspecialchars()` 防 XSS；
 - 校验：HTML5 `required` / `type="email"` / `minlength` + PHP `filter_var()`；
@@ -308,7 +329,7 @@ XML 文件都要是 well-formed：标签成对、属性加引号、`&` 写成 `&
 
 ---
 
-## 12. 当前取舍与已知限制
+## 13. 当前取舍与已知限制
 
 - **两页之间没有导航链接**：按组里定的方案，Part II 的两页不加 navbar/footer
   （参考站本身也没有），只保留右侧 Appearance 面板。演示时直接输入两个 URL。
@@ -325,7 +346,7 @@ XML 文件都要是 well-formed：标签成对、属性加引号、`&` 写成 `&
 
 ---
 
-## 13. 想改什么，去哪里
+## 14. 想改什么，去哪里
 
 | 想改 | 改哪里 |
 | --- | --- |

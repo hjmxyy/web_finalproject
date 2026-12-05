@@ -292,3 +292,114 @@ body.wk-appearance-in-grid {
         z-index: auto;
     }
 }
+
+/* =============================================================================
+ * messages.php - the read-only back end for the contact form
+ *
+ * Same skin as the two public pages (tokens from appearance.css), but its own
+ * layout: a plain container with the message table. Kept last so it wins over
+ * Bootstrap's own table and alert colours, which are light-theme only.
+ * ========================================================================== */
+.wk-admin {
+    /* appearance.css reserves 244px on the right for the rail; this page has no
+       Appearance panel, so it must not pay for that gutter. */
+    padding-right: 0;
+    color: var(--wk-fg);
+    background: var(--wk-bg);
+}
+
+.wk-admin__page {
+    /* A data table reads better across the full width than in a narrow
+       centred column, so the back end uses the same gutters as the pages. */
+    max-width: none;
+    padding: 1.5rem clamp(1rem, 3vw, 2.75rem) 4rem;
+}
+
+.wk-admin .wk-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.wk-admin__head {
+    margin: 1.5rem 0 1rem;
+}
+
+.wk-admin__title {
+    margin: 0 0 0.5rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.wk-admin__lead {
+    max-width: 52rem;
+    margin: 0;
+}
+
+.wk-admin__count {
+    margin: 1rem 0 0.6rem;
+    color: var(--wk-muted);
+}
+
+.wk-admin__card {
+    border: 1px solid var(--wk-border);
+    background: var(--wk-box-bg);
+}
+
+.wk-admin__hint {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--wk-muted);
+}
+
+.wk-admin .alert-info {
+    color: var(--wk-fg);
+    background: var(--wk-box-bg);
+    border-color: var(--wk-border);
+}
+
+.wk-tabs__tab--static {
+    color: var(--wk-muted);
+}
+
+.wk-table {
+    margin: 0;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--wk-fg);
+    --bs-table-border-color: var(--wk-border);
+}
+
+.wk-table > :not(caption) > * > * {
+    padding: 0.7rem 0.9rem;
+    vertical-align: top;
+}
+
+.wk-table thead th {
+    font-weight: 700;
+    border-bottom: 1px solid var(--wk-border);
+}
+
+.wk-table td {
+    border-top: 1px solid var(--wk-hairline);
+}
+
+.wk-table__num {
+    width: 3rem;
+    text-align: right;
+    color: var(--wk-muted);
+}
+
+.wk-table__when {
+    width: 9.5rem;
+    white-space: nowrap;
+    color: var(--wk-muted);
+}
+
+.wk-table__body {
+    min-width: 16rem;
+    line-height: 1.55;
+}

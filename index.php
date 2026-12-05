@@ -78,7 +78,7 @@ $sisterProjects = $sisterProjects->project;
     <link rel="stylesheet" href="css/style.css?v=20261205d">
     <link rel="stylesheet" href="css/main.css?v=20261205d">
     <link rel="stylesheet" href="css/appearance.css?v=20261205d">
-    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205e">
+    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205f">
 </head>
 <body class="wk-appearance-in-grid">
 

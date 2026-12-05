@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Messages submitted through the "Send us a message" form on contact.php.
-     Includes/contact-store.php appends one <message> element per submission. -->
+     includes/contact-store.php appends one <message> element per submission,
+     and messages.php (the back end) reads them back. -->
 <messages/>
