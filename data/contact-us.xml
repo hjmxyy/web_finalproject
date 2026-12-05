@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Contents of the Wiktionary:Contact us page.
+
+  One <section> = one menu item. The item text is the <title>, and the id is the
+  anchor it links to, so the menu cannot drift away from the page headings.
+
+  "Send us a message" is the dynamic part of Part II: the heading id below is
+  the same anchor the form returns to, and it is listed here so the contents
+  menu shows the new section without editing any PHP.
+-->
+<contact-us>
+    <section id="Public_forums">
+        <title>Public forums</title>
+    </section>
+    <section id="Contact_a_user">
+        <title>Contact a user</title>
+    </section>
+    <section id="Send_a_message">
+        <title>Send us a message</title>
+    </section>
+</contact-us>

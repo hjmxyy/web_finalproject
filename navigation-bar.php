@@ -1,25 +1,23 @@
 <?php
 /*
 Group 4
-Members: 
-SHI Hau Yan
-HUI Ka Tung
-HUANG Kin Ming
-Date: 1 December 2026
+Members: SHI Hau Yan, HUI Ka Tung, HUANG Kin Ming
+Date: 5 December 2026
 Assignment: Final Project Part I - Wiktionary Navigation Bar
 */
 ?>
 
-<!-- Standard navigation: Login-page navigation with Search Bar and Preferences -->
+<!-- Standard navigation: Login-page navigation with Search and Preferences -->
 <nav class="navbar wiki-navbar" aria-label="Main navigation">
   <div class="container-fluid">
     <div class="nav-bar-left hstack gap-2">
       <!-- Bootstrap Menu component opens Sidebar Menu -->
-      <div class="nav-minisidebar">
+      <div class="nav-minisidebar dropdown">
         <button
           class="nav-link"
           type="button"
-          data-bs-toggle="menu"
+          id="main-menu-button"
+          data-bs-toggle="dropdown"
           aria-expanded="false"
           aria-label="Main menu"
         >
@@ -27,22 +25,57 @@ Assignment: Final Project Part I - Wiktionary Navigation Bar
           <img src="img/menu-burger.svg" alt="" width="24" height="24" />
         </button>
 
-        <!-- Minibar Content -->
-        <div class="menu">
-          <a class="menu-item" href="index.html">Main page</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal">Community portal</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Requested_entries">Requested entries</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:RecentChanges">Recent changes</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:Random">Random entry</a>
-          <a class="menu-item" href="FAQ-Page.html">Help</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Wiktionary:Glossary">Glossary</a>
-          <a class="menu-item" href="Contact-Page.html">Contact us</a>
-          <a class="menu-item" href="https://en.wiktionary.org/wiki/Special:SpecialPages">Special pages</a>
-        </div>
-      </div>
+           <!-- Minibar Content -->
+           <div class="menu dropdown-menu" aria-labelledby="main-menu-button">
+             <div class="menu-heading-row">
+               <strong class="menu-heading-title">Main Menu</strong>
+               <button class="menu-sidebar-button" type="button" disabled>move to sidebar</button>
+             </div>
+             <hr class="menu-divider" />
+             <a class="menu-item dropdown-item" href="index.php">Main page</a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal"
+             >
+               Community portal
+             </a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Wiktionary:Requested_entries"
+             >
+               Requested entries
+             </a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Special:RecentChanges"
+             >
+               Recent changes
+             </a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Special:Random"
+             >
+               Random entry
+             </a>
+             <a class="menu-item dropdown-item" href="faq.php">Help</a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Wiktionary:Glossary"
+             >
+               Glossary
+             </a>
+             <a class="menu-item dropdown-item" href="contact.php">Contact us</a>
+             <a
+               class="menu-item dropdown-item"
+               href="https://en.wiktionary.org/wiki/Special:SpecialPages"
+             >
+               Special pages
+             </a>
+           </div>
+         </div>
 
       <!-- Logo links to Homepage -->
-      <a class="navbar-brand nav-logo" href="index.html">
+      <a class="navbar-brand nav-logo" href="index.php">
         <img class="nav-logo-icon" src="img/nav_enwiktionaryIcon.svg" alt="" />
         <span class="nav-logo-words">
           <img class="nav-logo-wordmark" src="img/nav_wiktionary-wordmark-en.svg" alt="Wiktionary" />
@@ -72,8 +105,8 @@ Assignment: Final Project Part I - Wiktionary Navigation Bar
     <div class="nav-bar-right hstack gap-2">
       <a href="https://donate.wikimedia.org/">Donations</a>
       <a href="https://en.wiktionary.org/wiki/Special:Preferences">Preferences</a>
-      <a href="Register-Page.html">Create account</a>
-      <a href="Login-Page.html">Log in</a>
+      <a href="Register-Page.php">Create account</a>
+      <a href="Login-Page.php">Log in</a>
     </div>
   </div>
 </nav>

@@ -1,0 +1,451 @@
+/* ==========================================================================
+   main.css - home page layout
+   Blocks, in the same order as index.php:
+     1. page tabs
+     2. lavender banner
+     3. two columns (introduction / three right-hand boxes)
+     4. "Wiktionaries in other languages"
+     5. "Other Wikimedia projects"
+     6. category bar
+   Colours are CSS variables so the Appearance panel can switch them in
+   css/appearance.css for the dark theme.
+   ========================================================================== */
+
+.wk-shell {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 1rem;
+    color: var(--wk-fg, #000);
+}
+
+/* ---------- 1. Page tabs ------------------------------------------------- */
+
+.wk-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 0.9rem;
+    border-bottom: 1px solid #a2a9b1;
+}
+
+.wk-tabs__side {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.wk-tabs__side--right {
+    gap: 1.1rem;
+}
+
+.wk-tabs__tab {
+    padding: 0.35rem 0.75rem 0.5rem;
+    font-size: 1rem;
+    color: var(--wk-link, #3366cc);
+    text-decoration: none;
+}
+
+.wk-tabs__tab:visited {
+    color: var(--wk-link-visited, #6b4ba1);
+}
+
+.wk-tabs__tab:hover,
+.wk-tabs__tab:focus {
+    color: var(--wk-link-hover, #2a4b8d);
+    text-decoration: underline;
+}
+
+/* The current view stays in the article colour with the heavy underline. */
+.wk-tabs__tab.is-active,
+.wk-tabs__tab.is-active:visited {
+    color: var(--wk-fg, #202122);
+    font-weight: 700;
+    border-bottom: 2px solid var(--wk-fg, #202122);
+}
+
+.wk-tabs__tab.is-active:hover {
+    color: var(--wk-fg, #202122);
+    text-decoration: none;
+}
+
+.wk-tabs__kebab {
+    color: var(--wk-muted, #54595d);
+    padding-bottom: 0.45rem;
+}
+
+/* ---------- 2. Banner ---------------------------------------------------- */
+
+.wk-banner {
+    margin-top: 1.5rem;
+    padding: 1.5rem 2rem 1.2rem;
+    border: 2px solid var(--wk-banner-border, #aaaae9);
+    background: var(--wk-banner-bg, #e9e9fd);
+}
+
+.wk-banner__top {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.wk-banner__title h1 {
+    margin: 0 0 0.55rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.05rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--wk-fg, #202122);
+}
+
+.wk-banner__free {
+    color: var(--wk-link, #3366cc);
+}
+
+.wk-banner__count {
+    margin: 0;
+    font-size: 0.98rem;
+    white-space: nowrap;
+}
+
+.wk-banner__browse {
+    margin-left: auto;
+    padding-top: 0.3rem;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    white-space: nowrap;
+}
+
+.wk-banner__browse p {
+    margin: 0;
+}
+
+.wk-search {
+    display: flex;
+    gap: 0.35rem;
+    width: 560px;
+    max-width: 100%;
+}
+
+.wk-banner__search {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.15rem;
+}
+
+.wk-search input {
+    flex: 1;
+    min-width: 0;
+    height: 2.15rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--wk-radio-border, #a2a9b1);
+    background: var(--wk-input-bg, #fff);
+    color: var(--wk-fg, #202122);
+    font-size: 0.95rem;
+}
+
+.wk-search button {
+    height: 2.15rem;
+    padding: 0 1.35rem;
+    border: 1px solid var(--wk-border, #72777d);
+    background: var(--wk-toggle-bg, #f8f9fa);
+    color: var(--wk-link, #3366cc);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.wk-search button:hover {
+    color: var(--wk-link-hover, #2a4b8d);
+    text-decoration: underline;
+}
+
+/* ---------- 3. Columns, introduction and right-hand boxes ---------------- */
+
+/* The two columns are Bootstrap columns now (row / col-lg-*). Only the
+   vertical rhythm is kept here; the horizontal gap lives in bootstrap-bridge.css
+   because it has to win over the Bootstrap column padding. */
+.wk-columns {
+    margin-top: 1.6rem;
+}
+
+.wk-intro p {
+    margin: 0 0 1rem;
+    line-height: 1.65;
+    color: var(--wk-fg, #000);
+}
+
+.wk-side {
+    min-width: 0;
+}
+
+.wk-link {
+    color: var(--wk-link, #3366cc);
+    text-decoration: none;
+}
+
+/* The blue "wiki links" are real anchors now - the label and the address both
+ * come from data/links.xml. Hover underlines them, and a page the browser has
+ * already opened turns purple, the same visited colour the reference uses. */
+a.wk-link:hover,
+a.wk-link:focus {
+    color: var(--wk-link-hover, #2a4b8d);
+    text-decoration: underline;
+}
+
+a.wk-link:visited {
+    color: var(--wk-link-visited, #6b4ba1);
+}
+
+/* Shared box chrome for the three right-hand boxes. */
+.wk-box {
+    position: relative;
+    margin: 2.1rem 0 1.4rem;
+    padding: 1rem 1.25rem 0.85rem;
+    border: 3px solid var(--wk-box-border, #acbbda);
+    background: var(--wk-box-bg, #ecf4fe);
+}
+
+.wk-box:first-child {
+    margin-top: 1.2rem;
+}
+
+.wk-box__icon {
+    position: absolute;
+    top: -1.35rem;
+    left: -0.6rem;
+    width: auto;
+    height: auto;
+    max-width: 66px;
+    max-height: 58px;
+}
+
+.wk-box__title {
+    margin: 0.2rem 0 0.15rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.55rem;
+    font-weight: 400;
+    text-align: center;
+}
+
+.wk-box__in {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    color: #3366cc;
+    margin-left: 0.35rem;
+}
+
+.wk-box__sub {
+    margin: 0 0 0.85rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--wk-muted, #54595d);
+}
+
+.wk-box__word {
+    margin: 0 0 0.5rem;
+    font-size: 1.05rem;
+}
+
+.wk-box__senses {
+    margin: 0.2rem 0 0.6rem 1.4rem;
+    padding: 0;
+}
+
+.wk-box__senses li {
+    margin: 0.25rem 0;
+    line-height: 1.55;
+}
+
+.wk-box__note {
+    margin: 0.55rem 0 0.35rem;
+    font-size: 1.08rem;
+    line-height: 1.5;
+}
+
+.wk-box__arrow {
+    color: var(--wk-muted, #54595d);
+    margin-right: 0.25rem;
+}
+
+.wk-box__foot {
+    margin: 0.45rem 0 0;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--wk-link, #3366cc);
+}
+
+.wk-behind__row {
+    margin: 0.55rem 0;
+    line-height: 1.55;
+}
+
+.wk-behind__row .wk-link {
+    font-weight: 700;
+}
+
+/* ---------- 4. Wiktionaries in other languages --------------------------- */
+
+.wk-langs {
+    position: relative;
+    margin: 2.4rem 0 0;
+    padding: 1rem 1.5rem 1rem;
+    border: 3px solid var(--wk-langs-border, #a2a9b1);
+    background: var(--wk-langs-bg, #f8f9fa);
+}
+
+.wk-langs__icon {
+    position: absolute;
+    top: -1.4rem;
+    left: -0.7rem;
+    max-width: 66px;
+    max-height: 58px;
+}
+
+.wk-langs__title {
+    margin: 0.1rem 0 0.55rem 3.2rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.wk-langs__intro {
+    margin: 0 0 0.4rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.wk-langs__group {
+    margin: 0;
+    padding: 0.85rem 0;
+    font-size: 1.05rem;
+    line-height: 1.95;
+}
+
+.wk-langs__group + .wk-langs__group {
+    border-top: 1px solid #a2a9b1;
+}
+
+.wk-langs__meta {
+    margin: 0.7rem 0 0;
+    text-align: right;
+    font-size: 0.9rem;
+}
+
+/* ---------- 5. Other Wikimedia projects --------------------------------- */
+
+.wk-sisters {
+    margin-top: 3rem;
+}
+
+.wk-sisters__title {
+    margin: 0 0 0.55rem;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.wk-sisters__intro {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.5;
+}
+
+.wk-sisters__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.7rem 2.2rem;
+    margin: 1.2rem 0 0;
+    max-width: 940px;
+    padding: 0;
+    list-style: none;
+}
+
+.wk-sisters__item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.7rem;
+}
+
+.wk-sisters__icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.wk-sisters__name {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--wk-link, #3366cc);
+}
+
+.wk-sisters__desc {
+    display: block;
+    font-size: 1.08rem;
+    color: var(--wk-fg, #202122);
+}
+
+/* ---------- 6. Category bar --------------------------------------------- */
+
+.wk-catbox {
+    width: 86%;
+    margin: 2.2rem 0 0;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--wk-langs-border, #a2a9b1);
+    background: var(--wk-catbox-bg, #f8f9fa);
+    font-size: 1.05rem;
+}
+
+/* ---------- Narrow screens ---------------------------------------------- */
+
+@media (max-width: 992px) {
+    .wk-banner__top {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .wk-banner__browse {
+        margin-left: 0;
+        white-space: normal;
+    }
+
+    .wk-sisters__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .wk-shell {
+        padding: 0 1rem;
+    }
+
+    .wk-banner {
+        padding: 1.1rem 1rem 1rem;
+    }
+
+    .wk-banner__title h1 {
+        font-size: 1.8rem;
+    }
+
+    .wk-sisters__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+
+/* Match the reference page width: content 1040px, pinned to the left of the
+   244px Appearance rail with a 40px gutter between them. */
+@media (min-width: 1200px) {
+    .wk-shell {
+        max-width: 1040px !important;
+        margin-left: auto !important;
+        margin-right: 40px !important;
+    }
+}
+
+
+.wk-langcount {
+    width: 86%;
+    margin: 0.9rem 0 2rem;
+    text-align: right;
+    font-size: 0.95rem;
+    color: var(--wk-link, #3366cc);
+}
