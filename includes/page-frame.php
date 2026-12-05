@@ -44,9 +44,8 @@ function wk_page_frame_open(
     <div class="wk-page-grid row g-0">
 
       <!-- The reference pins its reader settings in the right rail, level with
-           the title, beside the contents box; the grid below puts this column
-           there on a wide screen and at the top of the page on a narrow one,
-           because the markup prints this column first. -->
+           the title, beside the contents box. Below 992px style.css stacks the
+           three columns and puts the article first, so the panel follows it. -->
       <aside class="wk-appearance-rail col-12 col-lg-auto" aria-label="Appearance">
         <?php wk_appearance(); ?>
       </aside>

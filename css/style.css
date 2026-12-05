@@ -472,10 +472,33 @@ a:focus {
     content: "show";
 }
 
+/* Below 992px the three columns stack, and the article comes first: on a phone
+   the reader should meet the title, not the contents box and the panel. The two
+   side columns follow the article, in the order the reference shows them. */
+@media (max-width: 991.98px) {
+    .wk-page-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .wk-page-grid > .wk-article {
+        order: 1;
+    }
+
+    .wk-page-grid > .wk-toc-panel {
+        order: 2;
+        margin-top: 2rem;
+    }
+
+    .wk-page-grid > .wk-appearance-rail {
+        order: 3;
+        margin-top: 1.5rem;
+    }
+}
+
 /* Appearance rail: the reference pins the panel in the right column, level with
-   the contents box, so the grid below carries it there on a wide screen and
-   above the article on a narrow one. On a phone the column is full width and the
-   panel folds, so it costs the reader one line. */
+   the contents box; the grid carries it there on a wide screen. On a phone the
+   column is full width, folds, and sits under the article. */
 .wk-appearance-rail {
     padding: 0 1rem;
 }
