@@ -51,14 +51,24 @@ if (!hash_equals(WK_MESSAGES_KEY, $givenKey)) {
 $messages = wk_contact_all();
 
 /**
- * Print a stored ISO-8601 timestamp as a short local date and time.
- * Falls back to the raw value when the XML holds something unexpected.
+ * Print a stored ISO-8601 timestamp in the group's local time.
+ *
+ * The XML keeps the real instant (`+08:00`), but PHP's default timezone on
+ * XAMPP is Europe/Berlin, so `date()` alone would show the message seven hours
+ * earlier than the wall clock in the lab. Converting the instant to
+ * WK_CONTACT_TIMEZONE (defined in contact-store.php) keeps the back end and the
+ * contact form showing the same clock. Falls back to the raw value when the XML
+ * holds something unexpected.
  */
 function wk_messages_when(string $created): string
 {
-    $stamp = strtotime($created);
+    try {
+        $when = new DateTimeImmutable($created);
+    } catch (Exception $error) {
+        return $created;
+    }
 
-    return $stamp === false ? $created : date('Y-m-d H:i', $stamp);
+    return $when->setTimezone(new DateTimeZone(WK_CONTACT_TIMEZONE))->format('Y-m-d H:i');
 }
 ?>
 <!DOCTYPE html>
