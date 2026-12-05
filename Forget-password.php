@@ -314,7 +314,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
            </form>
            <?php elseif ($step === 'verify'): ?>
            <!-- Verification code form -->
-           <form class="login-form reset-form" method="post" action="Forget-Password.php">
+           <form class="login-form reset-form" method="post" action="Forget-password.php">
              <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
              <input type="hidden" name="action" value="verify" />
              <?php foreach ($errors as $message): ?><p class="reset-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
@@ -322,14 +322,14 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
              <div class="form-field"><label class="form-label" for="resetCode">Verification code</label><input class="form-control" type="text" id="resetCode" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required /></div>
              <button class="btn-solid theme-primary" type="submit">Verify code</button>
            </form>
-           <form class="reset-restart" method="post" action="Forget-Password.php">
+           <form class="reset-restart" method="post" action="Forget-password.php">
              <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
              <input type="hidden" name="action" value="restart" />
              <button type="submit">Start again</button>
            </form>
            <?php else: ?>
            <!-- New password form -->
-           <form class="login-form reset-form" method="post" action="Forget-Password.php">
+           <form class="login-form reset-form" method="post" action="Forget-password.php">
              <input type="hidden" name="csrf_token" value="<?= escapeHtml(csrfToken()) ?>" />
              <input type="hidden" name="action" value="reset" />
              <?php foreach ($errors as $message): ?><p class="reset-warning" role="alert"><?= escapeHtml($message) ?></p><?php endforeach; ?>
