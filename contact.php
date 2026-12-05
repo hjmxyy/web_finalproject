@@ -140,9 +140,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
   <link rel="stylesheet" href="css/style.css?v=20261205d">
   <link rel="stylesheet" href="css/page.css?v=20261205d">
   <link rel="stylesheet" href="css/appearance.css?v=20261205d">
-  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205a">
+  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205e">
 </head>
-<body>
+<body class="wk-appearance-in-grid">
+<div class="container-fluid wk-layout">
+  <div class="row g-0 wk-page-layout">
+
+    <!-- 9 of 12 Bootstrap columns: the article -->
+    <div class="col-12 col-lg-9">
   <div class="container-fluid wk-page">
     <div class="row">
 
@@ -299,8 +304,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
 
     </div>
   </div>
+    </div><!-- /.col-lg-9 -->
 
-  <?php wk_appearance_render('contact.php'); ?>
+    <!-- 3 of 12 Bootstrap columns: the Appearance controls -->
+    <aside class="col-12 col-lg-3 wk-appearance-rail">
+      <?php wk_appearance_render('contact.php'); ?>
+    </aside>
+
+  </div><!-- /.wk-page-layout -->
+</div><!-- /.wk-layout -->
 
   <script src="js/contact-form.js?v=20261205a"></script>
 </body>

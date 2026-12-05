@@ -227,3 +227,68 @@ html[data-theme="dark"] .alert-danger {
     margin: 0;
     padding-left: 1.2rem;
 }
+
+/* =============================================================================
+ * Main content : Appearance = 9 : 3
+ *
+ * Used by index.php and contact.php only. Both pages put their content and the
+ * Appearance panel inside one Bootstrap row, so the split is a real grid
+ * proportion (col-lg-9 / col-lg-3) instead of the fixed 244px rail the other
+ * pages still use. The rail only becomes a column from lg (992px) upwards; on
+ * phones and tablets the two stack.
+ * ========================================================================== */
+body.wk-appearance-in-grid {
+    padding-right: 0;
+}
+
+.wk-appearance-in-grid .wk-layout,
+.wk-appearance-in-grid .wk-page-layout {
+    width: 100%;
+}
+
+.wk-appearance-in-grid .wk-page-layout > [class*="col-"] {
+    min-width: 0;
+}
+
+/* Give the page column the same gutter the old shell had (Bootstrap's
+   container padding alone leaves only 12px, which reads as full-bleed). */
+.wk-appearance-in-grid .wk-shell,
+.wk-appearance-in-grid .wk-page.container-fluid {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+@media (min-width: 1200px) {
+    /* The column grid already decides the width, so the old "1040px pinned to
+       the left of a 244px rail" rules must not apply on these two pages. */
+    .wk-appearance-in-grid .wk-shell {
+        max-width: none !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .wk-appearance-in-grid .wk-shell,
+    .wk-appearance-in-grid .wk-page.container-fluid {
+        max-width: none !important;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .wk-appearance-in-grid .wk-appearance-rail {
+        position: sticky;
+        top: 0;
+        align-self: flex-start;
+        padding: 1.5rem 2rem 2rem;
+    }
+
+    /* The panel is no longer a fixed rail: it simply fills its column. */
+    .wk-appearance-in-grid .wk-appearance {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+        background: transparent;
+        z-index: auto;
+    }
+}

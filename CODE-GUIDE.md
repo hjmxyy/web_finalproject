@@ -246,6 +246,11 @@ XML 文件都要是 well-formed：标签成对、属性加引号、`&` 写成 `&
 加载顺序很重要：`bootstrap.min.css` → 自有样式 → `appearance.css` →
 `bootstrap-bridge.css`。bridge 必须最后，否则它会被框架覆盖。
 
+两个页面的版式分成 **主内容 9 : Appearance 3**：`<body>` 加
+`wk-appearance-in-grid`，正文放进 `col-lg-9`、Appearance 面板放进
+`col-lg-3`。992px 以下自动上下堆叠，面板不会挤占正文；宽屏时面板在
+`col-lg-3` 里做 `position: sticky`，不再是旧版那个固定 244px 的侧栏。
+
 页面只有一条视觉规则：**蓝色 = 可以点**。正文里的词、目录、Appearance
 面板的选项、两个 `hide`、`Look up`、页签都用 `--wk-link`，悬停变
 `--wk-link-hover` 并加下划线，点过之后变 `--wk-link-visited`。页签里只有

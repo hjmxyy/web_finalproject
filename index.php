@@ -78,9 +78,15 @@ $sisterProjects = $sisterProjects->project;
     <link rel="stylesheet" href="css/style.css?v=20261205d">
     <link rel="stylesheet" href="css/main.css?v=20261205d">
     <link rel="stylesheet" href="css/appearance.css?v=20261205d">
-    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205a">
+    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205e">
 </head>
-<body>
+<body class="wk-appearance-in-grid">
+
+<div class="container-fluid wk-layout">
+  <div class="row g-0 wk-page-layout">
+
+    <!-- 9 of 12 Bootstrap columns: the page itself -->
+    <div class="col-12 col-lg-9">
 
 <div class="container wk-shell">
 
@@ -305,7 +311,15 @@ $sisterProjects = $sisterProjects->project;
 
 </div><!-- /.wk-shell -->
 
-<?php wk_appearance_render('index.php'); ?>
+    </div><!-- /.col-lg-9 -->
+
+    <!-- 3 of 12 Bootstrap columns: the Appearance controls -->
+    <aside class="col-12 col-lg-3 wk-appearance-rail">
+      <?php wk_appearance_render('index.php'); ?>
+    </aside>
+
+  </div><!-- /.wk-page-layout -->
+</div><!-- /.wk-layout -->
 
 </body>
 </html>

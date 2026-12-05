@@ -97,6 +97,12 @@ Both pages are built with the Bootstrap grid, as Part II requires:
   languages card and the sister-project grid.
 - `contact.php`: `container-fluid` > `row` with `col-lg-2` (contents) +
   `col-lg-10` (page body), and the contact box / form are `card`s.
+- Both pages split the viewport into main content : Appearance = **9 : 3**
+  (`<body class="wk-appearance-in-grid">`, a `row` with `col-lg-9` for the page
+  and `col-lg-3` for the Appearance panel). Below 992px the two columns stack,
+  so the panel falls under the content instead of eating the width. The panel
+  becomes `position: sticky` beside the text and returns to `position: static`
+  inside its column.
 
 `css/bootstrap-bridge.css` is loaded after all other stylesheets. It only
 switches off the Bootstrap defaults that would move the layout away from the
