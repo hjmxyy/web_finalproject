@@ -33,11 +33,10 @@
  *   the message twice, and the flag means the address bar alone cannot show a
  *   fake "thank you".
  *
- *   The page also contains the Appearance panel. It is a normal POST form, so
- *   its save is handled before anything is printed (it may answer with a 303).
+ *   The Appearance panel uses the same controls and saved settings as FAQ.
  *
  * Input  : $_POST for the message form (name, email, message, csrf_token) and
- *          for the Appearance panel; $_GET['sent'] after a successful save.
+ *          $_GET['sent'] after a successful save.
  * Output : prints the page; returns nothing.
  * =============================================================================
  */
@@ -48,9 +47,6 @@ require __DIR__ . '/includes/appearance.php';
 require __DIR__ . '/includes/contents.php';
 require __DIR__ . '/includes/contact-store.php';
 require __DIR__ . '/includes/links.php';
-
-/* The Appearance panel is handled first: it may redirect before we print. */
-wk_appearance_handle_post('contact.php');
 
 /* ---- 1. The message form: server-side validation ------------------------ */
 $errors      = [];
@@ -131,23 +127,27 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
 }
 ?>
 <!DOCTYPE html>
-<html lang="en" <?php echo wk_appearance_attributes(); ?>>
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wiktionary:Contact us - Wiktionary</title>
   <link rel="stylesheet" href="css/bootstrap.min.css?v=20261202c">
-  <link rel="stylesheet" href="css/style.css?v=20261202c">
-  <link rel="stylesheet" href="css/page.css?v=20261205c">
-  <link rel="stylesheet" href="css/appearance.css?v=20261205b">
-  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205a">
+  <link rel="stylesheet" href="css/style.css?v=20261205h">
+  <link rel="stylesheet" href="css/page.css?v=20261205d">
+  <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205d">
   <link rel="stylesheet" href="css/navigation-bar.css">
+  <!-- Shared Appearance settings, as on FAQ and item pages -->
+  <script src="js/appearance.js?v=20261205d"></script>
 </head>
-<body>
+<body class="wk-appearance-in-grid">
 <!-- Connect Navagiation Bar php -->
 <?php require __DIR__ . '/navigation-bar.php'; ?>
 
 
+  <!-- Main content and Appearance share one Bootstrap row -->
+  <div class="wk-page-layout wk-page-layout--contact row g-0">
+    <div class="col-12 col-xl">
   <div class="container-fluid wk-page">
     <div class="row">
 
@@ -304,8 +304,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST' && isset($_POST['contact_su
 
     </div>
   </div>
-
-  <?php wk_appearance_render('contact.php'); ?>
+    </div>
+    <div class="wk-appearance-rail col-12 col-xl-auto">
+      <?php wk_appearance(); ?>
+    </div>
+  </div><!-- /.wk-page-layout -->
 
   <script src="js/contact-form.js?v=20261205a"></script>
   <!-- Burger Mini Side Menu drop down -->

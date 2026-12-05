@@ -42,10 +42,6 @@ declare(strict_types=1);
 require __DIR__ . '/includes/appearance.php';
 require __DIR__ . '/includes/links.php';
 
-/* The Appearance panel is a normal POST form, so its save has to be handled
- * before the page prints anything (it may answer with a 303 redirect). */
-wk_appearance_handle_post('index.php');
-
 /* ---- Read the page data from XML --------------------------------------- */
 $mainPage       = simplexml_load_file(__DIR__ . '/data/main-page.xml');
 $languages      = simplexml_load_file(__DIR__ . '/data/languages.xml');
@@ -68,23 +64,27 @@ $languageGroups = $languages->group;
 $sisterProjects = $sisterProjects->project;
 ?>
 <!DOCTYPE html>
-<html lang="en" <?php echo wk_appearance_attributes(); ?>>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wiktionary, the free dictionary</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css?v=20261202c">
-    <link rel="stylesheet" href="css/style.css?v=20261202c">
+    <link rel="stylesheet" href="css/style.css?v=20261205h">
     <link rel="stylesheet" href="css/main.css?v=20261205c">
-    <link rel="stylesheet" href="css/appearance.css?v=20261205b">
-    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205a">
+    <link rel="stylesheet" href="css/bootstrap-bridge.css?v=20261205d">
     <link rel="stylesheet" href="css/navigation-bar.css">
+  <!-- Shared Appearance settings, as on FAQ and item pages -->
+  <script src="js/appearance.js?v=20261205d"></script>
 </head>
-<body>
+<body class="wk-appearance-in-grid">
 <!-- Connect Navagiation Bar php -->
 <?php require __DIR__ . '/navigation-bar.php'; ?>
 
+<!-- Main content and Appearance share one Bootstrap row -->
+<div class="wk-page-layout wk-page-layout--home row g-0">
+  <div class="col-12 col-lg-9">
 <div class="container wk-shell">
 
     <!-- ================= Page tabs ================= -->
@@ -307,8 +307,11 @@ $sisterProjects = $sisterProjects->project;
     <p class="wk-langcount"><?php echo htmlspecialchars($languageCount, ENT_QUOTES, 'UTF-8'); ?> languages</p>
 
 </div><!-- /.wk-shell -->
-
-<?php wk_appearance_render('index.php'); ?>
+  </div>
+  <div class="wk-appearance-rail col-12 col-xl-auto">
+    <?php wk_appearance(); ?>
+  </div>
+</div><!-- /.wk-page-layout -->
 
 <!-- Burger Mini Side Menu drop down -->
 <script src="js/bootstrap.bundle.min.js"></script>

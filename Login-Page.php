@@ -5,7 +5,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 4 December 2026
+Date: 3 December 2026
 Assignment: Final Project Part II - Login Page XML stage
 */
 /* Login Form Processing Start */
@@ -62,7 +62,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 4 December 2026
+Date: 3 December 2026
 Assignment: Final Project Part I - Wiktionary Login Page
 -->
 
@@ -83,7 +83,7 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
    <!-- Login.css linkage -->
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/auth-shared.css" />
+  <link rel="stylesheet" href="css/auth-shared.css?v=20261205f" />
   <link rel="stylesheet" href="css/login.css" />
   <!-- Appearance Java Script linkage -->
   <script src="js/appearance.js"></script>
@@ -116,7 +116,7 @@ Assignment: Final Project Part I - Wiktionary Login Page
                <button class="menu-sidebar-button" type="button" disabled>move to sidebar</button>
              </div>
              <hr class="menu-divider" />
-             <a class="menu-item" href="index.html">Main page</a>
+             <a class="menu-item" href="index.php">Main page</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Wiktionary:Community_portal"
@@ -141,14 +141,14 @@ Assignment: Final Project Part I - Wiktionary Login Page
              >
                Random entry
              </a>
-             <a class="menu-item" href="FAQ-Page.html">Help</a>
+             <a class="menu-item" href="faq.php">Help</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Wiktionary:Glossary"
              >
                Glossary
              </a>
-             <a class="menu-item" href="Contact-Page.html">Contact us</a>
+             <a class="menu-item" href="contact.php">Contact us</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Special:SpecialPages"
@@ -160,7 +160,7 @@ Assignment: Final Project Part I - Wiktionary Login Page
 
 
          <!-- Logo links to Homepage -->
-         <a class="navbar-brand nav-logo" href="index.html">
+         <a class="navbar-brand nav-logo" href="index.php">
            <img
              class="nav-logo-icon"
              src="img/nav_enwiktionaryIcon.svg"

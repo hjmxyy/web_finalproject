@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- External-link mark: a frame with an arrow leaving the top right corner.
+     Drawn locally after the reference's own 20 by 20 glyph, link blue. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+  <path fill="#3366cc" d="M17 17H3V3h5V1H3a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5h-2z"/>
+  <path fill="#3366cc" d="M19 1h-6l2.6 2.6L7 12.2 8.8 14l8.6-8.6L20 8z"/>
+</svg>

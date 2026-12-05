@@ -23,7 +23,7 @@ $settings = [
 ];
 
 // Find the optional private file three folders above includes, outside htdocs
-$privateFile = dirname(__DIR__, 3) . '/mail-password-template.php';
+$privateFile = dirname(__DIR__, 4) . '/mail-password-template.php';
 if (is_file($privateFile)) {
     // Load the private file only when it exists
     $private = require $privateFile;

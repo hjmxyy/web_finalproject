@@ -18,6 +18,125 @@ body {
     background-color: var(--wk-page-bg);
 }
 
+/* Home and Contact use the same Appearance controls as FAQ and the entry pages */
+body.wk-appearance-in-grid {
+    --wk-bg: var(--wk-page-bg);
+    --wk-fg: var(--wk-ink);
+    --wk-muted: var(--wk-footer-text);
+    --wk-border: var(--wk-footer-rule);
+    --wk-toggle-bg: var(--wk-paper);
+    --wk-input-bg: var(--wk-page-bg);
+    --wk-radio-border: var(--wk-footer-rule);
+    padding-right: 0;
+}
+
+:root[data-wk-color="dark"] body.wk-appearance-in-grid {
+    --wk-banner-bg: #26263e;
+    --wk-banner-border: #7777aa;
+    --wk-box-bg: #1d2b3a;
+    --wk-box-border: #3a4d63;
+    --wk-langs-bg: #1c2024;
+    --wk-langs-border: #43464a;
+    --wk-catbox-bg: #1c2024;
+    --wk-input-bg: #1c2024;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root[data-wk-color="auto"] body.wk-appearance-in-grid {
+        --wk-banner-bg: #26263e;
+        --wk-banner-border: #7777aa;
+        --wk-box-bg: #1d2b3a;
+        --wk-box-border: #3a4d63;
+        --wk-langs-bg: #1c2024;
+        --wk-langs-border: #43464a;
+        --wk-catbox-bg: #1c2024;
+        --wk-input-bg: #1c2024;
+    }
+}
+
+.wk-appearance-in-grid .wk-page-layout {
+    width: 100%;
+    max-width: 74rem;
+    margin: 0 auto;
+}
+
+.wk-appearance-in-grid .wk-page-layout > .col-xl {
+    min-width: 0;
+}
+
+@media (min-width: 1200px) {
+    .wk-appearance-in-grid .wk-page-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 11rem;
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--home > .col-xl {
+        padding-left: 13.5rem;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--contact .wk-page.container-fluid {
+        max-width: none;
+        padding: 0;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--contact .wk-page > .row {
+        display: grid;
+        grid-template-columns: 11rem minmax(0, 1fr);
+        column-gap: 2.5rem;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--contact .wk-contents,
+    .wk-appearance-in-grid .wk-page-layout--contact .wk-content {
+        width: auto;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--contact .wk-content {
+        max-width: none;
+        padding: 0;
+    }
+
+    .wk-appearance-in-grid .wk-appearance-rail {
+        width: 11rem;
+        grid-column: 2;
+        grid-row: 1;
+        position: sticky;
+        top: 1rem;
+        align-self: flex-start;
+        margin-top: 4rem;
+        padding: 0;
+    }
+}
+
+.wk-appearance-in-grid .wk-shell,
+.wk-appearance-in-grid .wk-page .wk-content {
+    font-size: calc(1rem * var(--wk-text-scale, 1));
+}
+
+.wk-appearance-in-grid .wk-page-layout--home .wk-shell.container {
+    margin-inline: auto;
+}
+
+.wk-appearance-in-grid .wk-page-layout--home .wk-banner__top {
+    flex-wrap: wrap;
+}
+
+.wk-appearance-in-grid .wk-page-layout--home .wk-banner__browse {
+    width: 100%;
+    margin-left: 0;
+    white-space: normal;
+}
+
+:root[data-wk-width="wide"] .wk-page-layout {
+    max-width: 106.5rem;
+}
+
+:root[data-wk-width="wide"] .wk-page-layout--home .wk-shell.container,
+:root[data-wk-width="wide"] .wk-page-layout--contact .wk-page.container-fluid {
+    max-width: none;
+}
+
 /* Links stay plain until hover, so Bootstrap's underline is reset here. */
 a {
     text-decoration: none;

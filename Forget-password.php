@@ -5,7 +5,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 4 December 2026
+Date: 3 December 2026
 Assignment: Final Project Part II - Forget Password Page
 */
 /* Reset Password Form Processing Start */
@@ -136,7 +136,7 @@ Members:
 SHI Hau Yan (25532012)
 HUI Ka Tung (25553258)
 HUANG Kin Ming (25531056)
-Date: 4 December 2026
+Date: 29 November 2026
 Assignment: Final Project Part I - Wiktionary Reset password Page
 -->
 <html lang="en" class="auth-page">
@@ -153,7 +153,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
    />
    <!-- Login.css linkage -->
    <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/auth-shared.css" />
+  <link rel="stylesheet" href="css/auth-shared.css?v=20261205f" />
   <link rel="stylesheet" href="css/forget-password.css" />
     <!-- Appearance Java Script linkage -->
   <script src="js/appearance.js"></script>
@@ -214,7 +214,7 @@ Assignment: Final Project Part I - Wiktionary Reset password Page
              >
                Glossary
              </a>
-             <a class="menu-item" href="contact-yoyo.php">Contact us</a>
+             <a class="menu-item" href="contact.php">Contact us</a>
              <a
                class="menu-item"
                href="https://en.wiktionary.org/wiki/Special:SpecialPages"

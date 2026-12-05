@@ -1,20 +1,4 @@
 /* Shared Appearance and Footer placement for the three account pages */
-:root.auth-page[data-wk-color="auto"] {
-  color-scheme: light;
-  --wk-paper: #f8f9fa;
-  --wk-wash: #eaecf0;
-  --wk-accent: #36c;
-  --wk-ink: #202122;
-  --wk-link: #36c;
-  --wk-link-hover: #2a4b8d;
-  --wk-footer-bg: #fff;
-  --wk-footer-rule: #a2a9b1;
-  --wk-footer-text: #202122;
-  --wk-btn-bg: #f8f9fa;
-  --wk-btn-border: #72777d;
-  --wk-page-bg: #fff;
-}
-
 .auth-main {
   min-height: calc(100vh - 150px);
 }
@@ -25,6 +9,30 @@
 
 .auth-appearance .wk-appearance {
   max-width: 18rem;
+}
+
+/* Match FAQ radio controls when the account template applies browser styles */
+.auth-page .wk-appearance__radio {
+  appearance: none;
+  -webkit-appearance: none;
+  display: grid;
+  place-content: center;
+  border: 1px solid var(--wk-btn-border);
+  border-radius: 50%;
+  background-color: var(--wk-page-bg);
+}
+
+.auth-page .wk-appearance__radio:checked {
+  border-color: var(--wk-accent);
+  background-color: var(--wk-accent);
+}
+
+.auth-page .wk-appearance__radio:checked::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #fff;
 }
 
 /* Keep the original Bootstrap template and complete its account-page grid */
@@ -42,4 +50,76 @@
   .auth-appearance {
     padding: 0 1.5rem 2rem;
   }
+}
+
+/* Apply the shared Appearance choices to the account page content */
+.auth-page .login-content {
+  font-size: calc(1rem * var(--wk-text-scale, 1));
+}
+
+.auth-page .login-form .form-label,
+.auth-page .login-form .form-control,
+.auth-page .login-form .btn-solid,
+.auth-page .login-content p {
+  font-size: calc(1rem * var(--wk-text-scale, 1));
+}
+
+.auth-page[data-wk-width="standard"] .auth-main .login-layout {
+  max-width: 90rem;
+}
+
+.auth-page[data-wk-width="wide"] .auth-main .login-layout {
+  max-width: 1700px;
+}
+
+.auth-page[data-wk-color="dark"] {
+  color-scheme: dark;
+}
+
+.auth-page[data-wk-color="dark"] body,
+.auth-page[data-wk-color="dark"] .navbar,
+.auth-page[data-wk-color="dark"] .navbar .container-fluid {
+  background-color: var(--wk-page-bg);
+  color: var(--wk-ink);
+}
+
+.auth-page[data-wk-color="dark"] .login-content,
+.auth-page[data-wk-color="dark"] .login-content h1,
+.auth-page[data-wk-color="dark"] .login-form .form-label,
+.auth-page[data-wk-color="dark"] .Language,
+.auth-page[data-wk-color="dark"] .field-hint,
+.auth-page[data-wk-color="dark"] .optional,
+.auth-page[data-wk-color="dark"] .captcha-note,
+.auth-page[data-wk-color="dark"] .checkbox-row label,
+.auth-page[data-wk-color="dark"] .join-wiktionary p,
+.auth-page[data-wk-color="dark"] .reset-intro {
+  color: var(--wk-ink);
+}
+
+.auth-page[data-wk-color="dark"] .page-tools-button,
+.auth-page[data-wk-color="dark"] .page-tools-button:focus,
+.auth-page[data-wk-color="dark"] .page-tools-button:active,
+.auth-page[data-wk-color="dark"] .page-tools-button[aria-expanded="true"],
+.auth-page[data-wk-color="dark"] .nav-minisidebar .menu,
+.auth-page[data-wk-color="dark"] .page-tools .menu {
+  background-color: var(--wk-page-bg);
+  color: var(--wk-ink);
+}
+
+.auth-page[data-wk-color="dark"] .nav-logo-wordmark,
+.auth-page[data-wk-color="dark"] .nav-logo-tagline,
+.auth-page[data-wk-color="dark"] .nav-minisidebar .nav-link img,
+.auth-page[data-wk-color="dark"] .page-tools-button img,
+.auth-page[data-wk-color="dark"] .password-eye img {
+  filter: invert(1);
+}
+
+.auth-page[data-wk-color="dark"] .login-form .form-control {
+  background-color: var(--wk-paper);
+  border-color: var(--wk-footer-rule);
+  color: var(--wk-ink);
+}
+
+.auth-page[data-wk-color="dark"] .login-form .form-control::placeholder {
+  color: var(--wk-footer-text);
 }

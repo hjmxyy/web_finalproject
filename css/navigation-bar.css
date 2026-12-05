@@ -65,9 +65,37 @@ Assignment: Final Project Part I - Wiktionary Navigation Bar
 
 /* Sidebar Menu Style */
 .wiki-navbar .nav-minisidebar .menu {
-  min-width: 190px;
+  min-width: 270px;
   background-color: #fff;
   color: #202122;
+}
+
+/* Sidebar menu heading and move button */
+.wiki-navbar .menu-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+}
+
+.wiki-navbar .menu-heading-title {
+  color: #202122;
+  font-weight: 700;
+}
+
+.wiki-navbar .menu-sidebar-button {
+  border: 0;
+  border-radius: 2px;
+  background-color: #eaecf0;
+  color: #202122;
+  font-size: 14px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.wiki-navbar .menu-divider {
+  margin: 0 12px 4px;
 }
 
 /* Menu Item Font Colour */
@@ -268,4 +296,12 @@ Assignment: Final Project Part I - Wiktionary Navigation Bar
     justify-content: flex-end;
     white-space: normal;
   }
+}
+
+/* Keep the Bootstrap menu white with blue links */
+.wiki-navbar .nav-minisidebar .dropdown-item:hover,
+.wiki-navbar .nav-minisidebar .dropdown-item:focus,
+.wiki-navbar .nav-minisidebar .dropdown-item:active {
+  background-color: #fff;
+  color: #36c;
 }

@@ -285,3 +285,41 @@ html:not(.js) .wk-appearance__hint {
         border-top: 1px solid var(--wk-footer-rule, #a2a9b1);
     }
 }
+
+/* Home and Contact: keep Appearance in the page grid like the article pages */
+body.wk-appearance-in-grid {
+    padding-right: 0;
+}
+
+.wk-appearance-in-grid .wk-page-layout {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+}
+
+.wk-appearance-in-grid .wk-page-layout > .col-xl {
+    min-width: 0;
+}
+
+@media (min-width: 1200px) {
+    .wk-appearance-in-grid .wk-appearance-rail {
+        width: 11rem;
+        position: sticky;
+        top: 1rem;
+        align-self: flex-start;
+    }
+
+    .wk-appearance-in-grid .wk-appearance {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        padding: 1rem 0 1.5rem;
+        background: transparent;
+    }
+
+    .wk-appearance-in-grid .wk-page-layout--home .wk-shell {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+}
