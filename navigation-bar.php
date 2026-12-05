@@ -1,16 +1,18 @@
 <?php
-/*
-Group 4
-Members:
-SHI Hau Yan
-HUI Ka Tung
-HUANG Kin Ming
-Date: 1 December 2026
-Assignment: Final Project Part I - Wiktionary Navigation Bar
-
-Fitted into includes/header.php on 4 December 2026, so the bar prints above
-<main> on every page, and pointed at this site's own pages where they exist.
-*/
+/**
+ * =============================================================================
+ * navigation-bar.php - the site-wide navigation bar every page prints
+ *
+ * Group number  : Group 4
+ * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
+ * Date          : 1 December 2026
+ * Assignment    : Final Project Part I - Wiktionary Navigation Bar
+ *
+ * Fitted into includes/header.php on 4 December 2026, so the bar prints above
+ * <main> on every page. Links point at this site's own pages where they exist
+ * and at the reference wiki where they do not.
+ * =============================================================================
+ */
 
 /* This version has no log in page of its own, so the last two links open the
    reference site's own forms, as the other outbound links here do. */

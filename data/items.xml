@@ -158,7 +158,7 @@
                 <input class="wk-entry__quotes-state" type="checkbox" id="quotes-noun-1">
                 <label class="wk-entry__quotes-toggle" for="quotes-noun-1">quotations <span
                   class="wk-entry__quotes-caret" aria-hidden="true">&#9660;</span></label>
-                
+
               <dl class="wk-entry__example"><dd><i>I keep listening to this
                 <b>music</b> because it&rsquo;s a masterpiece.</i></dd></dl>
 <div class="wk-entry__quotes-box">
@@ -213,7 +213,8 @@
             ]]></html>
           </section>
 
-          <!-- 1.4.2 Derived terms: the whole list, behind the reference's "[show more]" fold. -->
+          <!-- 1.4.2 Derived terms: the whole list, behind the reference's
+               "[show more]" fold. -->
           <section id="Derived_terms" level="4" edit="6">
             <title>Derived terms</title>
             <html><![CDATA[

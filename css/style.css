@@ -764,7 +764,9 @@ a:focus {
     text-decoration: underline;
 }
 
-/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. *//* Appearance, text: the article's base size. Sizes inside the article are in
+/* Base size on the wrapper, so every line inherits 16px, not Bootstrap's 14px. */
+
+/* Appearance, text: the article's base size. Sizes inside the article are in
    em, so one multiplier here resizes the whole entry; the sidebar and footer
    keep their own sizes. */
 :root[data-wk-text="small"] {

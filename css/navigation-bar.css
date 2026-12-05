@@ -1,27 +1,26 @@
-/*
-Group 4
-Members: 
-SHI Hau Yan
-HUI Ka Tung
-HUANG Kin Ming
-Date: 1 December 2026
-Assignment: Final Project Part I - Wiktionary Navigation Bar
-*/
+/* =============================================================================
+ * navigation-bar.css - styles for navigation-bar.php
+ *
+ * Group number  : Group 4
+ * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
+ * Date          : 1 December 2026
+ * Assignment    : Final Project Part I - Wiktionary Navigation Bar
+ * ========================================================================== */
 
 
 /* Navigation Bar Start */
-/* Use "Wiki-navbar" to distinguish from Login-Page's navigation variables */
+/* wiki-navbar, not navbar: Bootstrap already styles .navbar, and the bar's own
+   rules below must not be overridden by it. */
 .wiki-navbar {
   padding: 6px 1rem;
   background-color: var(--wk-page-bg);
   color: var(--wk-ink);
 }
 
-/* Navigation Section Grid Setting 
-20% for Mini Bar and Icon
-55% for Search Bar
-25% for Right-Navigation Item including Preference
-*/
+/* Navigation section grid setting:
+   20% for the mini bar and icon,
+   55% for the search bar,
+   25% for the right-hand items, Preferences included. */
 .wiki-navbar .container-fluid {
   display: grid;
   grid-template-columns: 20% 55% 25%;

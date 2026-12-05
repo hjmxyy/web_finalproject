@@ -101,7 +101,8 @@ function wk_entry_article(array $entry, string $selfUrl): void
     ?>
 
         <?php if ($entry['hatnote'] !== '') { ?>
-          <!-- Hatnote: the line above the first heading, the Item page's "See also" pointer. -->
+          <!-- Hatnote: the line above the first heading, the pointer the Item
+               page prints as "See also". -->
           <div class="wk-entry__hatnote"><?php echo $entry['hatnote']; ?></div>
         <?php } ?>
 
@@ -125,7 +126,8 @@ function wk_entry_article(array $entry, string $selfUrl): void
               <?php foreach ($entry['sisters'] as $sister) { ?>
                 <div class="wk-entry__sister wk-entry__sister--<?php echo wk_escape($sister['project']); ?><?php echo $sister['style'] === 'italic' ? ' is-italic' : ''; ?>">
                   <?php
-                  // The Wikipedia plate uses the site's own wiki-logo.png, not wikipedia-logo.png.
+                  // The Wikipedia plate uses the site's own wiki-logo.png,
+                  // because wikipedia-logo.png is not in img/.
                   $sisterLogo = $sister['project'] === 'wikipedia'
                       ? 'wiki-logo.png'
                       : $sister['project'] . '-logo.png';

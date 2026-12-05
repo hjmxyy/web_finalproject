@@ -72,7 +72,8 @@
                   <a href="https://en.wiktionary.org/wiki/contrapuntal#English">contrapuntal</a>
                   structure.<sup class="wk-entry__refmark" id="cite_ref-1"><a href="#cite_note-1">[1]</a></sup>
 
-                  <!-- The antonym folds behind a chip at the sense's end: a <details>, no JS. -->
+                  <!-- The antonym folds behind a chip at the sense's end: a
+                       <details> element, so no JavaScript is needed. -->
                   <details class="wk-entry__nyms-fold" open>
                     <summary class="wk-entry__nym-chip">antonym<span class="wk-nym-caret" aria-hidden="true"></span></summary>
                     <dl class="wk-entry__nyms">

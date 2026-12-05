@@ -1,16 +1,17 @@
-/*
-Group 4
-Members:
-SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
-Date: 4 December 2026
-Assignment: Final Project Part II - Menu panels
-
+/* =============================================================================
+ * navigation.js - open and close the navigation bar's menu panel
+ *
+ * Group number  : Group 4
+ * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258), Huang Kin Ming (25531056)
+ * Date          : 4 December 2026
+ * Assignment    : Final Project Part II - Technology for Web Development
+ *
 Opens and closes the panel behind the navigation bar's menu button
 (navigation-bar.php). Bootstrap has no "menu" component, so the button carries
 data-wk-nav-toggle and names its panel in aria-controls; this file owns the open
 state. The class "is-open" shows the panel (see css/navigation-bar.css), and
-aria-expanded keeps the button honest for screen readers.
-*/
+ * aria-expanded keeps the button honest for screen readers.
+ * ========================================================================== */
 (function () {
     'use strict';
 
