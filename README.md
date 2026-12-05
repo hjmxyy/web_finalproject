@@ -27,7 +27,9 @@ finished pages build on it rather than fighting it:
 ## Colour scheme
 
 One palette from Color Hunt is used on every page, declared once as custom
-properties at the top of `css/style.css`:
+properties at the top of `css/style.css`. The source palette is
+https://colorhunt.co/palette/f5f2f2feb05d5a7acd2b2a2a — `#f5f2f2`, `#feb05d`,
+`#5a7acd`, `#2b2a2a`:
 
 | Token | Colour | Used for |
 | --- | --- | --- |
@@ -35,6 +37,14 @@ properties at the top of `css/style.css`:
 | `--wk-wash` | `#eaecf0` | hover fills, quiet dividers |
 | `--wk-accent` | `#3366cc` | links, focus rings, the active tab |
 | `--wk-ink` | `#202122` | body text and headings |
+
+How the palette becomes those four: `#2b2a2a` is the ink and `#f5f2f2` the
+paper, each stepped to `#202122` and `#f8f9fa` — inside 11 of 255 per channel,
+so the two read as the reference's own. `#5a7acd` is the blue, deepened to
+`#3366cc` so links carry the contrast the reference has. `--wk-wash` is the
+neutral step between the paper and the hairlines. The palette's warm `#feb05d`
+is the one entry the pages do not print: the reference prints no warm surface,
+and a warm panel would break the likeness.
 
 Those four are the whole palette: every panel, link, heading and divider in the
 pages is one of them or a shade of the ink (`#101418`, `#a2a9b1`, `#72777d`,

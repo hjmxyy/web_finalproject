@@ -29,8 +29,16 @@ a:focus {
 }
 
 /* Core palette: #f8f9fa paper, #eaecf0 wash, #3366cc accent, #202122 ink.
-   Under them sit the shades of the ink and the reference site's own inks and
-   hairlines; all are declared here once, so no rule below writes a raw colour. */
+   The theme starts from one Color Hunt palette, #f5f2f2, #feb05d, #5a7acd and
+   #2b2a2a (colorhunt.co/palette/f5f2f2feb05d5a7acd2b2a2a). Each tone was then
+   stepped to the value the reference prints, so the clone keeps the reference's
+   own contrast: #2b2a2a ink to #202122, #f5f2f2 paper to #f8f9fa, #5a7acd
+   accent to #3366cc, the link blue of the reference. The wash is the neutral
+   step between the paper and the hairlines; the palette's warm #feb05d is left
+   out of the pages, because the reference prints no warm surface.
+   Under those four sit the shades of the ink and the reference site's own inks
+   and hairlines; all are declared here once, so no rule below writes a raw
+   colour. */
 :root {
     --wk-paper: #f8f9fa;
     --wk-wash: #eaecf0;
