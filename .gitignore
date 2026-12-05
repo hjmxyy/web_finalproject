@@ -1,0 +1,6 @@
+# Runtime files that must not be committed.
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+*.log
+.DS_Store
+Thumbs.db

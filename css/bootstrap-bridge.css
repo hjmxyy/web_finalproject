@@ -1,0 +1,229 @@
+/* =============================================================================
+ * bootstrap-bridge.css - keep the reference look while using Bootstrap 5
+ *
+ * Group number  : Group 4
+ * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258),
+ *                 Huang Kin Ming (25531056)
+ * Date          : 5 December 2026
+ * Assignment    : Final Project Part II - Technology for Web Development
+ *
+ * What it does / why:
+ *   Both pages now use the Bootstrap grid (container / row / col) and Bootstrap
+ *   cards, but this project is also graded on how closely it reproduces
+ *   en.wiktionary.org. Bootstrap brings its own width, gutter and card rules,
+ *   so this file re-measures the few places where they would move the layout
+ *   away from the reference:
+ *     1. the page width and the two-column gaps stay exactly as measured
+ *     2. cards keep square corners (the reference boxes have no radius)
+ *     3. the new form and its success / error messages follow the colour
+ *        tokens, so they also work in the dark theme
+ *
+ *   It is loaded last on purpose: every rule here overrides Bootstrap, never
+ *   the other way round.
+ * ========================================================================== */
+
+/* ---- 1. Layout: keep the widths measured from the reference page --------- */
+
+/* index.php: the reference column is 1040px wide and leaves 40px for the
+   Appearance rail. Bootstrap's .container would otherwise choose its own
+   breakpoint width (540 / 720 / 960 / 1140px). */
+.wk-shell.container {
+    width: 100%;
+    max-width: 1040px;
+}
+
+/* A Bootstrap row pulls itself out by half a gutter. Here the spacing comes
+   from the page styles, so the gutters are switched off and the gap is added
+   to the column that needs it below. */
+.wk-shell .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* The original two-column grid used a 2.4rem gap. */
+.wk-columns > .wk-intro {
+    padding-right: 2.4rem;
+}
+
+@media (max-width: 991.98px) {
+    .wk-columns > .wk-intro {
+        padding-right: 0;
+    }
+}
+
+/* contact.php: 86rem page, a 12rem Contents column and a 3rem gap. */
+.wk-page.container-fluid {
+    width: 100%;
+    max-width: 86rem;
+    margin: 0 auto;
+    padding: 1.5rem 3rem 0;
+}
+
+.wk-page > .row {
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.wk-page .wk-content {
+    padding-left: 3rem;
+}
+
+/* Grid items default to min-width:auto, which lets a long, unbreakable row
+   (the page tabs) push the whole column wider than the screen. */
+.wk-shell .wk-intro,
+.wk-shell .wk-side,
+.wk-page .wk-content {
+    min-width: 0;
+}
+
+@media (max-width: 991.98px) {
+    /* .wk-shell sets padding:0 in main.css, and the Bootstrap container would
+       otherwise add its own; below the two-column breakpoint the 1rem gutter
+       needs to come back so text does not touch the screen edge. */
+    .wk-shell.container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .wk-page.container-fluid {
+        padding: 1rem 1rem 0;
+    }
+
+    .wk-page .wk-content {
+        padding-left: 0;
+    }
+
+    .wk-page .wk-tabs {
+        flex-wrap: wrap;
+        gap: 0.4rem 0.9rem;
+    }
+}
+
+/* ---- 2. Cards keep the square corners of the reference boxes ------------- */
+
+/* Only the radius: borders, background and padding stay with main.css /
+   page.css, which know the colours of each box. */
+.card {
+    border-radius: 0;
+    color: inherit;
+}
+
+/* Bootstrap's .card also hard-codes its own text and background colour. The
+   skin takes those from the theme tokens, so a card must not repaint them -
+   otherwise the boxes turn dark text on a dark background in the dark theme. */
+.card.wk-contactbox,
+.card.wk-form {
+    color: var(--wk-fg, #202122);
+    background-color: transparent;
+}
+
+/* Bootstrap's .card is a flex column. The banner (title block + search box)
+   and the language box (title + one <p> per language group) rely on normal
+   block flow, where margins between paragraphs still collapse as measured.
+   Only the cards used on index.php need this; the contact form card keeps
+   the flex layout so its body stretches. */
+.card.wk-banner,
+.card.wk-box,
+.card.wk-langs {
+    display: block;
+}
+
+/* ---- 3. The contact form follows the theme tokens ----------------------- */
+
+.wk-message {
+    clear: both;
+    margin-top: 2rem;
+}
+
+.wk-message > p {
+    margin: 0 0 0.8rem;
+}
+
+.wk-form {
+    margin: 1.25rem 0 0;
+    padding: 1.25rem 1.35rem 1.35rem;
+    border: 1px solid var(--wk-border, #a2a9b1);
+    background: var(--wk-box-bg, #f8f9fa);
+}
+
+.wk-form .form-label {
+    margin-bottom: 0.3rem;
+    color: var(--wk-fg, #202122);
+    font-weight: 700;
+}
+
+.wk-form .form-control {
+    border-color: var(--wk-radio-border, #a2a9b1);
+    background-color: var(--wk-input-bg, #ffffff);
+    color: var(--wk-fg, #202122);
+}
+
+.wk-form .form-control:focus {
+    border-color: var(--wk-link, #3366cc);
+    background-color: var(--wk-input-bg, #ffffff);
+    color: var(--wk-fg, #202122);
+    box-shadow: 0 0 0 0.2rem rgba(51, 102, 204, 0.25);
+}
+
+.wk-form .form-control::placeholder {
+    color: var(--wk-muted, #54595d);
+}
+
+.wk-form .invalid-feedback {
+    font-size: 0.875rem;
+}
+
+/* The reference site's blue, not Bootstrap's default #0d6efd. */
+.wk-form .btn-primary {
+    --bs-btn-bg: #3366cc;
+    --bs-btn-border-color: #2a4b8d;
+    --bs-btn-hover-bg: #2a4b8d;
+    --bs-btn-hover-border-color: #233c70;
+    --bs-btn-active-bg: #233c70;
+    --bs-btn-active-border-color: #1d3260;
+    --bs-btn-disabled-bg: #7c9ad6;
+    --bs-btn-disabled-border-color: #7c9ad6;
+    padding: 0.45rem 1.1rem;
+}
+
+/* Alerts are light blocks by default; give the dark theme matching colours so
+   the success / error message stays readable. */
+html[data-theme="dark"] .alert-success {
+    --bs-alert-bg: #173a2b;
+    --bs-alert-color: #a3d9b1;
+    --bs-alert-border-color: #1f5138;
+}
+
+html[data-theme="dark"] .alert-danger {
+    --bs-alert-bg: #3b1d1d;
+    --bs-alert-color: #f0b5b5;
+    --bs-alert-border-color: #5c2a2a;
+}
+
+@media (prefers-color-scheme: dark) {
+    html[data-theme="auto"] .alert-success {
+        --bs-alert-bg: #173a2b;
+        --bs-alert-color: #a3d9b1;
+        --bs-alert-border-color: #1f5138;
+    }
+
+    html[data-theme="auto"] .alert-danger {
+        --bs-alert-bg: #3b1d1d;
+        --bs-alert-color: #f0b5b5;
+        --bs-alert-border-color: #5c2a2a;
+    }
+}
+
+/* The alert list is the readable part when server-side validation fails. */
+.wk-alert__title {
+    margin: 0 0 0.3rem;
+}
+
+.wk-message .alert ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}

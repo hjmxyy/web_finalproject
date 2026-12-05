@@ -1,0 +1,51 @@
+/* =============================================================================
+ * style.css - site-wide design tokens
+ *
+ * Group number  : Group 4
+ * Group members : SHI Hau Yan (25532012), Hui Ka Tung (25553258),
+ *                 Huang Kin Ming (25531056)
+ * Date          : 5 December 2026
+ * Assignment    : Final Project Part II - Technology for Web Development
+ *
+ * What it does / why:
+ *   The :root block below defines every colour both pages use (--wk-fg,
+ *   --wk-link, --wk-box-bg, --wk-banner-bg, ...), so the Appearance panel can
+ *   switch the whole site by swapping variables in css/appearance.css.
+ *   Sizes, colours and spacing are measured from the reference site.
+ * =============================================================================
+ */
+
+/* -----------------------------------------------------------------------------
+ * Site typography: the reference site renders everything in Arial, so the same
+ * face is set for the whole site - that keeps both pages typographically
+ * identical instead of mixing two sans-serif faces.
+ * -------------------------------------------------------------------------- */
+body {
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+
+/* -----------------------------------------------------------------------------
+ * Tokens taken from the reference site.
+ * If Part I fixed a Colorhunt palette, replace the link values here -
+ * everything below inherits them.
+ * -------------------------------------------------------------------------- */
+:root {
+    --wk-link: #3366cc;         /* reference link blue */
+    --wk-link-hover: #2a4b8d;   /* darker blue on hover */
+    --wk-link-visited: #6b4ba1; /* purple once the browser has visited the page */
+    --wk-hairline: #a2a9b1;     /* the 1px rule on top of sections and boxes */
+}
+
+/* -----------------------------------------------------------------------------
+ * .wk-shell - page-width wrapper shared by both pages.
+ * The reference site runs full width with a fixed gutter, not a centred narrow
+ * column, so the content keeps ~44px margins on wide screens, shrinking to 16px
+ * on phones. Later pages should use this same wrapper so everything lines up.
+ * -------------------------------------------------------------------------- */
+.wk-shell {
+    width: 100%;
+    /* border-box keeps the 16-44px gutter inside the 100% width, so the page
+       never creates a horizontal scrollbar even if Bootstrap is missing. */
+    box-sizing: border-box;
+    padding-inline: clamp(1rem, 3vw, 2.75rem);
+}

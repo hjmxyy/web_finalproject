@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  languages.xml - "Wiktionaries in other languages" on the home page.
+
+  One <group> per entry-count band, same order and same members as the
+  reference page. <language code="zh" lang="zh">中文 (Chinese)</language>
+    code = sub-domain used to build https://<code>.wiktionary.org/wiki/
+    lang = value for the lang="" attribute (screen readers, spell check)
+-->
+<languages>
+    <group title="1,000,000+ entries">
+        <language code="zh" lang="zh">中文 (Chinese)</language>
+        <language code="nl" lang="nl">Nederlands (Dutch)</language>
+        <language code="fr" lang="fr">français (French)</language>
+        <language code="de" lang="de">Deutsch (German)</language>
+        <language code="el" lang="el">Ελληνικά (Greek)</language>
+        <language code="ku" lang="kmr">kurdî (Kurdish)</language>
+        <language code="mg" lang="mg">Malagasy</language>
+        <language code="ru" lang="ru">русский (Russian)</language>
+        <language code="th" lang="th">ไทย (Thai)</language>
+        <language code="tr" lang="tr">Türkçe (Turkish)</language>
+    </group>
+    <group title="100,000+">
+        <language code="hy" lang="hy">հայերեն (Armenian)</language>
+        <language code="bn" lang="bn">বাংলা (Bangla)</language>
+        <language code="my" lang="my">မြန်မာဘာသာ (Burmese)</language>
+        <language code="ca" lang="ca">català (Catalan)</language>
+        <language code="cs" lang="cs">čeština (Czech)</language>
+        <language code="eo" lang="eo">Esperanto</language>
+        <language code="et" lang="et">eesti (Estonian)</language>
+        <language code="fi" lang="fi">suomi (Finnish)</language>
+        <language code="hi" lang="hi">हिन्दी (Hindi)</language>
+        <language code="hu" lang="hu">magyar (Hungarian)</language>
+        <language code="is" lang="is">íslenska (Icelandic)</language>
+        <language code="io" lang="io">Ido</language>
+        <language code="id" lang="id">Bahasa Indonesia (Indonesian)</language>
+        <language code="it" lang="it">italiano (Italian)</language>
+        <language code="ja" lang="ja">日本語 (Japanese)</language>
+        <language code="kn" lang="kn">ಕನ್ನಡ (Kannada)</language>
+        <language code="ko" lang="ko">한국어 (Korean)</language>
+        <language code="li" lang="li">Limburgs (Limburgish)</language>
+        <language code="lt" lang="lt">lietuvių (Lithuanian)</language>
+        <language code="ml" lang="ml">മലയാളം (Malayalam)</language>
+        <language code="mnw" lang="mnw">ဘာသာမန် (Mon)</language>
+        <language code="no" lang="no">norsk (Norwegian)</language>
+        <language code="or" lang="or">ଓଡ଼ିଆ (Odia)</language>
+        <language code="fa" lang="fa">فارسی (Persian)</language>
+        <language code="pl" lang="pl">polski (Polish)</language>
+        <language code="pt" lang="pt">português (Portuguese)</language>
+        <language code="ro" lang="ro">română (Romanian)</language>
+        <language code="skr" lang="skr">سرائیکی (Saraiki)</language>
+        <language code="sr" lang="sh">српски / srpski (Serbian)</language>
+        <language code="sh" lang="sh">srpskohrvatski / српскохрватски (Serbo-Croatian)</language>
+        <language code="es" lang="es">español (Spanish)</language>
+        <language code="sv" lang="sv">svenska (Swedish)</language>
+        <language code="ta" lang="ta">தமிழ் (Tamil)</language>
+        <language code="te" lang="te">తెలుగు (Telugu)</language>
+        <language code="uz" lang="uz">oʻzbekcha / ўзбекча (Uzbek)</language>
+        <language code="vi" lang="vi">Tiếng Việt (Vietnamese)</language>
+    </group>
+    <group title="10,000+">
+        <language code="af" lang="af">Afrikaans</language>
+        <language code="sq" lang="sq">shqip (Albanian)</language>
+        <language code="ar" lang="ar">العربية (Arabic)</language>
+        <language code="ast" lang="ast">asturianu (Asturian)</language>
+        <language code="az" lang="az">azərbaycanca (Azerbaijani)</language>
+        <language code="eu" lang="eu">euskara (Basque)</language>
+        <language code="br" lang="br">brezhoneg (Breton)</language>
+        <language code="bg" lang="bg">български (Bulgarian)</language>
+        <language code="hr" lang="sh">hrvatski (Croatian)</language>
+        <language code="da" lang="da">dansk (Danish)</language>
+        <language code="fj" lang="fj">Na Vosa Vakaviti (Fijian)</language>
+        <language code="gl" lang="gl">galego (Galician)</language>
+        <language code="ka" lang="ka">ქართული (Georgian)</language>
+        <language code="gor" lang="gor">Bahasa Hulontalo (Gorontalo)</language>
+        <language code="he" lang="he">עברית (Hebrew)</language>
+        <language code="jv" lang="jv">Jawa (Javanese)</language>
+        <language code="kbd" lang="kbd">адыгэбзэ (Kabardian)</language>
+        <language code="kk" lang="kk">қазақша (Kazakh)</language>
+        <language code="ky" lang="ky">кыргызча (Kyrgyz)</language>
+        <language code="lo" lang="lo">ລາວ (Lao)</language>
+        <language code="la" lang="la">Latina (Latin)</language>
+        <language code="lv" lang="lv">latviešu (Latvian)</language>
+        <language code="lmo" lang="lmo">lombard (Lombard)</language>
+        <language code="nds" lang="nds">Plattdüütsch (Low German)</language>
+        <language code="lb" lang="lb">Lëtzebuergesch (Luxembourgish)</language>
+        <language code="ms" lang="ms">Bahasa Melayu (Malay)</language>
+        <language code="min" lang="min">Minangkabau</language>
+        <language code="zh-min-nan" lang="nan-hbl">Bân-lâm-gú (Minnan)</language>
+        <language code="nn" lang="nn">norsk nynorsk (Norwegian Nynorsk)</language>
+        <language code="oc" lang="oc">occitan (Occitan)</language>
+        <language code="om" lang="om">Oromoo (Oromo)</language>
+        <language code="ps" lang="ps">پښتو (Pashto)</language>
+        <language code="pa" lang="pa">ਪੰਜਾਬੀ (Punjabi)</language>
+        <language code="sg" lang="sg">Sängö (Sango)</language>
+        <language code="shn" lang="shn">တႆး (Shan)</language>
+        <language code="scn" lang="scn">sicilianu (Sicilian)</language>
+        <language code="simple" lang="simple">Simple English</language>
+        <language code="si" lang="si">සිංහල (Sinhala)</language>
+        <language code="sk" lang="sk">slovenčina (Slovak)</language>
+        <language code="sl" lang="sl">slovenščina (Slovenian)</language>
+        <language code="sw" lang="sw">Kiswahili (Swahili)</language>
+        <language code="tl" lang="tl">Tagalog</language>
+        <language code="tg" lang="tg">тоҷикӣ (Tajik)</language>
+        <language code="uk" lang="uk">українська (Ukrainian)</language>
+        <language code="ur" lang="ur">اردو (Urdu)</language>
+        <language code="vo" lang="vo">Volapük</language>
+        <language code="wa" lang="wa">walon (Walloon)</language>
+        <language code="cy" lang="cy">Cymraeg (Welsh)</language>
+        <language code="fy" lang="fy">Frysk (Western Frisian)</language>
+    </group>
+    <group title="1,000+">
+        <language code="an" lang="an">aragonés (Aragonese)</language>
+        <language code="roa-rup" lang="rup">armãneashti (Aromanian)</language>
+        <language code="bjn" lang="bjn">Banjar</language>
+        <language code="btm" lang="btm">Batak Mandailing</language>
+        <language code="be" lang="be">беларуская (Belarusian)</language>
+        <language code="bew" lang="bew">Betawi</language>
+        <language code="yue" lang="yue">粵語 (Cantonese)</language>
+        <language code="bcl" lang="bcl">Bikol Central (Central Bikol)</language>
+        <language code="ckb" lang="ckb">کوردی (Central Kurdish)</language>
+        <language code="co" lang="co">corsu (Corsican)</language>
+        <language code="diq" lang="zza">Zazaki (Dimli)</language>
+        <language code="fo" lang="fo">føroyskt (Faroese)</language>
+        <language code="hif" lang="hif">Fiji Hindi</language>
+        <language code="gom" lang="kok">गोंयची कोंकणी / Gõychi Konknni (Goan Konkani)</language>
+        <language code="gn" lang="gug">Avañe'ẽ (Guarani)</language>
+        <language code="guw" lang="guw">gungbe (Gun)</language>
+        <language code="ha" lang="ha">Hausa</language>
+        <language code="ia" lang="ia">interlingua (Interlingua)</language>
+        <language code="ie" lang="ie">Interlingue</language>
+        <language code="ga" lang="ga">Gaeilge (Irish)</language>
+        <language code="kl" lang="kl">kalaallisut (Kalaallisut)</language>
+        <language code="kaa" lang="kaa">Qaraqalpaqsha (Kara-Kalpak)</language>
+        <language code="ks" lang="ks">کٲشُر (Kashmiri)</language>
+        <language code="csb" lang="csb">kaszëbsczi (Kashubian)</language>
+        <language code="km" lang="km">ភាសាខ្មែរ (Khmer)</language>
+        <language code="jbo" lang="jbo">la .lojban. (Lojban)</language>
+        <language code="mk" lang="mk">македонски (Macedonian)</language>
+        <language code="mad" lang="mad">Madhurâ (Madurese)</language>
+        <language code="mt" lang="mt">Malti (Maltese)</language>
+        <language code="mni" lang="mni">ꯃꯤꯇꯩ ꯂꯣꯟ (Manipuri)</language>
+        <language code="mi" lang="mi">Māori</language>
+        <language code="mr" lang="mr">मराठी (Marathi)</language>
+        <language code="mn" lang="mn">монгол (Mongolian)</language>
+        <language code="nah" lang="nah">Nāhuatl (Nahuatl)</language>
+        <language code="nia" lang="nia">Li Niha (Nias)</language>
+        <language code="ang" lang="ang">Ænglisc (Old English)</language>
+        <language code="blk" lang="blk">ပအိုဝ်ႏဘာႏသာႏ (Pa'O)</language>
+        <language code="sm" lang="sm">Gagana Samoa (Samoan)</language>
+        <language code="sa" lang="sa">संस्कृतम् (Sanskrit)</language>
+        <language code="sat" lang="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</language>
+        <language code="gd" lang="gd">Gàidhlig (Scottish Gaelic)</language>
+        <language code="shy" lang="shy">tacawit (Shawiya)</language>
+        <language code="sd" lang="sd">سنڌي (Sindhi)</language>
+        <language code="so" lang="so">Soomaaliga (Somali)</language>
+        <language code="st" lang="st">Sesotho (Southern Sotho)</language>
+        <language code="su" lang="su">Sunda (Sundanese)</language>
+        <language code="tt" lang="tt">татарча / tatarça (Tatar)</language>
+        <language code="tk" lang="tk">Türkmençe (Turkmen)</language>
+        <language code="kcg" lang="kcg">Tyap</language>
+        <language code="hsb" lang="hsb">hornjoserbsce (Upper Sorbian)</language>
+        <language code="ug" lang="ug">ئۇيغۇرچە / Uyghurche (Uyghur)</language>
+        <language code="vec" lang="vec">vèneto (Venetian)</language>
+        <language code="pnb" lang="pa">پنجابی (Western Punjabi)</language>
+        <language code="wo" lang="wo">Wolof</language>
+        <language code="zu" lang="zu">isiZulu (Zulu)</language>
+    </group>
+    <group title="100+">
+        <language code="am" lang="am">አማርኛ (Amharic)</language>
+        <language code="ay" lang="ay">Aymar aru (Aymara)</language>
+        <language code="chr" lang="chr">ᏣᎳᎩ (Cherokee)</language>
+        <language code="kw" lang="kw">kernowek (Cornish)</language>
+        <language code="dv" lang="dv">ދިވެހިބަސް (Divehi)</language>
+        <language code="gu" lang="gu">ગુજરાતી (Gujarati)</language>
+        <language code="ig" lang="ig">Igbo</language>
+        <language code="iu" lang="iu">ᐃᓄᒃᑎᑐᑦ / inuktitut (Inuktitut)</language>
+        <language code="rw" lang="rw">Ikinyarwanda (Kinyarwanda)</language>
+        <language code="ln" lang="ln">lingála (Lingala)</language>
+        <language code="gv" lang="gv">Gaelg (Manx)</language>
+        <language code="na" lang="na">Dorerin Naoero (Nauru)</language>
+        <language code="ne" lang="ne">नेपाली (Nepali)</language>
+        <language code="qu" lang="qu">Runa Simi (Quechua)</language>
+        <language code="zgh" lang="zgh">ⵜⴰⵎⴰⵣⵉⵖⵜ ⵜⴰⵏⴰⵡⴰⵢⵜ (Standard Moroccan Tamazight)</language>
+        <language code="ss" lang="ss">SiSwati (Swati)</language>
+        <language code="ti" lang="ti">ትግርኛ (Tigrinya)</language>
+        <language code="tpi" lang="tpi">Tok Pisin</language>
+        <language code="ts" lang="ts">Xitsonga (Tsonga)</language>
+        <language code="tn" lang="tn">Setswana (Tswana)</language>
+        <language code="tcy" lang="tcy">ತುಳು (Tulu)</language>
+        <language code="yi" lang="yi">ייִדיש (Yiddish)</language>
+    </group>
+</languages>

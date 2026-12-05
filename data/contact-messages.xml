@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Messages sent through the "Send us a message" form on contact.php.
+
+  The form appends one <message> element per submission through
+  includes/contact-store.php; nothing else writes to this file. It is kept in
+  the repository as the "table" that holds the contact form records, the same
+  way users.xml and items.xml hold their records (see CODE-GUIDE.md).
+
+  <message id="...">
+      <name>...</name>
+      <email>...</email>
+      <body>...</body>
+      <created>...</created>
+  </message>
+-->
+<messages/>
